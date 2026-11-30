@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """CATHEDRAL - a night vigil in a Gothic church, before the Blessed Sacrament.
 
 Four fixed cameras in one church (nave.py): the whole sanctuary seen from the

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """POOL ROOMS objects: slides, ladders, floats, palms... as analytic primitives.
 
 Every free-standing thing is a handful of capsules, "troughs" (cylinder shells cut open by a

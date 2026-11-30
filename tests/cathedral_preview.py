@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Development previews for the CATHEDRAL view (no audio, never touches your config).
 
   python3 -I tests/cathedral_preview.py subject mary [--heights 24,48,96,160] [--out DIR] [--seed N]

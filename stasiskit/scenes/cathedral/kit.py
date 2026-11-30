@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Shared toolkit for the CATHEDRAL view.
 
 The devotional subjects (Our Lady praying the rosary, the Divine Mercy image and

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """ABYSSAL TANK - small fish in numbers.
 
 Shoal      a shoal of small silver fish that turns as one.  There are no boids here: one leader point

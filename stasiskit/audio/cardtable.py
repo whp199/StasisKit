@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Card table: the hearth of the Arcane Archive, and the small sounds of a booster being opened on it.
 
 The room is the "fire" scene ambience itself (the same Fire source with the same preset, at the same level,

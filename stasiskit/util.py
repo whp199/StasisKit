@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Small shared helpers: colours, easing, smooth randomness, noise fields."""
 
 import colorsys

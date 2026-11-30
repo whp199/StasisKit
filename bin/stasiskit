@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """StasisKit launcher - run from anywhere (symlink it into your PATH)."""
 import os
 import sys

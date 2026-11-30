@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Replays the ANSI encoder's diffed output through a minimal virtual terminal and checks that
 every cell matches the canvas, for every view in both render modes.  python3 -I tests/vterm_check.py"""
 import sys, re, unicodedata, types, time, os, tempfile

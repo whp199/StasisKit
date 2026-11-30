@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """StasisKit fuzz/soak harness (fake clock, no audio, no TTY).
 
   python3 -I tests/fuzz.py soak     # every scene x mode x size, long simulated runs, render after every update

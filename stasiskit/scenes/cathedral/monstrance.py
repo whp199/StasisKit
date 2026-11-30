@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """MONSTRANCE - the Blessed Sacrament exposed for adoration (CATHEDRAL view).
 
 A gold sunburst monstrance (ostensorium) built straight into a `kit.Sprite`

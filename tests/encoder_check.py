@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """StasisKit encoder check: no control character in a cell ever reaches the terminal.
 
   python3 -I tests/encoder_check.py

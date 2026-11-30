@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Scene base class.
 
 A scene either draws straight into the cell Canvas (kind = "chars") or renders

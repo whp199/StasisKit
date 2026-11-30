@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Sound generators.  Every source renders one stereo block (2, BLOCK) per call.
 
 All synthesis is procedural - nothing is sampled - so the sound needs no files

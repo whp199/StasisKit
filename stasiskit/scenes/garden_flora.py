@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Plant models for the HYDROPONICS BAY garden walk.
 
 Every species is a small procedural generator that returns a *point model*: a

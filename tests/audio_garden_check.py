@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Checks of the garden sound: the NIGHT GARDEN ambience and the Stream presets (no playback, never touches
 your config).
 

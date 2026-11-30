@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """ABYSSAL TANK - the creature toolkit: what every animal in the tank is made of.
 
 Nothing here knows about jellyfish.  It holds the pieces a new animal needs:

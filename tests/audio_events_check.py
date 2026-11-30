@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """StasisKit audio event robustness check (renders offline, never plays anything).
 
   python3 -I tests/audio_events_check.py

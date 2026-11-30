@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Encounters: what the Forward Viewport drifts past, and how it gets past it (see viewport.py).
 
 An encounter owns a path past the camera, a sun direction and the bodies that ride the

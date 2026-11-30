@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Light for the CATHEDRAL view: candle banks, the sanctuary lamp, the Host,
 moonlight through the stained glass, and the incense haze that glows around them.
 

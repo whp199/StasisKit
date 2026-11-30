@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """ABYSSAL TANK - the midnight zone.
 
 Angler       an anglerfish.  The fish itself is black in black water: all that is ever seen of it is

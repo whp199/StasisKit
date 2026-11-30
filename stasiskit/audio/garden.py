@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Garden sound: running water (the "stream" mixer layer) and the NIGHT GARDEN scene ambience.
 
 Water.  Running water is the sound of air: thousands of entrained bubbles, each ringing for a moment at

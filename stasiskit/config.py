@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """User configuration (~/.config/stasiskit/config.toml) and saved state (state.json).
 
 Both files are hand-editable, so every value is checked on load: a wrong type

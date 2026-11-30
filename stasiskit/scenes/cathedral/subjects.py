@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The three devotional subjects as camera-facing cards in the church.
 
 `sprite(name, h)` renders Our Lady ("mary"), the Divine Mercy image ("mercy")

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Real Magic: The Gathering cards for the Arcane Archive, from the Scryfall API.
 
 Four layers, bottom up:

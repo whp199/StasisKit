@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """OUR LADY OF THE ROSARY - the painted statue on the Lady altar.
 
 Our Lady in the Lourdes / Immaculate Conception tradition: a white veil over

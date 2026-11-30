@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Sacred sound for the CATHEDRAL view: the "organ" drone and the "cathedral" ambience.
 
 Organ: a quiet pipe organ improvising during night adoration in a stone church.

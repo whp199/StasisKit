@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Offline checks of the Scryfall layer (stasiskit/scryfall.py) and of the cards view: its real-card
 faces and the ceremony of opening a pack (steps, keys, sounds, the rules about showing art).
 

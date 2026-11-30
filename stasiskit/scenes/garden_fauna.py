@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """What moves in the HYDROPONICS BAY at night.
 
   * birds     small flocks that cross the sky every minute or so (every few of

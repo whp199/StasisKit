@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """ABYSSAL TANK - luminous animals drifting through a deep aquarium.
 
 The scene owns the tank: the water gradient, the shafts of light and the dust

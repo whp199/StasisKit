@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """CATHEDRAL - a candlelit night vigil: Our Lady praying the rosary, the Divine
 Mercy image, and the Blessed Sacrament exposed in a monstrance.
 

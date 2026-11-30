@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """ABYSSAL TANK - the jellyfish.
 
 Medusa        one true jellyfish in 3-D (sea nettle, crystal jelly, moon jelly, Atolla, helmet

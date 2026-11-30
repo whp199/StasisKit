@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The ceremony of opening one pack, written down as a script.
 
 A Script is a list of steps laid end to end on a time axis (seconds).  The scene keeps one

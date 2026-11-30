@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """ABYSSAL TANK - the jellyfish's drifting relatives.
 
 Comb          a ctenophore: a glassy egg with eight comb rows of travelling rainbow light and two

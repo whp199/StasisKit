@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Checks of the card table: the hearth, and the one-shots of a booster being opened on it (no playback,
 never touches your config).
 

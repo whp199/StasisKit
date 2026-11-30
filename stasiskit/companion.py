@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Companions: the friendly attendant who readies you for hypersleep.
 
 Companions are TOML files (built-in ones live in stasiskit/companions/, your

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """POOL ROOMS - an endless, empty, softly humming tiled pool complex.
 
 The camera drifts along the centre lines of an infinite lattice of rooms (poolrooms_world: every

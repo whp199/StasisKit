@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """TAP TAP - an elegant hand drums long stiletto nails on a glossy table.
 
 The hand is sculpted as a 3D signed-distance field (smoothly blended skin,

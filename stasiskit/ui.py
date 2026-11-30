@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """HUD, companion speech bubble and overlay panels."""
 
 import math

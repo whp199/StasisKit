@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """POOL ROOMS world: the endless complex as a lattice of procedurally built rooms.
 
 Every room is a 12x12 block of cells.  A cell is a vertical prism with a floor height F and a

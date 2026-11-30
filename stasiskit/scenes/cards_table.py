@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Props for the Arcane Archive's table: everything on screen that is not a card face.
 
 All of it is procedural.  Pictures are in pixels, two per character cell, as `blit_pixels` wants:

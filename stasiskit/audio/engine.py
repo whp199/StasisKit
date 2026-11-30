@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Audio engine: a mixer running in its own process, streaming raw PCM to a
 system player (paplay / pw-cat / pacat / aplay / sox / ffplay).
 

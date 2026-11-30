@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """JULIA DRIFT - a slowly morphing Julia set: one quiet equation, endlessly.
 
 z -> z^2 + c, and nothing else.  What changes is how it is looked at.

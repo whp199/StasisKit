@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Shaders for the bodies the Forward Viewport drifts past (see viewport.py).
 
 Everything is rasterised into a `Layer`: premultiplied RGB plus coverage at two square

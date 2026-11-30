@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """DIVINE MERCY - the image of the merciful Jesus, in its carved gilded frame.
 
 The picture follows the classic paintings of St. Faustina Kowalska's vision

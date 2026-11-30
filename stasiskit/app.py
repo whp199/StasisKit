@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The StasisKit application: main loop, input, overlays, sleep timer."""
 
 import math

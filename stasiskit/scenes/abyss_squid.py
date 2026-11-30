@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """ABYSSAL TANK - the squid.
 
 Squid        one squid in 3-D (firefly squid, glass squid, jewel squid: the same machine with different

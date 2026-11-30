@@ -257,3 +257,18 @@ The Cathedral view's sources:
 * The renderer only sends the cells that changed since the last frame, in
   24-bit color with synchronized output. It also repaints one row per frame so
   any terminal glitch heals itself within a couple of seconds.
+
+## License
+
+Copyright (C) 2026 whp199
+
+StasisKit is free software: you can redistribute it and/or modify it under the
+terms of the GNU Affero General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. It is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See [LICENSE](LICENSE) for the full text.
+
+The license covers StasisKit's own code and data. Card text and art that the
+Arcane Archive downloads from Scryfall belong to their owners (see above) and are
+not part of StasisKit.

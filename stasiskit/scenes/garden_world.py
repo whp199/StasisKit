@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """What grows where in the HYDROPONICS BAY.
 
 The walk passes through a string of garden "rooms" (themes), each 50-90 m

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Procedural surface maps for the bodies the Forward Viewport drifts past (see viewport.py).
 
 Every world is baked once, when its encounter is scheduled, into an equirectangular

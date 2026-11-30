@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """HYDROPONICS BAY - a slow walk through the night garden under the ship's glass vault.
 
 One world, one camera.  The camera strolls along a winding path (x = path(z)),

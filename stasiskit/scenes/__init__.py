@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Scene registry - the order here is the order of the channels."""
 
 from .viewport import Viewport

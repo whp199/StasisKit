@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The church of the CATHEDRAL view: geometry, furnishings, cameras and G-buffer.
 
 One Gothic church, modelled as a signed-distance field in metres: x across

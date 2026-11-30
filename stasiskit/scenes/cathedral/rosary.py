@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The rosary, prayed in real time on Our Lady's beads.
 
 `Rosary` walks the prayers bead by bead, in the order the USCCB gives: the Sign

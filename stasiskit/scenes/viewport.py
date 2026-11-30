@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """FORWARD VIEWPORT - the view out the front of the ship.
 
 3D starfield streaming toward the viewer over a slowly drifting painted

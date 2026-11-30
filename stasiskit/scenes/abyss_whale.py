@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """ABYSSAL TANK - the whale.
 
 Whale        a humpback crossing the tank (or, as a far silhouette, a sperm whale).  Unlike everything

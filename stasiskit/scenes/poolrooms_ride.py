@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """POOL ROOMS: the inside of a covered slide, for the rare slow ride down one.
 
 A classic tunnel, solved per pixel: the tube's axis bends away quadratically with distance (two

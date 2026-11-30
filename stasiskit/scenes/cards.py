@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """ARCANE ARCHIVE - packs of trading cards, opened slowly at a quiet table at night.
 
 The cards are real Magic: The Gathering cards from Scryfall (see

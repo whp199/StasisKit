@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Cell framebuffer (numpy) + diffing truecolor ANSI encoder + PNG snapshots.
 
 A Canvas holds three arrays:

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Deep-sky set pieces for the Forward Viewport: a far spiral galaxy, a planetary nebula.
 
 These are not encounters - they are infinitely far, so they do not grow or slide past.

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """The night sky over the HYDROPONICS BAY: what the bay's glass vault shows.
 
 Everything here is closed-form per pixel, so it costs a few dozen numpy ops

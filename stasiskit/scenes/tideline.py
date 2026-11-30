@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """TIDELINE - the sea at night, seen from the beach.
 
 Each pixel below the horizon is traced to a point on the water (eye 1.8 m

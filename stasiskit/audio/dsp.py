@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Vectorised DSP building blocks (numpy only - no scipy needed).
 
 Everything runs in fixed blocks of BLOCK samples at SR Hz, stereo arrays are

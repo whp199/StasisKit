@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Animated layers of the CATHEDRAL view, cheap enough to redraw every frame.
 
 * Flicker: gentle candle-light modulation - a slow waver of about +-10 % and a

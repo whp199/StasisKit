@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """REEF - a pair of clownfish living in a bubble-tip anemone.
 
 The fish are 3D point clouds built from a body profile (laterally compressed

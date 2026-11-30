@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """POOL ROOMS renderer: a sector column caster with per-pixel surface shading, all in float32.
 
 Geometry.  Every screen column walks the cell grid once (a DDA shared by all columns).  At each
