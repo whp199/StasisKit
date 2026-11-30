@@ -18,12 +18,17 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _TMP = tempfile.mkdtemp(prefix="stasiskit-fuzz-")
 os.environ["XDG_CONFIG_HOME"] = _TMP        # never touch the real config/state
 os.environ["XDG_CACHE_HOME"] = _TMP
+os.environ["STASISKIT_OFFLINE"] = "1"       # ...nor the network (the cards view would ask Scryfall)
 sys.path.insert(0, REPO)
 
 import numpy as np  # noqa: E402
 
 from stasiskit.canvas import AnsiEncoder, Canvas  # noqa: E402
 from stasiskit.scenes import SCENES  # noqa: E402
+
+sys.path.insert(1, os.path.join(REPO, "tests"))
+from scryfall_check import fixture_cache  # noqa: E402
+fixture_cache(os.path.join(_TMP, "stasiskit", "scryfall"))    # synthetic packs: real-card faces are soaked too
 
 SIZES = [(40, 12), (41, 13), (63, 17), (120, 36), (300, 90), (400, 12), (40, 100)]
 
@@ -111,6 +116,8 @@ def run_soak(only=()):
         long_min = 40 if cls.key in ("garden", "cards") else 15
         for mode in ("ascii", "blocks"):
             jobs.append((ci, mode, (60, 20), long_min, 0.1, 0.0))            # long lifecycle soak
+            if cls.key == "cards":                                           # the ceremony needs a table
+                jobs.append((ci, mode, (120, 36), long_min, 0.1, 0.0))
             jobs.append((ci, mode, (60, 20), 10, 0.1, 0.02))                 # with variant/size churn
             for size in SIZES:
                 jobs.append((ci, mode, size, 1.5, 0.1, 0.01))                # size sweep
@@ -146,7 +153,7 @@ class FakeClock:
         self.t += s
 
 
-NORMAL_KEYS = (["right", "left", "l", "h", "n", "p", "pgup", "pgdn", "v", "V", "m", "t", "?", "f1", "b", "c", "C",
+NORMAL_KEYS = (["right", "left", "l", "h", "n", "p", "pgup", "pgdn", "v", "V", "o", "m", "t", "?", "f1", "b", "c", "C",
                 "s", "r", "[", "]", "-", "+", "=", "_", "M", "a", "i", "tab", "ctrl-l", "space", "enter", "x", "z",
                 "alt-x", "unknown", "home", "end", "insert", "delete", "backspace", "shift-tab", "0", "€"]
                + [str(d) for d in range(1, 10)])

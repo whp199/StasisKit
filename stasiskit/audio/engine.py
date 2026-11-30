@@ -91,10 +91,26 @@ class Mixer:
             # a silent layer skips one-shot sounds; the drone's events are hints it keeps
             # (which chants suit the view) and make no sound, so they always get through
             if src is not None and layer in self.vol and (layer in STATE_EVENTS or self.vol[layer].v > 1e-4):
+                kw = {k: v for k, v in msg[2].items() if k != "layer"}
+                if any(isinstance(v, (float, np.floating)) and not math.isfinite(v) for v in kw.values()):
+                    return      # NaN / inf would slip through min()/max() clamps and only break in render()
                 try:
-                    src.event(msg[1], **{k: v for k, v in msg[2].items() if k != "layer"})
-                except (TypeError, ValueError):
-                    pass    # a malformed event must never take the audio process down
+                    src.event(msg[1], **kw)
+                except Exception:
+                    pass    # a malformed event must never take the audio process down (not only a TypeError: an
+                    #         OverflowError from a huge int, say, would end the sound for the rest of the night)
+
+    def _fresh(self, old):
+        """A new instance of a broken source, with its preset (or, for the scene ambience, its scene)."""
+        new = type(old)(self.rng)
+        try:
+            if getattr(old, "preset", None):
+                new.set_preset(old.preset, instant=True)
+            if getattr(old, "current", None) is not None and hasattr(new, "set_scene"):
+                new.set_scene(old.current)
+        except Exception:
+            pass
+        return new
 
     def render(self):
         dry = np.zeros((2, BLOCK))
@@ -106,7 +122,17 @@ class Mixer:
                     src.render()   # drain the grain bus
                 continue
             g = vp.ramp()
-            sig = src.render() * g
+            try:
+                sig = src.render()
+                ok = np.isfinite(sig).all()
+            except Exception:
+                ok = False
+            if not ok:
+                # A source that breaks (a value that only goes wrong inside its synthesis) is restarted, silent
+                # for this block, instead of ending the sound - or sending NaN to the speakers - for the night.
+                src = self.sources[key] = self._fresh(src)
+                sig = np.zeros((2, BLOCK))
+            sig = sig * g
             dry += sig * (1.0 - 0.4 * src.wet)
             if src.wet > 0:
                 send += (sig[0] + sig[1]) * (0.5 * src.wet)

@@ -2,11 +2,15 @@
 every cell matches the canvas, for every view in both render modes.  python3 -I tests/vterm_check.py"""
 import sys, re, unicodedata, types, time, os, tempfile
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-os.environ["XDG_CONFIG_HOME"] = tempfile.mkdtemp(prefix="stasiskit-vterm-")
+os.environ["XDG_CONFIG_HOME"] = os.environ["XDG_CACHE_HOME"] = tempfile.mkdtemp(prefix="stasiskit-vterm-")
+os.environ["STASISKIT_OFFLINE"] = "1"       # no network: the cards view deals from the (fixture) cache alone
 import numpy as np
 from stasiskit.canvas import Canvas, AnsiEncoder
 from stasiskit.scenes import SCENES
 from stasiskit import ui
+sys.path.insert(1, os.path.dirname(os.path.abspath(__file__)))
+from scryfall_check import fixture_cache
+fixture_cache(os.path.join(os.environ["XDG_CACHE_HOME"], "stasiskit", "scryfall"))   # synthetic real-card faces
 
 class VT:
     def __init__(s, w, h):

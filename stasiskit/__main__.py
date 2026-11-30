@@ -107,6 +107,9 @@ def cmd_snapshot(args):
     if args.variant is not None:
         sc.set_variant(pick_variant(cls, args.variant))
     sc.ensure_size(w, h)
+    prepare = getattr(sc, "prepare", None)      # a view that loads things in the background (cards: a
+    if prepare is not None:                     # pack of real cards) gets a moment; a no-op when offline
+        prepare(20.0)
     cv = Canvas(w, h)
     dt = 1 / 24
     for _ in range(max(1, int(max(0.0, args.at) / dt))):   # scenes expect an update before a render

@@ -1,0 +1,333 @@
+# Notable Magic: The Gathering sets the Arcane Archive opens booster packs from.
+# Every code was checked against Scryfall (GET /sets, and the search
+# "e:CODE is:booster" with unique=prints) on 2026-11-29.
+#
+#   code  Scryfall set code
+#   pack  what a booster of that era held (stasiskit/scryfall.py, MODELS):
+#           alpha    15 cards: 11 commons, 3 uncommons, 1 rare; basic lands share the common sheet
+#           eight    8 cards: 6 commons and 2 off the uncommon sheet, which also carried the rares
+#           twelve   12 cards: 8 commons, 3 uncommons, 1 rare
+#           classic  15 cards: 11 commons, 3 uncommons, 1 rare
+#           mythic   15 cards: a basic land, 10 commons, 3 uncommons, 1 rare (a mythic 1 time in 8)
+#           play     14 cards: a land, 7 commons, 3 uncommons, a wildcard, a foil wildcard, 1 rare or mythic
+#   size  the set size printed on the cards ("123/249"): shown in the card's footer, and collector
+#         numbers above it (showcase and other variants) are left out.  For the first sets, which
+#         printed no numbers, it is the number of different cards; 0 = the set prints no total.
+#   last  optional: the highest collector number found in boosters, where `size` cannot say
+
+[[set]]
+code = "lea"
+name = "Limited Edition Alpha"
+year = 1993
+pack = "alpha"
+size = 295
+
+[[set]]
+code = "arn"
+name = "Arabian Nights"
+year = 1993
+pack = "eight"
+size = 78
+
+[[set]]
+code = "atq"
+name = "Antiquities"
+year = 1994
+pack = "eight"
+size = 100
+
+[[set]]
+code = "3ed"
+name = "Revised Edition"
+year = 1994
+pack = "alpha"
+size = 306
+
+[[set]]
+code = "leg"
+name = "Legends"
+year = 1994
+pack = "classic"
+size = 310
+
+[[set]]
+code = "drk"
+name = "The Dark"
+year = 1994
+pack = "eight"
+size = 119
+
+[[set]]
+code = "ice"
+name = "Ice Age"
+year = 1995
+pack = "classic"
+size = 383
+
+[[set]]
+code = "all"
+name = "Alliances"
+year = 1996
+pack = "twelve"
+size = 199
+
+[[set]]
+code = "mir"
+name = "Mirage"
+year = 1996
+pack = "classic"
+size = 350
+
+[[set]]
+code = "tmp"
+name = "Tempest"
+year = 1997
+pack = "classic"
+size = 350
+
+[[set]]
+code = "usg"
+name = "Urza's Saga"
+year = 1998
+pack = "classic"
+size = 350
+
+[[set]]
+code = "mmq"
+name = "Mercadian Masques"
+year = 1999
+pack = "classic"
+size = 350
+
+[[set]]
+code = "inv"
+name = "Invasion"
+year = 2000
+pack = "classic"
+size = 350
+
+[[set]]
+code = "ody"
+name = "Odyssey"
+year = 2001
+pack = "classic"
+size = 350
+
+[[set]]
+code = "ons"
+name = "Onslaught"
+year = 2002
+pack = "classic"
+size = 350
+
+[[set]]
+code = "mrd"
+name = "Mirrodin"
+year = 2003
+pack = "classic"
+size = 306
+
+[[set]]
+code = "chk"
+name = "Champions of Kamigawa"
+year = 2004
+pack = "classic"
+size = 306
+
+[[set]]
+code = "rav"
+name = "Ravnica: City of Guilds"
+year = 2005
+pack = "classic"
+size = 306
+
+[[set]]
+code = "tsp"
+name = "Time Spiral"
+year = 2006
+pack = "classic"
+size = 301
+
+[[set]]
+code = "lrw"
+name = "Lorwyn"
+year = 2007
+pack = "classic"
+size = 301
+
+[[set]]
+code = "ala"
+name = "Shards of Alara"
+year = 2008
+pack = "mythic"
+size = 249
+
+[[set]]
+code = "zen"
+name = "Zendikar"
+year = 2009
+pack = "mythic"
+size = 249
+
+[[set]]
+code = "som"
+name = "Scars of Mirrodin"
+year = 2010
+pack = "mythic"
+size = 249
+
+[[set]]
+code = "isd"
+name = "Innistrad"
+year = 2011
+pack = "mythic"
+size = 264
+
+[[set]]
+code = "rtr"
+name = "Return to Ravnica"
+year = 2012
+pack = "mythic"
+size = 274
+
+[[set]]
+code = "ths"
+name = "Theros"
+year = 2013
+pack = "mythic"
+size = 249
+
+[[set]]
+code = "ktk"
+name = "Khans of Tarkir"
+year = 2014
+pack = "mythic"
+size = 269
+
+[[set]]
+code = "bfz"
+name = "Battle for Zendikar"
+year = 2015
+pack = "mythic"
+size = 274
+
+[[set]]
+code = "kld"
+name = "Kaladesh"
+year = 2016
+pack = "mythic"
+size = 264
+
+[[set]]
+code = "dom"
+name = "Dominaria"
+year = 2018
+pack = "mythic"
+size = 269
+
+[[set]]
+code = "war"
+name = "War of the Spark"
+year = 2019
+pack = "mythic"
+size = 264
+
+[[set]]
+code = "mh1"
+name = "Modern Horizons"
+year = 2019
+pack = "mythic"
+size = 254
+
+[[set]]
+code = "eld"
+name = "Throne of Eldraine"
+year = 2019
+pack = "mythic"
+size = 269
+
+[[set]]
+code = "iko"
+name = "Ikoria: Lair of Behemoths"
+year = 2020
+pack = "mythic"
+size = 274
+
+[[set]]
+code = "znr"
+name = "Zendikar Rising"
+year = 2020
+pack = "mythic"
+size = 280
+
+[[set]]
+code = "mh2"
+name = "Modern Horizons 2"
+year = 2021
+pack = "mythic"
+size = 303
+
+[[set]]
+code = "neo"
+name = "Kamigawa: Neon Dynasty"
+year = 2022
+pack = "mythic"
+size = 302
+
+[[set]]
+code = "dmu"
+name = "Dominaria United"
+year = 2022
+pack = "mythic"
+size = 281
+
+[[set]]
+code = "bro"
+name = "The Brothers' War"
+year = 2022
+pack = "mythic"
+size = 287
+
+[[set]]
+code = "ltr"
+name = "The Lord of the Rings: Tales of Middle-earth"
+year = 2023
+pack = "mythic"
+size = 0
+last = 281
+
+[[set]]
+code = "woe"
+name = "Wilds of Eldraine"
+year = 2023
+pack = "mythic"
+size = 0
+
+[[set]]
+code = "mkm"
+name = "Murders at Karlov Manor"
+year = 2024
+pack = "play"
+size = 0
+
+[[set]]
+code = "blb"
+name = "Bloomburrow"
+year = 2024
+pack = "play"
+size = 0
+
+[[set]]
+code = "dsk"
+name = "Duskmourn: House of Horror"
+year = 2024
+pack = "play"
+size = 0
+last = 286
+
+[[set]]
+code = "fdn"
+name = "Foundations"
+year = 2024
+pack = "play"
+size = 0

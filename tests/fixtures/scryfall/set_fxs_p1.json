@@ -1,0 +1,2245 @@
+{
+ "object": "list",
+ "total_cards": 84,
+ "has_more": true,
+ "next_page": "https://api.scryfall.com/cards/search?page=2&q=e%3Afxs+is%3Abooster&unique=prints",
+ "data": [
+  {
+   "object": "card",
+   "id": "73a2659e-4d0a-55b5-943d-7c2cc0044d7c",
+   "lang": "en",
+   "name": "Lantern Plover",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/7/3/73a2659e-4d0a-55b5-943d-7c2cc0044d7c.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/7/3/73a2659e-4d0a-55b5-943d-7c2cc0044d7c.jpg?1700000000"
+   },
+   "mana_cost": "{1}{W}",
+   "cmc": 0.0,
+   "type_line": "Creature — Plover",
+   "oracle_text": "Vigilance",
+   "colors": [
+    "W"
+   ],
+   "color_identity": [
+    "W"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "1",
+   "digital": false,
+   "rarity": "common",
+   "artist": "B. Testwright",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "flavor_text": "It keeps the watch nobody asked it to keep.",
+   "power": "2",
+   "toughness": "1"
+  },
+  {
+   "object": "card",
+   "id": "62f611d9-8c01-5796-9458-f009810518aa",
+   "lang": "en",
+   "name": "Lantern Apprentice",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/6/2/62f611d9-8c01-5796-9458-f009810518aa.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/6/2/62f611d9-8c01-5796-9458-f009810518aa.jpg?1700000000"
+   },
+   "mana_cost": "{W}",
+   "cmc": 0.0,
+   "type_line": "Creature — Human Scout",
+   "oracle_text": "{T}: Add {W}. Spend this mana only to cast a creature spell.",
+   "colors": [
+    "W"
+   ],
+   "color_identity": [
+    "W"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "2",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Corin Mockingbird",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "power": "1",
+   "toughness": "1"
+  },
+  {
+   "object": "card",
+   "id": "96e29d9c-09a7-5e59-b17a-196457baa92a",
+   "lang": "en",
+   "name": "Lantern Reprieve",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/9/6/96e29d9c-09a7-5e59-b17a-196457baa92a.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/9/6/96e29d9c-09a7-5e59-b17a-196457baa92a.jpg?1700000000"
+   },
+   "mana_cost": "{2}{W}",
+   "cmc": 0.0,
+   "type_line": "Instant",
+   "oracle_text": "Target creature gets +2/+2 until end of turn.\nDraw a card.",
+   "colors": [
+    "W"
+   ],
+   "color_identity": [
+    "W"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "3",
+   "digital": false,
+   "rarity": "common",
+   "artist": "D. Sample-Hale",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "b3c1f65b-d624-55d5-9c76-26608048cb14",
+   "lang": "en",
+   "name": "Rite of the Lantern Hour",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/b/3/b3c1f65b-d624-55d5-9c76-26608048cb14.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/b/3/b3c1f65b-d624-55d5-9c76-26608048cb14.jpg?1700000000"
+   },
+   "mana_cost": "{3}{W}",
+   "cmc": 0.0,
+   "type_line": "Sorcery",
+   "oracle_text": "Create two 1/1 colorless Spirit creature tokens with flying. (They can't be blocked except by creatures with flying or reach.)",
+   "colors": [
+    "W"
+   ],
+   "color_identity": [
+    "W"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "4",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Élan Placeholder",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "flavor_text": "Midnight, give or take."
+  },
+  {
+   "object": "card",
+   "id": "6d0f829f-3092-5b8d-ba91-cfdff7a7ca10",
+   "lang": "en",
+   "name": "Lantern Colossus",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/6/d/6d0f829f-3092-5b8d-ba91-cfdff7a7ca10.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/6/d/6d0f829f-3092-5b8d-ba91-cfdff7a7ca10.jpg?1700000000"
+   },
+   "mana_cost": "{4}{W}{W}",
+   "cmc": 0.0,
+   "type_line": "Creature — Giant",
+   "oracle_text": "Trample\nWhen this creature enters, you gain 3 life.",
+   "colors": [
+    "W"
+   ],
+   "color_identity": [
+    "W"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "5",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Ada Fixture",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "power": "6",
+   "toughness": "5"
+  },
+  {
+   "object": "card",
+   "id": "cdbd2a28-4b14-5b63-8a01-428c9c9f441e",
+   "lang": "en",
+   "name": "Lantern Embrace",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/c/d/cdbd2a28-4b14-5b63-8a01-428c9c9f441e.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/c/d/cdbd2a28-4b14-5b63-8a01-428c9c9f441e.jpg?1700000000"
+   },
+   "mana_cost": "{1}{W}",
+   "cmc": 0.0,
+   "type_line": "Enchantment — Aura",
+   "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)",
+   "colors": [
+    "W"
+   ],
+   "color_identity": [
+    "W"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "6",
+   "digital": false,
+   "rarity": "common",
+   "artist": "B. Testwright",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "77b02ce2-f4cc-5278-9cd0-07235239492b",
+   "lang": "en",
+   "name": "Tidal Skate",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/7/7/77b02ce2-f4cc-5278-9cd0-07235239492b.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/7/7/77b02ce2-f4cc-5278-9cd0-07235239492b.jpg?1700000000"
+   },
+   "mana_cost": "{1}{U}",
+   "cmc": 0.0,
+   "type_line": "Creature — Skate",
+   "oracle_text": "Vigilance",
+   "colors": [
+    "U"
+   ],
+   "color_identity": [
+    "U"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "7",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Corin Mockingbird",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "flavor_text": "It keeps the watch nobody asked it to keep.",
+   "power": "2",
+   "toughness": "1"
+  },
+  {
+   "object": "card",
+   "id": "5e9f31f5-8534-589b-9523-07760d9f0a4e",
+   "lang": "en",
+   "name": "Tidal Apprentice",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/5/e/5e9f31f5-8534-589b-9523-07760d9f0a4e.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/5/e/5e9f31f5-8534-589b-9523-07760d9f0a4e.jpg?1700000000"
+   },
+   "mana_cost": "{U}",
+   "cmc": 0.0,
+   "type_line": "Creature — Human Scout",
+   "oracle_text": "{T}: Add {U}. Spend this mana only to cast a creature spell.",
+   "colors": [
+    "U"
+   ],
+   "color_identity": [
+    "U"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "8",
+   "digital": false,
+   "rarity": "common",
+   "artist": "D. Sample-Hale",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "power": "1",
+   "toughness": "1"
+  },
+  {
+   "object": "card",
+   "id": "a3396f41-7a69-5ff3-917d-31749c1874f3",
+   "lang": "en",
+   "name": "Tidal Reprieve",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/a/3/a3396f41-7a69-5ff3-917d-31749c1874f3.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/a/3/a3396f41-7a69-5ff3-917d-31749c1874f3.jpg?1700000000"
+   },
+   "mana_cost": "{2}{U}",
+   "cmc": 0.0,
+   "type_line": "Instant",
+   "oracle_text": "Target creature gets +2/+2 until end of turn.\nDraw a card.",
+   "colors": [
+    "U"
+   ],
+   "color_identity": [
+    "U"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "9",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Élan Placeholder",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "ab8d6788-3971-55b3-bb38-c989d64b7f5f",
+   "lang": "en",
+   "name": "Rite of the Tidal Hour",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/a/b/ab8d6788-3971-55b3-bb38-c989d64b7f5f.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/a/b/ab8d6788-3971-55b3-bb38-c989d64b7f5f.jpg?1700000000"
+   },
+   "mana_cost": "{3}{U}",
+   "cmc": 0.0,
+   "type_line": "Sorcery",
+   "oracle_text": "Create two 1/1 colorless Spirit creature tokens with flying. (They can't be blocked except by creatures with flying or reach.)",
+   "colors": [
+    "U"
+   ],
+   "color_identity": [
+    "U"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "10",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Ada Fixture",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "flavor_text": "Midnight, give or take."
+  },
+  {
+   "object": "card",
+   "id": "482f7996-e663-5242-893d-33af75914b2e",
+   "lang": "en",
+   "name": "Tidal Colossus",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/4/8/482f7996-e663-5242-893d-33af75914b2e.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/4/8/482f7996-e663-5242-893d-33af75914b2e.jpg?1700000000"
+   },
+   "mana_cost": "{4}{U}{U}",
+   "cmc": 0.0,
+   "type_line": "Creature — Giant",
+   "oracle_text": "Trample\nWhen this creature enters, you gain 3 life.",
+   "colors": [
+    "U"
+   ],
+   "color_identity": [
+    "U"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "11",
+   "digital": false,
+   "rarity": "common",
+   "artist": "B. Testwright",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "power": "6",
+   "toughness": "5"
+  },
+  {
+   "object": "card",
+   "id": "9dc3cf41-42a8-50f6-a730-b0cfad491995",
+   "lang": "en",
+   "name": "Tidal Embrace",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/9/d/9dc3cf41-42a8-50f6-a730-b0cfad491995.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/9/d/9dc3cf41-42a8-50f6-a730-b0cfad491995.jpg?1700000000"
+   },
+   "mana_cost": "{1}{U}",
+   "cmc": 0.0,
+   "type_line": "Enchantment — Aura",
+   "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)",
+   "colors": [
+    "U"
+   ],
+   "color_identity": [
+    "U"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "12",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Corin Mockingbird",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "8ca008d4-16df-5ffa-9f0d-81a128cdb2c2",
+   "lang": "en",
+   "name": "Hollow Moth",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/8/c/8ca008d4-16df-5ffa-9f0d-81a128cdb2c2.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/8/c/8ca008d4-16df-5ffa-9f0d-81a128cdb2c2.jpg?1700000000"
+   },
+   "mana_cost": "{1}{B}",
+   "cmc": 0.0,
+   "type_line": "Creature — Moth",
+   "oracle_text": "Vigilance",
+   "colors": [
+    "B"
+   ],
+   "color_identity": [
+    "B"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "13",
+   "digital": false,
+   "rarity": "common",
+   "artist": "D. Sample-Hale",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "flavor_text": "It keeps the watch nobody asked it to keep.",
+   "power": "2",
+   "toughness": "1"
+  },
+  {
+   "object": "card",
+   "id": "f2253383-452f-580e-b76f-fe0bd536f8e6",
+   "lang": "en",
+   "name": "Hollow Apprentice",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/f/2/f2253383-452f-580e-b76f-fe0bd536f8e6.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/f/2/f2253383-452f-580e-b76f-fe0bd536f8e6.jpg?1700000000"
+   },
+   "mana_cost": "{B}",
+   "cmc": 0.0,
+   "type_line": "Creature — Human Scout",
+   "oracle_text": "{T}: Add {B}. Spend this mana only to cast a creature spell.",
+   "colors": [
+    "B"
+   ],
+   "color_identity": [
+    "B"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "14",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Élan Placeholder",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "power": "1",
+   "toughness": "1"
+  },
+  {
+   "object": "card",
+   "id": "fcaf9f42-7949-597d-a247-c778366dac94",
+   "lang": "en",
+   "name": "Hollow Reprieve",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/f/c/fcaf9f42-7949-597d-a247-c778366dac94.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/f/c/fcaf9f42-7949-597d-a247-c778366dac94.jpg?1700000000"
+   },
+   "mana_cost": "{2}{B}",
+   "cmc": 0.0,
+   "type_line": "Instant",
+   "oracle_text": "Target creature gets +2/+2 until end of turn.\nDraw a card.",
+   "colors": [
+    "B"
+   ],
+   "color_identity": [
+    "B"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "15",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Ada Fixture",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "ddf07169-f145-5464-b394-e6aac97e762b",
+   "lang": "en",
+   "name": "Rite of the Hollow Hour",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/d/d/ddf07169-f145-5464-b394-e6aac97e762b.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/d/d/ddf07169-f145-5464-b394-e6aac97e762b.jpg?1700000000"
+   },
+   "mana_cost": "{3}{B}",
+   "cmc": 0.0,
+   "type_line": "Sorcery",
+   "oracle_text": "Create two 1/1 colorless Spirit creature tokens with flying. (They can't be blocked except by creatures with flying or reach.)",
+   "colors": [
+    "B"
+   ],
+   "color_identity": [
+    "B"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "16",
+   "digital": false,
+   "rarity": "common",
+   "artist": "B. Testwright",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "flavor_text": "Midnight, give or take."
+  },
+  {
+   "object": "card",
+   "id": "6854ed73-11f3-594f-a924-a39d8e580546",
+   "lang": "en",
+   "name": "Hollow Colossus",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/6/8/6854ed73-11f3-594f-a924-a39d8e580546.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/6/8/6854ed73-11f3-594f-a924-a39d8e580546.jpg?1700000000"
+   },
+   "mana_cost": "{4}{B}{B}",
+   "cmc": 0.0,
+   "type_line": "Creature — Giant",
+   "oracle_text": "Trample\nWhen this creature enters, you gain 3 life.",
+   "colors": [
+    "B"
+   ],
+   "color_identity": [
+    "B"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "17",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Corin Mockingbird",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "power": "6",
+   "toughness": "5"
+  },
+  {
+   "object": "card",
+   "id": "cc3d1e83-9a26-5f05-a9c8-9a7fb984e03a",
+   "lang": "en",
+   "name": "Hollow Embrace",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/c/c/cc3d1e83-9a26-5f05-a9c8-9a7fb984e03a.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/c/c/cc3d1e83-9a26-5f05-a9c8-9a7fb984e03a.jpg?1700000000"
+   },
+   "mana_cost": "{1}{B}",
+   "cmc": 0.0,
+   "type_line": "Enchantment — Aura",
+   "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)",
+   "colors": [
+    "B"
+   ],
+   "color_identity": [
+    "B"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "18",
+   "digital": false,
+   "rarity": "common",
+   "artist": "D. Sample-Hale",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "f33fcf5a-e580-5808-a741-03817e76701f",
+   "lang": "en",
+   "name": "Cinder Lynx",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/f/3/f33fcf5a-e580-5808-a741-03817e76701f.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/f/3/f33fcf5a-e580-5808-a741-03817e76701f.jpg?1700000000"
+   },
+   "mana_cost": "{1}{R}",
+   "cmc": 0.0,
+   "type_line": "Creature — Lynx",
+   "oracle_text": "Vigilance",
+   "colors": [
+    "R"
+   ],
+   "color_identity": [
+    "R"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "19",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Élan Placeholder",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "flavor_text": "It keeps the watch nobody asked it to keep.",
+   "power": "2",
+   "toughness": "1"
+  },
+  {
+   "object": "card",
+   "id": "7946580b-79d2-5d4a-94c4-1779b5756528",
+   "lang": "en",
+   "name": "Cinder Apprentice",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/7/9/7946580b-79d2-5d4a-94c4-1779b5756528.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/7/9/7946580b-79d2-5d4a-94c4-1779b5756528.jpg?1700000000"
+   },
+   "mana_cost": "{R}",
+   "cmc": 0.0,
+   "type_line": "Creature — Human Scout",
+   "oracle_text": "{T}: Add {R}. Spend this mana only to cast a creature spell.",
+   "colors": [
+    "R"
+   ],
+   "color_identity": [
+    "R"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "20",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Ada Fixture",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "power": "1",
+   "toughness": "1"
+  },
+  {
+   "object": "card",
+   "id": "3c31f3d1-12cb-5209-bbf4-0d2a2f0fe117",
+   "lang": "en",
+   "name": "Cinder Reprieve",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/3/c/3c31f3d1-12cb-5209-bbf4-0d2a2f0fe117.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/3/c/3c31f3d1-12cb-5209-bbf4-0d2a2f0fe117.jpg?1700000000"
+   },
+   "mana_cost": "{2}{R}",
+   "cmc": 0.0,
+   "type_line": "Instant",
+   "oracle_text": "Target creature gets +2/+2 until end of turn.\nDraw a card.",
+   "colors": [
+    "R"
+   ],
+   "color_identity": [
+    "R"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "21",
+   "digital": false,
+   "rarity": "common",
+   "artist": "B. Testwright",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "c0a9eb8d-4345-5f65-a4c9-ff5a0362dd0c",
+   "lang": "en",
+   "name": "Rite of the Cinder Hour",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/c/0/c0a9eb8d-4345-5f65-a4c9-ff5a0362dd0c.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/c/0/c0a9eb8d-4345-5f65-a4c9-ff5a0362dd0c.jpg?1700000000"
+   },
+   "mana_cost": "{3}{R}",
+   "cmc": 0.0,
+   "type_line": "Sorcery",
+   "oracle_text": "Create two 1/1 colorless Spirit creature tokens with flying. (They can't be blocked except by creatures with flying or reach.)",
+   "colors": [
+    "R"
+   ],
+   "color_identity": [
+    "R"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "22",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Corin Mockingbird",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "flavor_text": "Midnight, give or take."
+  },
+  {
+   "object": "card",
+   "id": "13fb7cfa-26ed-500d-88c7-18233f71db8c",
+   "lang": "en",
+   "name": "Cinder Colossus",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/1/3/13fb7cfa-26ed-500d-88c7-18233f71db8c.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/1/3/13fb7cfa-26ed-500d-88c7-18233f71db8c.jpg?1700000000"
+   },
+   "mana_cost": "{4}{R}{R}",
+   "cmc": 0.0,
+   "type_line": "Creature — Giant",
+   "oracle_text": "Trample\nWhen this creature enters, you gain 3 life.",
+   "colors": [
+    "R"
+   ],
+   "color_identity": [
+    "R"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "23",
+   "digital": false,
+   "rarity": "common",
+   "artist": "D. Sample-Hale",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "power": "6",
+   "toughness": "5"
+  },
+  {
+   "object": "card",
+   "id": "cd71418c-5a74-55fd-9a1e-0b50d1cbb0aa",
+   "lang": "en",
+   "name": "Cinder Embrace",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/c/d/cd71418c-5a74-55fd-9a1e-0b50d1cbb0aa.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/c/d/cd71418c-5a74-55fd-9a1e-0b50d1cbb0aa.jpg?1700000000"
+   },
+   "mana_cost": "{1}{R}",
+   "cmc": 0.0,
+   "type_line": "Enchantment — Aura",
+   "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)",
+   "colors": [
+    "R"
+   ],
+   "color_identity": [
+    "R"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "24",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Élan Placeholder",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "51c1b406-d74e-514f-b86c-97b5890972fa",
+   "lang": "en",
+   "name": "Mossback Tortoise",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/5/1/51c1b406-d74e-514f-b86c-97b5890972fa.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/5/1/51c1b406-d74e-514f-b86c-97b5890972fa.jpg?1700000000"
+   },
+   "mana_cost": "{1}{G}",
+   "cmc": 0.0,
+   "type_line": "Creature — Tortoise",
+   "oracle_text": "Vigilance",
+   "colors": [
+    "G"
+   ],
+   "color_identity": [
+    "G"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "25",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Ada Fixture",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "flavor_text": "It keeps the watch nobody asked it to keep.",
+   "power": "2",
+   "toughness": "1"
+  },
+  {
+   "object": "card",
+   "id": "36266283-a6a2-536b-b430-ce88252dbbae",
+   "lang": "en",
+   "name": "Mossback Apprentice",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/3/6/36266283-a6a2-536b-b430-ce88252dbbae.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/3/6/36266283-a6a2-536b-b430-ce88252dbbae.jpg?1700000000"
+   },
+   "mana_cost": "{G}",
+   "cmc": 0.0,
+   "type_line": "Creature — Human Scout",
+   "oracle_text": "{T}: Add {G}. Spend this mana only to cast a creature spell.",
+   "colors": [
+    "G"
+   ],
+   "color_identity": [
+    "G"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "26",
+   "digital": false,
+   "rarity": "common",
+   "artist": "B. Testwright",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "power": "1",
+   "toughness": "1"
+  },
+  {
+   "object": "card",
+   "id": "bb3bde02-3b4d-5285-9c3c-f2ab2282bff6",
+   "lang": "en",
+   "name": "Mossback Reprieve",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/b/b/bb3bde02-3b4d-5285-9c3c-f2ab2282bff6.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/b/b/bb3bde02-3b4d-5285-9c3c-f2ab2282bff6.jpg?1700000000"
+   },
+   "mana_cost": "{2}{G}",
+   "cmc": 0.0,
+   "type_line": "Instant",
+   "oracle_text": "Target creature gets +2/+2 until end of turn.\nDraw a card.",
+   "colors": [
+    "G"
+   ],
+   "color_identity": [
+    "G"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "27",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Corin Mockingbird",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "f0061b18-319a-5cc0-87b7-b0fc2780e742",
+   "lang": "en",
+   "name": "Rite of the Mossback Hour",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/f/0/f0061b18-319a-5cc0-87b7-b0fc2780e742.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/f/0/f0061b18-319a-5cc0-87b7-b0fc2780e742.jpg?1700000000"
+   },
+   "mana_cost": "{3}{G}",
+   "cmc": 0.0,
+   "type_line": "Sorcery",
+   "oracle_text": "Create two 1/1 colorless Spirit creature tokens with flying. (They can't be blocked except by creatures with flying or reach.)",
+   "colors": [
+    "G"
+   ],
+   "color_identity": [
+    "G"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "28",
+   "digital": false,
+   "rarity": "common",
+   "artist": "D. Sample-Hale",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "flavor_text": "Midnight, give or take."
+  },
+  {
+   "object": "card",
+   "id": "81690f60-4cda-5abf-adbb-6ac6da1c1d07",
+   "lang": "en",
+   "name": "Mossback Colossus",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/8/1/81690f60-4cda-5abf-adbb-6ac6da1c1d07.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/8/1/81690f60-4cda-5abf-adbb-6ac6da1c1d07.jpg?1700000000"
+   },
+   "mana_cost": "{4}{G}{G}",
+   "cmc": 0.0,
+   "type_line": "Creature — Giant",
+   "oracle_text": "Trample\nWhen this creature enters, you gain 3 life.",
+   "colors": [
+    "G"
+   ],
+   "color_identity": [
+    "G"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "29",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Élan Placeholder",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "power": "6",
+   "toughness": "5"
+  },
+  {
+   "object": "card",
+   "id": "82c2285d-b4d9-5d43-a6b0-372bc123621b",
+   "lang": "en",
+   "name": "Mossback Embrace",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/8/2/82c2285d-b4d9-5d43-a6b0-372bc123621b.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/8/2/82c2285d-b4d9-5d43-a6b0-372bc123621b.jpg?1700000000"
+   },
+   "mana_cost": "{1}{G}",
+   "cmc": 0.0,
+   "type_line": "Enchantment — Aura",
+   "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)",
+   "colors": [
+    "G"
+   ],
+   "color_identity": [
+    "G"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "30",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Ada Fixture",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "e4de84ed-d4f4-5e25-ba9c-142883151611",
+   "lang": "en",
+   "name": "Brass Weathervane",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/e/4/e4de84ed-d4f4-5e25-ba9c-142883151611.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/e/4/e4de84ed-d4f4-5e25-ba9c-142883151611.jpg?1700000000"
+   },
+   "mana_cost": "{2}",
+   "cmc": 0.0,
+   "type_line": "Artifact",
+   "oracle_text": "{1}, {T}: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+   "colors": [],
+   "color_identity": [],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "31",
+   "digital": false,
+   "rarity": "common",
+   "artist": "B. Testwright",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "f8f27573-1eb9-590f-9b0f-4506a8186b93",
+   "lang": "en",
+   "name": "Driftwood Golem",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/f/8/f8f27573-1eb9-590f-9b0f-4506a8186b93.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/f/8/f8f27573-1eb9-590f-9b0f-4506a8186b93.jpg?1700000000"
+   },
+   "mana_cost": "{4}",
+   "cmc": 0.0,
+   "type_line": "Artifact Creature — Golem",
+   "oracle_text": "",
+   "colors": [],
+   "color_identity": [],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "32",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Corin Mockingbird",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "flavor_text": "Nobody built it. It just washed up finished.",
+   "power": "3",
+   "toughness": "4"
+  },
+  {
+   "object": "card",
+   "id": "84590912-04ae-55ad-b0e7-f85035a90e3f",
+   "lang": "en",
+   "name": "Shoal Crossing",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/8/4/84590912-04ae-55ad-b0e7-f85035a90e3f.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/8/4/84590912-04ae-55ad-b0e7-f85035a90e3f.jpg?1700000000"
+   },
+   "mana_cost": "",
+   "cmc": 0.0,
+   "type_line": "Land",
+   "oracle_text": "This land enters tapped.\n{T}: Add {G} or {U}.",
+   "colors": [],
+   "color_identity": [
+    "G",
+    "U"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "33",
+   "digital": false,
+   "rarity": "common",
+   "artist": "D. Sample-Hale",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "c92e0757-514f-549c-9ade-696b1436606f",
+   "lang": "en",
+   "name": "Twinned Current",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/c/9/c92e0757-514f-549c-9ade-696b1436606f.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/c/9/c92e0757-514f-549c-9ade-696b1436606f.jpg?1700000000"
+   },
+   "mana_cost": "{W/U}{W/U}",
+   "cmc": 0.0,
+   "type_line": "Instant",
+   "oracle_text": "Counter target spell unless its controller pays {2}.",
+   "colors": [
+    "W",
+    "U"
+   ],
+   "color_identity": [
+    "W",
+    "U"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "34",
+   "digital": false,
+   "rarity": "uncommon",
+   "artist": "Élan Placeholder",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "b0bfbd95-2c44-57c9-bfa2-fb46e1289f4d",
+   "lang": "en",
+   "name": "Marrow Tithe",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/b/0/b0bfbd95-2c44-57c9-bfa2-fb46e1289f4d.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/b/0/b0bfbd95-2c44-57c9-bfa2-fb46e1289f4d.jpg?1700000000"
+   },
+   "mana_cost": "{1}{B/P}",
+   "cmc": 0.0,
+   "type_line": "Sorcery",
+   "oracle_text": "({B/P} can be paid with either {B} or 2 life.)\nTarget player discards a card.",
+   "colors": [
+    "B"
+   ],
+   "color_identity": [
+    "B"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "35",
+   "digital": false,
+   "rarity": "uncommon",
+   "artist": "Ada Fixture",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "6dfa99ca-31a4-5d84-87b6-f71f91204312",
+   "lang": "en",
+   "name": "Rimeglass Idol",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/6/d/6dfa99ca-31a4-5d84-87b6-f71f91204312.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/6/d/6dfa99ca-31a4-5d84-87b6-f71f91204312.jpg?1700000000"
+   },
+   "mana_cost": "{S}{S}",
+   "cmc": 0.0,
+   "type_line": "Snow Artifact",
+   "oracle_text": "{S}: This artifact becomes a 3/3 Golem artifact creature until end of turn. ({S} can be paid with one mana from a snow source.)",
+   "colors": [],
+   "color_identity": [],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "36",
+   "digital": false,
+   "rarity": "uncommon",
+   "artist": "B. Testwright",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "bc0413cd-8ce1-5098-a5ad-4cf4055e655a",
+   "lang": "en",
+   "name": "Kindling Surge",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/b/c/bc0413cd-8ce1-5098-a5ad-4cf4055e655a.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/b/c/bc0413cd-8ce1-5098-a5ad-4cf4055e655a.jpg?1700000000"
+   },
+   "mana_cost": "{X}{R}",
+   "cmc": 0.0,
+   "type_line": "Sorcery",
+   "oracle_text": "Kindling Surge deals X damage to target creature or planeswalker.",
+   "colors": [
+    "R"
+   ],
+   "color_identity": [
+    "R"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "37",
+   "digital": false,
+   "rarity": "uncommon",
+   "artist": "Corin Mockingbird",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "c3335512-2ade-5785-b118-b66f58e8898f",
+   "lang": "en",
+   "name": "Voidglass Seer",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/c/3/c3335512-2ade-5785-b118-b66f58e8898f.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/c/3/c3335512-2ade-5785-b118-b66f58e8898f.jpg?1700000000"
+   },
+   "mana_cost": "{2}{C}",
+   "cmc": 0.0,
+   "type_line": "Creature — Eldrazi Drone",
+   "oracle_text": "({C} represents colorless mana.)\nWhen you cast this spell, look at the top two cards of your library.",
+   "colors": [],
+   "color_identity": [],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "38",
+   "digital": false,
+   "rarity": "uncommon",
+   "artist": "D. Sample-Hale",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "power": "3",
+   "toughness": "2"
+  },
+  {
+   "object": "card",
+   "id": "d81b5b8d-495e-571d-a184-cf06b2085ea1",
+   "lang": "en",
+   "name": "Monolith of Twos",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/d/8/d81b5b8d-495e-571d-a184-cf06b2085ea1.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/d/8/d81b5b8d-495e-571d-a184-cf06b2085ea1.jpg?1700000000"
+   },
+   "mana_cost": "{2/W}{2/W}",
+   "cmc": 0.0,
+   "type_line": "Artifact",
+   "oracle_text": "{T}: Add one mana of any color.",
+   "colors": [
+    "W"
+   ],
+   "color_identity": [
+    "W"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "39",
+   "digital": false,
+   "rarity": "uncommon",
+   "artist": "Élan Placeholder",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "9030aa57-5808-55ca-95e6-1bd7171e7276",
+   "lang": "en",
+   "name": "Gilded Truce",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/9/0/9030aa57-5808-55ca-95e6-1bd7171e7276.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/9/0/9030aa57-5808-55ca-95e6-1bd7171e7276.jpg?1700000000"
+   },
+   "mana_cost": "{1}{W}{B}",
+   "cmc": 0.0,
+   "type_line": "Instant",
+   "oracle_text": "Exile target nonland permanent with mana value 3 or less.",
+   "colors": [
+    "W",
+    "B"
+   ],
+   "color_identity": [
+    "W",
+    "B"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "40",
+   "digital": false,
+   "rarity": "uncommon",
+   "artist": "Ada Fixture",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "flavor_text": "Signed in gold, sealed in grudges."
+  },
+  {
+   "object": "card",
+   "id": "fec6b750-e02f-5c92-8e5a-741b79a69c4a",
+   "lang": "en",
+   "name": "Tollkeeper of the Ford",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/f/e/fec6b750-e02f-5c92-8e5a-741b79a69c4a.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/f/e/fec6b750-e02f-5c92-8e5a-741b79a69c4a.jpg?1700000000"
+   },
+   "mana_cost": "{2}{G}",
+   "cmc": 0.0,
+   "type_line": "Creature — Human Druid",
+   "oracle_text": "Whenever a land you control enters, put a +1/+1 counter on this creature.",
+   "colors": [
+    "G"
+   ],
+   "color_identity": [
+    "G"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "41",
+   "digital": false,
+   "rarity": "uncommon",
+   "artist": "B. Testwright",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "power": "2",
+   "toughness": "3"
+  },
+  {
+   "object": "card",
+   "id": "d83d0741-26c2-5f39-a0ed-c03f4d42b277",
+   "lang": "en",
+   "name": "Sunken Reliquary",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/d/8/d83d0741-26c2-5f39-a0ed-c03f4d42b277.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/d/8/d83d0741-26c2-5f39-a0ed-c03f4d42b277.jpg?1700000000"
+   },
+   "mana_cost": "{3}",
+   "cmc": 0.0,
+   "type_line": "Artifact",
+   "oracle_text": "{T}: Add {C}{C}.\n{4}, {T}, Sacrifice this artifact: Draw two cards.",
+   "colors": [],
+   "color_identity": [],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "42",
+   "digital": false,
+   "rarity": "uncommon",
+   "artist": "Corin Mockingbird",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "05cd44e9-4050-5266-8c00-2494ffac986a",
+   "lang": "en",
+   "name": "Hush of the Reeds",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/0/5/05cd44e9-4050-5266-8c00-2494ffac986a.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/0/5/05cd44e9-4050-5266-8c00-2494ffac986a.jpg?1700000000"
+   },
+   "mana_cost": "{U}",
+   "cmc": 0.0,
+   "type_line": "Instant",
+   "oracle_text": "Return target attacking creature to its owner's hand.",
+   "colors": [
+    "U"
+   ],
+   "color_identity": [
+    "U"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "43",
+   "digital": false,
+   "rarity": "uncommon",
+   "artist": "D. Sample-Hale",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "flavor_text": "Even the frogs agreed to it."
+  },
+  {
+   "object": "card",
+   "id": "4b5e7fc9-9297-5fb5-880e-3fc56d15ce09",
+   "lang": "en",
+   "name": "Ember-Fed Whelp",
+   "released_at": "2031-04-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/4/b/4b5e7fc9-9297-5fb5-880e-3fc56d15ce09.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/4/b/4b5e7fc9-9297-5fb5-880e-3fc56d15ce09.jpg?1700000000"
+   },
+   "mana_cost": "{1}{R}",
+   "cmc": 0.0,
+   "type_line": "Creature — Dragon",
+   "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+   "colors": [
+    "R"
+   ],
+   "color_identity": [
+    "R"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fxs",
+   "set_name": "Fixture Shoals",
+   "set_type": "expansion",
+   "collector_number": "44",
+   "digital": false,
+   "rarity": "uncommon",
+   "artist": "Élan Placeholder",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "power": "1",
+   "toughness": "1"
+  },
+  null,
+  17,
+  "a string"
+ ]
+}

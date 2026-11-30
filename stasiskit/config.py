@@ -8,6 +8,8 @@ import math
 import os
 import tomllib
 
+from . import __version__
+
 DEFAULTS = {
     "companion": "gemma",        # companion id (file name in companions/)
     "always_show_companion": False,  # keep the companion portrait visible even when quiet
@@ -27,12 +29,18 @@ DEFAULTS = {
     "hud_seconds": 7.0,          # HUD auto-hides after this many idle seconds
     "brightness": 1.0,
     "master_volume": 0.8,
+    "cards_online": True,        # Arcane Archive: fetch real Magic cards from Scryfall (false = cache/originals only)
+    "cards_user_agent": f"StasisKit/{__version__}",  # the User-Agent sent to Scryfall: the app, nothing of you
+    "cards_source": "",          # Arcane Archive: which cards to deal; "" = resume the last source
 }
 
+STATE_VERSION = 2                # 2: the Arcane Archive's saved variant is a source of cards, not a card
 RENDER_MODES = ("ascii", "blocks")
 END_ACTIONS = ("dark", "dim", "exit")
 AUDIO_BACKENDS = ("auto", "paplay", "pw-cat", "pacat", "aplay", "sox", "ffplay")   # engine.BACKENDS
-CHOICES = {"render_mode": RENDER_MODES, "on_timer_end": END_ACTIONS, "audio_backend": AUDIO_BACKENDS}
+CARD_SOURCES = ("", "boosters + vault", "boosters", "vault", "crew originals")     # "" or one of Cards.variants
+CHOICES = {"render_mode": RENDER_MODES, "on_timer_end": END_ACTIONS, "audio_backend": AUDIO_BACKENDS,
+           "cards_source": CARD_SOURCES}
 RANGES = {"fps": (4, 60), "chattiness": (0, 3), "timer_minutes": (0, 600),
           "brightness": (0.1, 1.0), "master_volume": (0.0, 1.0)}   # other numbers: >= 0
 
@@ -74,7 +82,10 @@ def _num(v, lo=0.0, hi=math.inf):
     """A finite number (or numeric string) clamped to lo..hi."""
     if isinstance(v, bool) or not isinstance(v, (int, float, str)):
         raise TypeError(v)
-    x = float(v)
+    try:
+        x = float(v)
+    except OverflowError:                       # a 400-digit integer in a hand-edited file: just a bad value
+        raise ValueError(v) from None
     if not math.isfinite(x):
         raise ValueError(v)
     return min(hi, max(lo, x))
@@ -174,6 +185,8 @@ def clean_state(st):
                 out[k] = fn(out[k])
             except (TypeError, ValueError, AttributeError):
                 del out[k]
+    if out.get("_v") != STATE_VERSION:           # an older state: its cards variant was a card number, which
+        out.get("variants", {}).pop("cards", None)   # would now pick an arbitrary source - start from the default
     return out
 
 
@@ -220,7 +233,7 @@ def load_state():
 
 
 def save_state(state):
-    data = json.dumps(state, indent=1, sort_keys=True)   # before touching the file
+    data = json.dumps({**state, "_v": STATE_VERSION}, indent=1, sort_keys=True)   # before touching the file
     try:
         os.makedirs(config_dir(), exist_ok=True)
         tmp = state_path() + ".tmp"
@@ -251,4 +264,9 @@ on_timer_end = "dark"        # "dark", "dim" or "exit"
 audio = true
 audio_backend = "auto"       # auto, paplay, pw-cat, pacat, aplay, sox, ffplay
 hud_seconds = 7
+cards_online = true          # Arcane Archive: fetch real Magic cards and their art from Scryfall
+                             # (only while that view is open; false = cached packs or the original cards)
+# cards_user_agent = ""      # User-Agent sent with those requests (default: StasisKit and its version)
+cards_source = ""            # "" = resume the last one, or always start with "boosters + vault", "boosters",
+                             # "vault" (famous cards only) or "crew originals" (the original cards only)
 """

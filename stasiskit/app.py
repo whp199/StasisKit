@@ -6,6 +6,8 @@ import signal
 import sys
 import time
 
+import numpy as np
+
 from . import ui
 from .audio.engine import AudioClient
 from .audio.sources import LAYER_KEYS, LAYER_PRESETS
@@ -105,7 +107,7 @@ class App:
         if key is None:
             return 0
         s = str(key).strip().lower()
-        if s.isdigit():
+        if s.isascii() and s.isdecimal() and len(s) <= 4:   # (not '²', not a 5000-digit string: those are names)
             return ((10 if s == "0" else int(s)) - 1) % len(SCENES)   # 0 is the tenth view, like the key
         for i, cls in enumerate(SCENES):
             if cls.key == s or cls.title.lower() == s:
@@ -157,6 +159,20 @@ class App:
         p = SCENE_LINE_P.get(self.cfg["chattiness"], 0.6) * (1.0 if by_user else 0.5)
         if not self.screensaver and random.random() < p:
             self.say(f"scene.{sc.key}")
+
+    def _clear_kept(self, cv):
+        """Empty the cells the view keeps clear (the Arcane Archive: a card face showing art) while a panel is up.
+        Art is never shown without its artist and copyright lines, and a panel or the breathing guide could cover
+        them (or dim the art): so the face gives way to the empty table until the panel closes."""
+        for x, y, w, h in ui.keep_clear(self):
+            x0, y0, x1, y1 = max(0, x), max(0, y), min(cv.w, x + w), min(cv.h, y + h)
+            if x1 > x0 and y1 > y0:
+                # the empty table: each row blends from the cells just left of the face to those just right of it
+                left = cv.bg[y0:y1, x0 - 1 if x0 > 0 else min(x1, cv.w - 1)]
+                right = cv.bg[y0:y1, x1 if x1 < cv.w else max(x0 - 1, 0)]
+                t = np.linspace(0.0, 1.0, x1 - x0, dtype=np.float32)[None, :, None]
+                cv.ch[y0:y1, x0:x1] = " "
+                cv.bg[y0:y1, x0:x1] = left[:, None] * (1.0 - t) + right[:, None] * t
 
     def audio_event(self, name, **kw):
         self.audio.event(name, **kw)
@@ -278,6 +294,10 @@ class App:
         elif k in ("v", "V"):
             sc = self.scene
             sc.next_variant(1 if k == "v" else -1)
+            self.variants[sc.key] = sc.variant
+        elif k == "o" and hasattr(self.scene, "cycle_source"):
+            sc = self.scene                     # the Arcane Archive: v / V turn its cards, o picks where they come from
+            sc.cycle_source()
             self.variants[sc.key] = sc.variant
         elif k == "m":
             self.panel = "mixer"
@@ -412,6 +432,13 @@ class App:
                     self._switch_now(tr["to"], tr["user"])
                     tr["phase"] = "in"
                     tr["t0"] = now
+                    tr["wait"] = 1             # the fade-in starts after the new view's first frame
+            elif tr.get("wait"):
+                # A view's first frame can be slow (it sizes its world and builds models then): keep the screen
+                # dark through it and start the clock afterwards, so the fade-in never jumps ahead.
+                tr["wait"] -= 1
+                tr["t0"] = now
+                self.trans_gain = 0.0
             else:
                 self.trans_gain = min(1.0, el / 0.7)
                 if el >= 0.7:
@@ -476,6 +503,8 @@ class App:
             return 0.0
         sc = self.scene
         sc.render(cv, self.mode)
+        if self.panel in ("boot", "breathe", "mixer", "timer", "help"):
+            self._clear_kept(cv)
         if self.panel == "boot":
             cv.scale(0.45)
             ui.draw_boot(cv, self, now)

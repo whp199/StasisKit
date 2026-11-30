@@ -1,7 +1,7 @@
 """Sound generators.  Every source renders one stereo block (2, BLOCK) per call.
 
-All synthesis is procedural - nothing is sampled - so StasisKit runs fully
-offline and the sounds never loop.
+All synthesis is procedural - nothing is sampled - so the sound needs no files
+or network, and it never loops.
 """
 
 import math
@@ -10,6 +10,8 @@ import numpy as np
 
 from .dsp import (BLOCK, F_SAFE, FREQS, NFFT, SR, TAU, GrainBus, Param, Partials, RandomWalks,
                   SpectralNoise, bandpass, highpass, lowpass, normalize, pan_gains, peak, tilt)
+from .cardtable import CardTable
+from .garden import NightGarden, Water
 from .sacred import CathedralAir, Organ
 
 DT = BLOCK / SR
@@ -721,37 +723,24 @@ class Wind(Source):
 
 
 class Stream(Source):
+    """Running water: ringing air bubbles over a soft wash (the model is garden.Water)."""
     key = "stream"
     label = "STREAM"
     presets = ("brook", "trickle", "river")
     wet = 0.15
+    LEVEL = 1.3          # the brook then peaks where "steady" rain does and is 4 LU softer: a calm layer
 
     def __init__(self, rng):
         super().__init__(rng)
-        self.gen = SpectralNoise(rng)
-        self.bus = GrainBus(3.0)
-        self.base = bandpass(260, 6500, 2) * tilt(-0.35)
-        self.walk = RandomWalks(3, rng, rate=0.4, smooth=0.25)
+        self.water = Water(rng, self.preset)
+        self.water.level = self.LEVEL
 
-    def _bubble(self, f0, amp, pan):
-        rng = self.rng
-        tau = rng.uniform(0.006, 0.03) * (900 / f0) ** 0.5
-        n = int(min(0.12, tau * 6) * SR)
-        g = _chirp(f0, f0 * rng.uniform(1.15, 1.9), n) * _exp_env(n, tau) * _attack(n, 0.0015)
-        self.bus.add(g, rng.integers(BLOCK), amp, pan)
+    def set_preset(self, name, instant=False):
+        super().set_preset(name)
+        self.water.set(self.preset, instant)     # otherwise the water swells or thins over a few seconds
 
     def render(self):
-        rng = self.rng
-        cfg = {"brook": (0.11, 70, 500, 2400), "trickle": (0.05, 45, 700, 3200), "river": (0.13, 110, 300, 1500)}[self.preset]
-        w = self.walk.step()
-        m = self.base.copy()
-        for _ in range(3):
-            m += peak(rng.uniform(cfg[2], cfg[3] * 1.4), 0.25, rng.uniform(0.0, 1.8))
-        out = self.gen.render(normalize(m, cfg[0] * (0.7 + 0.5 * w[0])))
-        for _ in range(rng.poisson(cfg[1] * (0.6 + 0.8 * w[1]) * DT)):
-            f0 = math.exp(rng.uniform(math.log(cfg[2]), math.log(cfg[3])))
-            self._bubble(f0, min(1.0, rng.exponential(0.2)) * 0.32, rng.uniform(-0.8, 0.8))
-        return out + self.bus.pull()
+        return self.water.render()
 
 
 class Crickets(Source):
@@ -864,6 +853,16 @@ class DeepSea(Source):
     presets = ("whale song", "trench", "kelp")
     wet = 0.6
 
+    # whale song, sung while the Abyssal Tank reports a whale in view (event "whale").  The whale in view
+    # is the singer: the preset's own calls make way for it, so its song must not be softer than they are
+    # by much (at full level it is 1 dB under them, A-weighted while sounding, and 4 dB under at the view's
+    # usual level 0.5; never louder than they are; it swells in over a quarter of a second or more, so it
+    # never startles).  The taps of its diffuse tail (seconds, gain) and the pause between two phrases (s):
+    SONG_AMP = 0.11
+    SONG_TAIL = ((0.13, 0.5), (0.29, 0.4), (0.47, 0.3), (0.71, 0.22), (1.03, 0.15), (1.49, 0.1), (2.11, 0.06))
+    SONG_GAP = (10.0, 22.0)
+    SONG_AHEAD = 3 * BLOCK          # samples of song made ahead of time: a little each block, never a unit at once
+
     def __init__(self, rng):
         super().__init__(rng)
         self.rumble = SpectralNoise(rng)
@@ -872,6 +871,11 @@ class DeepSea(Source):
         self.bus = GrainBus(16.0)
         self.next = rng.uniform(3, 8)
         self.bub_next = rng.uniform(5, 15)
+        # the song has its own state, made on the first "whale" event: until then (and so for every
+        # listener who never sees a whale) this source draws no extra random numbers and sounds as ever
+        self.song = None
+        self.clock = 0                  # samples rendered, and when the calls already in the bus have ended
+        self.calls_end = 0
 
     def _call(self):
         rng = self.rng
@@ -891,6 +895,99 @@ class DeepSea(Source):
         env = np.sin(np.pi * x) ** 1.4 * (0.8 + 0.2 * np.sin(TAU * 1.3 * x * dur))
         return g * env
 
+    def event(self, name, level=0.0, pan=0.0, **kw):
+        """"whale": a whale is in view (level 0..1, how much of it; pan -1..1, where).  The scene repeats
+        it while that lasts; song answers for as long as it keeps coming.  Arguments that are not finite
+        numbers make the event count for nothing; nothing here ever raises."""
+        if name != "whale":
+            return
+        try:
+            level, pan = float(level), float(pan)
+        except (TypeError, ValueError, OverflowError):
+            return
+        if not (math.isfinite(level) and math.isfinite(pan)):
+            return
+        if self.song is None:
+            rng = np.random.default_rng(int(self.rng.integers(1 << 31)))
+            self.song = dict(rng=rng, bus=GrainBus(16.0), level=0.0, pan=0.0, age=99.0,
+                             wait=float(rng.uniform(1.5, 4.0)), units=[], end=0, amp=0.0, near=0.0, far=0.0)
+        so = self.song
+        so["level"], so["pan"], so["age"] = min(1.0, max(0.0, level)), min(1.0, max(-1.0, pan)), 0.0
+
+    @staticmethod
+    def _unit(rng, f_from, start):
+        """The shape of one unit of song, starting `start` samples into the stream: a long glide (down, up,
+        or over a hump) with a few harmonics and a slow vibrato that grows, between about 100 and 900 Hz,
+        1-4 s long, with a soft attack and release.  Numbers only: _unit_part() sings it a piece at a time.
+        Its "f1" is the pitch it ends on (the next unit of the phrase starts near it)."""
+        dur = float(rng.uniform(1.0, 4.0))
+        n = int(dur * SR)
+        f0 = float(np.clip(f_from * 2.0 ** rng.uniform(-0.3, 0.3), 110.0, 820.0))
+        f1 = float(np.clip(f0 * 2.0 ** (rng.choice((-1.0, 1.0)) * rng.uniform(0.35, 1.3)), 100.0, 900.0))
+        bend = float(rng.uniform(0.7, 1.6))
+        hump = float(rng.uniform(-0.3, 0.3)) if rng.random() < 0.4 else 0.0     # ... over a hump or through a dip
+        vib = TAU * float(rng.uniform(3.0, 5.0)) * dur
+        amps = (1.0, float(rng.uniform(0.25, 0.5)), float(rng.uniform(0.1, 0.3)), float(rng.uniform(0.03, 0.12)))
+        # heard across water the high harmonics of a high unit fade first: no thin whine near 2-4 kHz
+        fm = math.sqrt(f0 * f1)
+        amps = tuple(a / (1.0 + (k * fm / 1600.0) ** 2) for k, a in enumerate(amps, 1))
+        up, down = min(0.45, float(rng.uniform(0.25, 0.6)) / dur), min(0.5, float(rng.uniform(0.5, 1.1)) / dur)
+        return dict(start=start, n=n, i=0, dx=1.0 / max(n - 1, 1), f0=f0, f1=f1, octs=math.log2(f1 / f0), bend=bend,
+                    hump=hump, vib=vib, amps=amps, up=up, down=down, ph=0.0,
+                    trem=TAU * float(rng.uniform(0.5, 1.2)) * dur)
+
+    @staticmethod
+    def _unit_part(u, a, b):
+        """Samples a..b of a unit (see _unit), its phase running on from the samples made before."""
+        x = np.arange(a, b) * u["dx"]
+        octs = u["octs"] * (x * x * (3.0 - 2.0 * x)) ** u["bend"]
+        if u["hump"]:
+            octs = octs + u["hump"] * np.sin(np.pi * x) ** 2
+        f = np.clip(u["f0"] * 2.0 ** octs, 100.0, 900.0) * (1.0 + (0.002 + 0.007 * x) * np.sin(u["vib"] * x))
+        ph = u["ph"] + np.cumsum(f) * (TAU / SR)
+        u["ph"] = float(ph[-1]) % TAU
+        g = sum(amp * np.sin(k * ph) for k, amp in enumerate(u["amps"], 1))
+        env = np.minimum(np.clip(x / u["up"], 0.0, 1.0), np.clip((1.0 - x) / u["down"], 0.0, 1.0))
+        env = 0.5 - 0.5 * np.cos(np.pi * env)               # raised cosine: it starts and ends at rest
+        return g * env * (0.85 + 0.15 * np.sin(u["trem"] * x))
+
+    def _sing(self):
+        """Song into its own bus while a whale is in view: sparse phrases of a few units, each followed by
+        a tail of ever fainter, ever later echoes, by turns left and right, as if heard across open water.
+        A phrase is planned as numbers and sung a block at a time, a little ahead of time, so no block
+        costs much more than another.  The preset's own calls make way: one singer at a time."""
+        so = self.song
+        so["age"] += DT
+        rng, bus, now = so["rng"], so["bus"], self.clock
+        level = so["level"] if so["age"] < 2.0 else 0.0     # (the scene has stopped reporting: the whale is gone)
+        if level > 0.05 or so["end"] > now:                 # in view, or its phrase still sounding: no calls
+            self.next = max(self.next, 4.0, (so["end"] - now) / SR + 2.0)
+        so["wait"] -= DT
+        if so["wait"] <= 0.0 and not so["units"] and level > 0.05 and now >= self.calls_end:
+            so["amp"] = self.SONG_AMP * (0.4 + 0.6 * level) * (0.6 if self.preset == "kelp" else 1.0)
+            to = float(np.clip(0.7 * so["pan"] + rng.uniform(-0.2, 0.2), -0.7, 0.7))
+            so["near"], so["far"] = min(max(to - 0.3, -1.0), 1.0), min(max(to + 0.3, -1.0), 1.0)
+            f, at = float(rng.uniform(160.0, 520.0)), now
+            for _ in range(int(rng.integers(2, 5))):
+                u = self._unit(rng, f, at)
+                so["units"].append(u)
+                f = u["f1"]
+                at += u["n"] + int(rng.uniform(0.4, 1.5) * SR)
+            so["end"] = at + int(self.SONG_TAIL[-1][0] * SR)
+            so["wait"] = (at - now) / SR + float(rng.uniform(*self.SONG_GAP))    # many seconds of rest after it
+        upto = now + self.SONG_AHEAD
+        for u in so["units"]:
+            a, b = u["i"], min(u["n"], upto - u["start"])
+            if b > a:
+                seg = self._unit_part(u, a, b)
+                off = u["start"] + a - now
+                bus.add(seg, off, so["amp"], so["near"])
+                for k, (delay, gain) in enumerate(self.SONG_TAIL):
+                    bus.add(seg, off + int(delay * SR), so["amp"] * gain, so["far"] if k % 2 else so["near"])
+                u["i"] = b
+        so["units"] = [u for u in so["units"] if u["i"] < u["n"]]
+        return bus.pull()
+
     def render(self):
         rng = self.rng
         w = self.walk.step()[0]
@@ -905,6 +1002,7 @@ class DeepSea(Source):
                 call = self._call()
                 self.bus.add(call, off, amp, pan)
                 off += len(call) + int(rng.uniform(0.3, 1.5) * SR)
+            self.calls_end = self.clock + off               # (a whale's song waits for these to end)
         self.bub_next -= DT
         if self.bub_next <= 0:
             self.bub_next = rng.uniform(4, 14) if self.preset != "kelp" else rng.uniform(1, 4)
@@ -915,7 +1013,12 @@ class DeepSea(Source):
                 g = _chirp(f0, f0 * 1.7, n) * _exp_env(n, 0.025)
                 base += int(rng.exponential(0.07) * SR)
                 self.bus.add(g, base, rng.uniform(0.03, 0.09), rng.uniform(-0.5, 0.5))
-        return out + self.bus.pull()
+        if self.song is None:
+            self.clock += BLOCK
+            return out + self.bus.pull()
+        out = out + self.bus.pull() + self._sing()
+        self.clock += BLOCK
+        return out
 
 
 class ShipHum(Source):
@@ -952,11 +1055,26 @@ class ShipHum(Source):
 
 
 class Pool(Source):
-    """Liminal indoor pool: lapping water, drips in a tiled hall, fluorescent hum."""
+    """Liminal indoor pool: lapping water, drips in a tiled hall, fluorescent hum - and, when the
+    Pool Rooms view walks past a slide or a water curtain, the soft rush of falling water.
+
+    The rush is what a sheet of water falling into a pool is made of: the low thud of the plunge, the
+    hiss of the sheet and its spray (three bands of pink-ish noise whose balance keeps shifting as the
+    sheet breaks up and thickens), and above all the air it drives under the surface, ringing out as
+    hundreds of bubbles a second (damped sines at their Minnaert pitch, 380 Hz-3 kHz, the larger ones
+    louder): bubbles are what makes water sound like water and not like a steady "shhh".  It is made
+    on the first "rush" event and draws on random numbers of its own, so a listener who never meets
+    falling water hears the pool exactly as before, sample for sample."""
     key = "pool"
     label = "POOL HALL"
     presets = ("pool hall",)
     wet = 0.55
+    # the rush at level 1 (linear in level: the view's typical 0.3-0.5 must still be heard): rms of the
+    # noise, the bands (Hz) and their mean shares, bubbles a second, the amplitude of the loudest, and how
+    # many different bubbles are at hand at once
+    RUSH_RMS = 0.018
+    RUSH_BANDS = ((70.0, 380.0, 0.6), (300.0, 2200.0, 0.6), (1500.0, 4600.0, 0.35))
+    RUSH_BUBBLES, RUSH_BUBBLE_AMP, RUSH_BANK = 900.0, 0.115, 200
 
     def __init__(self, rng):
         super().__init__(rng)
@@ -968,12 +1086,98 @@ class Pool(Source):
         self.lw = RandomWalks(2, rng, rate=0.6, smooth=0.5)
         self.part = Partials(10, rng)
         self.drip_next = rng.uniform(1, 4)
+        self.rush = None                     # the falling water's own state, made by the first "rush" event
+        self.rush_lv = Param(0.0, 1.4)       # slow: the rush swells and dies away, never switches
+        self.rush_pan = Param(0.0, 1.0)
+        self.rush_age = 99.0
+
+    def event(self, name, level=0.0, pan=0.0, **kw):
+        """"rush": how much falling water is near (level 0..1) and on which side (pan -1..1).
+        The view repeats it a few times a second; if it stops, the rush fades by itself.  Arguments that
+        are not finite numbers make the event count for nothing; nothing here ever raises."""
+        if name != "rush":
+            return
+        try:
+            level, pan = float(level), float(pan)
+        except (TypeError, ValueError, OverflowError):
+            return
+        if not (math.isfinite(level) and math.isfinite(pan)):
+            return
+        if self.rush is None:
+            self._rush_make()
+        self.rush_lv.set(min(max(level, 0.0), 1.0))
+        self.rush_pan.set(min(max(pan, -1.0), 1.0))
+        self.rush_age = 0.0
+
+    def _rush_make(self):
+        """The rush's state, seeded by one number from the shared generator (only ever on a first event)."""
+        r = np.random.default_rng(int(self.rng.integers(1 << 62)))
+        bands = np.stack([normalize(bandpass(lo, hi, 2) * tilt(-0.6) * lowpass(5000.0, 2), 1.0)
+                          for lo, hi, _ in self.RUSH_BANDS])    # (pink-ish, and a soft top: nothing that hisses)
+        self.rush = dict(rng=r, noise=SpectralNoise(r), bands=bands, share=np.array([b[2] for b in self.RUSH_BANDS]),
+                         walk=RandomWalks(3, r, rate=1.2, smooth=0.35), bus=GrainBus(1.0),
+                         bank=[self._rush_bubble(r) for _ in range(40)])   # (grows to RUSH_BANK, 4 a block)
+        s = self.rush["share"]
+        self.rush["norm"] = self.RUSH_RMS / math.sqrt(float((s * s).sum()))
+        self.rush["acc"] = np.zeros((2, BLOCK + int(5.0 * SR / 32.0) + 24))     # one block of bubbles, and tails
+
+    @staticmethod
+    def _rush_bubble(r):
+        """One bubble under the falling sheet: a damped sine at its Minnaert pitch (380 Hz-3 kHz, the larger
+        ones rarer and louder), decaying as van den Doel's bubbles do (radiation, heat and viscosity) and
+        rising a few percent as it nears the surface; a smooth onset of a cycle and a half, a faded end."""
+        f = math.exp(r.uniform(math.log(380.0), math.log(3000.0)))
+        d = max(40.0, 0.043 * f + 0.0014 * f ** 1.5) * r.uniform(0.8, 1.3)
+        n = int(5.0 * SR / d) + 24
+        t = np.arange(n) / SR
+        g = np.sin(TAU * f * t * (1.0 + 0.5 * r.uniform(0.02, 0.06) * d * t)) * np.exp(-d * t)
+        k = max(8, min(int(1.5 * SR / f), n // 2))
+        g[:k] *= 0.5 - 0.5 * np.cos(np.pi * np.arange(k) / k)
+        g[-24:] *= np.linspace(1.0, 0.0, 24)
+        return g * (600.0 / f) ** 0.6
+
+    def _rush_render(self, g):
+        """One block of the rush at per-sample level g (stereo, before the pan)."""
+        rs = self.rush
+        r = rs["rng"]
+        w = rs["walk"].step()                          # the sheet breaks up and thickens: the bands trade places
+        gains = rs["share"] * (0.55 + 0.9 * w) * rs["norm"]
+        mag = np.sqrt(((rs["bands"] * gains[:, None]) ** 2).sum(axis=0))
+        out = rs["noise"].render(mag)
+        bank, acc = rs["bank"], rs["acc"]
+        n = int(r.poisson(self.RUSH_BUBBLES * float(np.mean(g)) * DT))        # more water, more air: more bubbles
+        if n:
+            acc[:] = 0.0
+            a = self.RUSH_BUBBLE_AMP * np.minimum(1.0, r.exponential(0.3, n))      # most faint, a few stand out
+            gl, gr = pan_gains(r.uniform(-0.8, 0.8, n))
+            for k, o, al, ar in zip(r.integers(len(bank), size=n).tolist(), r.integers(BLOCK, size=n).tolist(),
+                                    (a * gl).tolist(), (a * gr).tolist()):
+                b = bank[k]
+                acc[0, o:o + len(b)] += b * al
+                acc[1, o:o + len(b)] += b * ar
+            rs["bus"].add(acc, 0)
+        # the bank is renewed all the time (four a block): a pitch never recurs often enough to be heard as a note
+        for k in r.integers(len(bank), size=4).tolist():
+            if len(bank) < self.RUSH_BANK:
+                bank.append(self._rush_bubble(r))
+            else:
+                bank[k] = self._rush_bubble(r)
+        return out + rs["bus"].pull()
 
     def render(self):
         rng = self.rng
         lw = self.lw.step()
         out = self.lap.render(self.lap_mag) * (0.25 + 0.9 * lw[0] ** 2)
         out += self.hvac.render(self.hvac_mag)
+        self.rush_age += DT
+        if self.rush_age > 1.5:
+            self.rush_lv.set(0.0)
+        if self.rush is not None and (self.rush_lv.v > 1e-4 or self.rush_lv.target > 0):
+            g = self.rush_lv.ramp()
+            gl, gr = pan_gains(self.rush_pan.ramp() * 0.7)
+            n = self._rush_render(g)
+            out[0] += n[0] * (g * gl)
+            out[1] += n[1] * (g * gr)
         k = np.arange(1, 11, dtype=float)
         out += self.part.render(120.0 * k, 0.004 / k * (0.8 + 0.2 * lw[1]), np.zeros(10))
         self.drip_next -= DT
@@ -1079,6 +1283,8 @@ AMBIENCE_MAP = {
     "surf": (Ocean, "shore"),
     "reef": (DeepSea, "kelp"),
     "cathedral": (Cathedral, None),
+    "garden": (NightGarden, None),
+    "cardtable": (CardTable, None),
 }
 
 

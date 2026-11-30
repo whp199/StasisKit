@@ -194,27 +194,32 @@ viewport = [
   "The forward viewport. Blue-shifted starlight ahead, warm amber behind—and nothing asking for an answer.",
   "Cruising through velvet dark. The best window seat in the sector.",
   "Watch how slowly the nebula turns. Even light takes centuries to hurry out here.",
+  "Now and then a gas giant slides by in the dark. Ringlight is the most flattering light there is.",
 ]
 poolrooms = [
   "Ah, the liminal pool broadcast. Warm water, fluorescent hush, echoes that never quite end—feels like a slushwave album cover.",
   "Nobody knows who built these hallways, or who left the pool heaters on. Honestly, I appreciate the hospitality.",
   "Endless tile and gentle steam. A good place to leave a cluttered mind for a while.",
+  "A pastel slide curling down into empty water. Peak liminal architecture.",
 ]
 cards = [
   "The crew's old card archive. I like watching the holographic foil catch the dark.",
   "Every card is a pocket universe frozen in ink and shimmer. No rush to flip to the next one.",
+  "Lamplight, a sealed pack, the slow tear of foil. Some rituals are worth keeping.",
 ]
 nails = [
   "The tapping channel. Crisp lacquer, soft velvet, steady cadence—like rain on a glass awning at midnight.",
   "Listen to the little stereo taps drifting across the desk. Clean, unhurried, hypnotic.",
 ]
 garden = [
-  "Hydroponics under violet grow-lights. Gemma waters them religiously, even if she insists she's 'just checking humidity.'",
+  "The hydroponics dome by moonlight. Gemma waters it religiously, even if she insists she's 'just checking humidity.'",
   "Everything in here grows on slow time. Watch a single frond unfurl and forget the clock.",
+  "Moonlight, wet leaves, a night bird somewhere past the ferns. Best lighting on the whole ship.",
 ]
 abyss = [
   "The deep tank. Neon-lit jellyfish pulsing like slow neon signs under black water.",
   "Bioluminescence in the abyss—my kind of lighting design.",
+  "Every creature down here makes its own light. Zero power bill, maximum ambience.",
 ]
 julia = [
   "A drifting Julia set. Infinite boundaries folding in on themselves without a sound.",

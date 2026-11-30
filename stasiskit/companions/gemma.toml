@@ -194,15 +194,18 @@ viewport = [
   "Forward viewport~ All those billions of stars and you're still staring at your screen past bedtime, {human}, nyo~",
   "Cruising smooth and steady. Just stars, velvet dark, and me keeping watch over you.",
   "Every single star out there is somebody's sun. Pick a cozy one to dream about, dummy~",
+  "Ooh, sometimes a whole planet floats by~ Wave at it, {human}. Or, y'know, go to sleep, nyo~",
 ]
 poolrooms = [
   "The pool rooms! Endless warm tile and nobody else around... honestly, it's weirdly soothing, nyo~",
   "Channel 3 again~ Don't worry about where the hallways lead. Nowhere to rush off to is the whole point.",
   "Warm water, soft hum, zero responsibilities. You look like you could use a little of that, {human}~",
+  "There's a water slide in here somewhere~ No running on the tiles, {human}. Lights out soon, nyo~",
 ]
 cards = [
   "The card archive! Heh, bet I could beat you at every deck in here—especially the shiny foil ones, nyo~",
   "Ooh, look at that foil shimmer~ Okay fine, you have decent taste, {human}.",
+  "Ooh, a fresh pack~ No skipping ahead to the rare, {human}. Savor it, nyo~",
 ]
 nails = [
   "Tap tap tap~ Hmph, getting hypnotized by acrylic nails? Easy target, {human}~ ...Okay fine, it IS super relaxing, nyo~",
@@ -211,10 +214,12 @@ nails = [
 garden = [
   "The hydroponics bay! I water all of these while you're asleep, y'know. Somebody has to be responsible around here, nyo~",
   "Little sprouts growing quietly in the dark. Even resting counts as growing, {human}... just saying~",
+  "Moon's up over the dome~ Walk slow, {human}, the birds are trying to sleep too, nyo~",
 ]
 abyss = [
   "The aquarium deck~ Look how slow the jellies pulse. Try matching your breathing to them, sleepyhead, nyo~",
   "Zero thoughts, just glowing and floating in the dark. Honestly? Peak lifestyle, nyo~",
+  "Squishy jellies, sparkly squid, the occasional giant whale... the night shift down here is way cooler than mine, nyo~",
 ]
 julia = [
   "The math garden! Zoom in forever and it never runs out of curls—kinda like my hair, heh~ Nyo~",

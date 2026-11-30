@@ -1,0 +1,74 @@
+{
+ "set": {
+  "code": "fxs",
+  "name": "Fixture Shoals",
+  "year": 2031,
+  "pack": "mythic",
+  "size": 72
+ },
+ "hands": [
+  {
+   "title": "Fixture: the first treasures",
+   "cards": [
+    [
+     "Pearl of First Light",
+     "fx1"
+    ],
+    [
+     "Sapphire of First Light",
+     "fx1"
+    ],
+    [
+     "Thunderpeal",
+     "fx1"
+    ],
+    [
+     "Seraph of the Old Road",
+     "fx1"
+    ],
+    [
+     "Qasim the Patient",
+     "fx2"
+    ],
+    [
+     "Card That Never Was",
+     "fx1"
+    ],
+    [
+     "Midnight Lotus",
+     "fx1"
+    ]
+   ]
+  },
+  {
+   "title": "Fixture: later wonders",
+   "cards": [
+    [
+     "Will of the Tides",
+     "fx3"
+    ],
+    [
+     "Goyf of the Shoals",
+     "fx4"
+    ],
+    [
+     "Wren, Mind Shaper",
+     "fx5"
+    ],
+    [
+     "Island",
+     "fx6",
+     "10"
+    ],
+    [
+     "Mountain",
+     "fx6"
+    ],
+    [
+     "The Last Ring",
+     "fx7"
+    ]
+   ]
+  }
+ ]
+}

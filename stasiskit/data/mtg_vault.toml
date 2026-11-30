@@ -1,0 +1,245 @@
+# The Vault: famous, beloved and historically important Magic: The Gathering
+# cards, grouped into small exhibitions.  The Arcane Archive deals one group at a
+# time as a "vault" hand, in the order written here, so each list builds up to
+# its showpiece.  A list longer than twelve is thinned at random; its last card
+# always stays.
+#
+# Each entry is ["Card name", "set code"]: the printing to show, picked for the
+# original or best-known art.  A third element pins a collector number where a
+# set has several printings of that name.  Every entry was checked against
+# Scryfall (POST /cards/collection) on 2026-11-29.
+
+[[hand]]
+title = "The Power Nine"
+cards = [
+  ["Mox Pearl", "lea"], ["Mox Sapphire", "lea"], ["Mox Jet", "lea"], ["Mox Ruby", "lea"], ["Mox Emerald", "lea"],
+  ["Timetwister", "lea"], ["Time Walk", "lea"], ["Ancestral Recall", "lea"], ["Black Lotus", "lea"],
+]
+
+[[hand]]
+title = "Alpha: the first spells"
+cards = [
+  ["Giant Growth", "lea"], ["Dark Ritual", "lea"], ["Lightning Bolt", "lea"], ["Counterspell", "lea"],
+  ["Swords to Plowshares", "lea"], ["Disenchant", "lea"], ["Fireball", "lea"], ["Wrath of God", "lea"],
+  ["Armageddon", "lea"], ["Wheel of Fortune", "lea"], ["Demonic Tutor", "lea"], ["Sol Ring", "lea"],
+]
+
+[[hand]]
+title = "Alpha: the first creatures"
+cards = [
+  ["Llanowar Elves", "lea"], ["Birds of Paradise", "lea"], ["Savannah Lions", "lea"], ["White Knight", "lea"],
+  ["Black Knight", "lea"], ["Prodigal Sorcerer", "lea"], ["Royal Assassin", "lea"], ["Hypnotic Specter", "lea"],
+  ["Sengir Vampire", "lea"], ["Force of Nature", "lea"], ["Serra Angel", "lea"], ["Shivan Dragon", "lea"],
+]
+
+[[hand]]
+title = "The dual lands"
+cards = [
+  ["Tundra", "lea"], ["Underground Sea", "lea"], ["Badlands", "lea"], ["Taiga", "lea"], ["Savannah", "lea"],
+  ["Scrubland", "lea"], ["Bayou", "lea"], ["Tropical Island", "lea"], ["Plateau", "lea"], ["Volcanic Island", "leb"],
+]
+
+[[hand]]
+title = "Arabian Nights"
+cards = [
+  ["Kird Ape", "arn"], ["Erhnam Djinn", "arn"], ["Serendib Efreet", "arn"], ["Old Man of the Sea", "arn"],
+  ["Ali from Cairo", "arn"], ["Shahrazad", "arn"], ["Mountain", "arn"], ["City of Brass", "arn"],
+  ["Bazaar of Baghdad", "arn"], ["Library of Alexandria", "arn"], ["Juzám Djinn", "arn"],
+]
+
+[[hand]]
+title = "Antiquities and Legends"
+cards = [
+  ["Mishra's Factory", "atq"], ["Strip Mine", "atq"], ["The Rack", "atq"], ["Candelabra of Tawnos", "atq"],
+  ["Mishra's Workshop", "atq"], ["Sylvan Library", "leg"], ["Mana Drain", "leg"], ["Moat", "leg"],
+  ["The Abyss", "leg"], ["Chains of Mephistopheles", "leg"], ["Nicol Bolas", "leg"],
+  ["The Tabernacle at Pendrell Vale", "leg"],
+]
+
+[[hand]]
+title = "Ice Age and Alliances"
+cards = [
+  ["Tinder Wall", "ice"], ["Incinerate", "ice"], ["Pyroblast", "ice"], ["Jester's Cap", "ice"],
+  ["Demonic Consultation", "ice"], ["Illusions of Grandeur", "ice"], ["Brainstorm", "ice"],
+  ["Necropotence", "ice"], ["Storm Crow", "all"], ["Elvish Spirit Guide", "all"], ["Lake of the Dead", "all"],
+  ["Force of Will", "all"],
+]
+
+[[hand]]
+title = "Mirage to Exodus"
+cards = [
+  ["Man-o'-War", "vis"], ["Fireblast", "vis"], ["Mystical Tutor", "mir"], ["Vampiric Tutor", "vis"],
+  ["Natural Order", "vis"], ["Lion's Eye Diamond", "mir"], ["Reanimate", "tmp"], ["Cursed Scroll", "tmp"],
+  ["Wasteland", "tmp"], ["Survival of the Fittest", "exo"], ["Mox Diamond", "sth"], ["Sliver Queen", "sth"],
+]
+
+[[hand]]
+title = "Urza's block"
+cards = [
+  ["Duress", "usg"], ["Goblin Lackey", "usg"], ["Sneak Attack", "usg"], ["Show and Tell", "usg"],
+  ["Morphling", "usg"], ["Gaea's Cradle", "usg"], ["Mother of Runes", "ulg"], ["Tinker", "ulg"],
+  ["Grim Monolith", "ulg"], ["Masticore", "uds"], ["Yawgmoth's Will", "usg"], ["Tolarian Academy", "usg"],
+]
+
+[[hand]]
+title = "The turn of the millennium"
+cards = [
+  ["Rishadan Port", "mmq"], ["Daze", "nem"], ["Rhystic Study", "pcy"], ["Fact or Fiction", "inv"],
+  ["Flametongue Kavu", "pls"], ["Vindicate", "apc"], ["Wild Mongrel", "ody"], ["Cabal Coffers", "tor"],
+  ["Goblin Piledriver", "ons"], ["Polluted Delta", "ons"], ["Akroma, Angel of Wrath", "lgn"], ["Psychatog", "ody"],
+]
+
+[[hand]]
+title = "Mirrodin and Kamigawa"
+cards = [
+  ["Solemn Simulacrum", "mrd"], ["Isochron Scepter", "mrd"], ["Chalice of the Void", "mrd"], ["Aether Vial", "dst"],
+  ["Skullclamp", "dst"], ["Arcbound Ravager", "dst"], ["Sword of Fire and Ice", "dst"], ["Eternal Witness", "5dn"],
+  ["Sakura-Tribe Elder", "chk"], ["Sensei's Divining Top", "chk"], ["Kiki-Jiki, Mirror Breaker", "chk"],
+  ["Umezawa's Jitte", "bok"],
+]
+
+[[hand]]
+title = "Ravnica and Time Spiral"
+cards = [
+  ["Remand", "rav"], ["Lightning Helix", "rav"], ["Life from the Loam", "rav"], ["Steam Vents", "gpt"],
+  ["Doubling Season", "rav"], ["Dark Confidant", "rav"], ["Ancestral Vision", "tsp"], ["Lotus Bloom", "tsp"],
+  ["Damnation", "plc"], ["Pact of Negation", "fut"], ["Horizon Canopy", "fut"], ["Tarmogoyf", "fut"],
+]
+
+[[hand]]
+title = "Lorwyn to Alara"
+cards = [
+  ["Ponder", "lrw"], ["Mulldrifter", "lrw"], ["Kitchen Finks", "shm"], ["Mutavault", "mor"],
+  ["Thoughtseize", "lrw"], ["Cryptic Command", "lrw"], ["Bitterblossom", "mor"], ["Wild Nacatl", "ala"],
+  ["Path to Exile", "con"], ["Noble Hierarch", "con"], ["Knight of the Reliquary", "con"],
+  ["Bloodbraid Elf", "arb"],
+]
+
+[[hand]]
+title = "The first planeswalkers"
+cards = [
+  ["Ajani Goldmane", "lrw"], ["Jace Beleren", "lrw"], ["Liliana Vess", "lrw"], ["Chandra Nalaar", "lrw"],
+  ["Garruk Wildspeaker", "lrw"], ["Elspeth, Knight-Errant", "ala"], ["Nicol Bolas, Planeswalker", "con"],
+  ["Sorin Markov", "zen"], ["Gideon Jura", "roe"], ["Karn Liberated", "nph"], ["Liliana of the Veil", "isd"],
+  ["Jace, the Mind Sculptor", "wwk"],
+]
+
+[[hand]]
+title = "Zendikar and the Eldrazi"
+cards = [
+  ["Goblin Guide", "zen"], ["Lotus Cobra", "zen"], ["Scalding Tarn", "zen"], ["Misty Rainforest", "zen"],
+  ["Stoneforge Mystic", "wwk"], ["Baneslayer Angel", "m10"], ["Vengevine", "roe"], ["All Is Dust", "roe"],
+  ["Eye of Ugin", "wwk"], ["Kozilek, Butcher of Truth", "roe"], ["Ulamog, the Infinite Gyre", "roe"],
+  ["Emrakul, the Aeons Torn", "roe"],
+]
+
+[[hand]]
+title = "Phyrexia returns"
+cards = [
+  ["Memnite", "som"], ["Inkmoth Nexus", "mbs"], ["Mox Opal", "som"], ["Wurmcoil Engine", "som"],
+  ["Blightsteel Colossus", "mbs"], ["Gitaxian Probe", "nph"], ["Mental Misstep", "nph"], ["Dismember", "nph"],
+  ["Birthing Pod", "nph"], ["Batterskull", "nph"], ["Sheoldred, Whispering One", "nph"],
+  ["Elesh Norn, Grand Cenobite", "nph"],
+]
+
+[[hand]]
+title = "Innistrad to Return to Ravnica"
+cards = [
+  ["Delver of Secrets", "isd"], ["Mayor of Avabruck", "isd"], ["Lingering Souls", "dka"],
+  ["Thalia, Guardian of Thraben", "dka"], ["Huntmaster of the Fells", "dka"], ["Snapcaster Mage", "isd"],
+  ["Restoration Angel", "avr"], ["Cavern of Souls", "avr"], ["Thragtusk", "m13"], ["Deathrite Shaman", "rtr"],
+  ["Sphinx's Revelation", "rtr"], ["Griselbrand", "avr"],
+]
+
+[[hand]]
+title = "Theros to Kaladesh"
+cards = [
+  ["Monastery Swiftspear", "ktk"], ["Courser of Kruphix", "bng"], ["Treasure Cruise", "ktk"],
+  ["Thassa, God of the Sea", "ths"], ["Siege Rhino", "ktk"], ["Ugin, the Spirit Dragon", "frf"],
+  ["Thought-Knot Seer", "ogw"], ["Wastes", "ogw", "183"], ["Jace, Vryn's Prodigy", "ori"], ["Archangel Avacyn", "soi"],
+  ["Smuggler's Copter", "kld"], ["Emrakul, the Promised End", "emn"],
+]
+
+[[hand]]
+title = "Dominaria to Ikoria"
+cards = [
+  ["Llanowar Elves", "dom"], ["History of Benalia", "dom"], ["Teferi, Hero of Dominaria", "dom"],
+  ["Arclight Phoenix", "grn"], ["Nicol Bolas, Dragon-God", "war"], ["Bonecrusher Giant", "eld"],
+  ["Brazen Borrower", "eld"], ["The Great Henge", "eld"], ["Uro, Titan of Nature's Wrath", "thb"],
+  ["Lurrus of the Dream-Den", "iko"], ["Yorion, Sky Nomad", "iko"], ["Oko, Thief of Crowns", "eld"],
+]
+
+[[hand]]
+title = "Modern Horizons"
+cards = [
+  ["Arcum's Astrolabe", "mh1"], ["Ice-Fang Coatl", "mh1"], ["Force of Negation", "mh1"], ["Prismatic Vista", "mh1"],
+  ["Hogaak, Arisen Necropolis", "mh1"], ["Urza, Lord High Artificer", "mh1"], ["Wrenn and Six", "mh1"],
+  ["Dragon's Rage Channeler", "mh2"], ["Murktide Regent", "mh2"], ["Solitude", "mh2"], ["Urza's Saga", "mh2"],
+  ["Ragavan, Nimble Pilferer", "mh2"],
+]
+
+[[hand]]
+title = "Tales of Middle-earth"
+cards = [
+  ["Delighted Halfling", "ltr"], ["Samwise Gamgee", "ltr"], ["Frodo, Sauron's Bane", "ltr"],
+  ["Gandalf the Grey", "ltr"], ["Aragorn, the Uniter", "ltr"], ["Galadriel of Lothlórien", "ltr"],
+  ["Rivendell", "ltr"], ["Orcish Bowmasters", "ltr"], ["Nazgûl", "ltr"], ["The Balrog, Durin's Bane", "ltr"],
+  ["Sauron, the Dark Lord", "ltr"], ["The One Ring", "ltr"],
+]
+
+[[hand]]
+title = "The newest legends"
+cards = [
+  ["The Wandering Emperor", "neo"], ["Fable of the Mirror-Breaker", "neo"], ["Boseiju, Who Endures", "neo"],
+  ["Ledger Shredder", "snc"], ["Urza, Lord Protector", "bro"], ["Atraxa, Grand Unifier", "one"],
+  ["Up the Beanstalk", "woe"], ["Psychic Frog", "mh3"], ["Heartfire Hero", "blb"],
+  ["Overlord of the Hauntwoods", "dsk"], ["Sire of Seven Deaths", "fdn"], ["Sheoldred, the Apocalypse", "dmu"],
+]
+
+[[hand]]
+title = "Here be dragons"
+cards = [
+  ["Dragon Whelp", "lea"], ["Shivan Dragon", "lea"], ["Rith, the Awakener", "inv"],
+  ["Kokusho, the Evening Star", "chk"], ["Niv-Mizzet, the Firemind", "gpt"], ["Bogardan Hellkite", "tsp"],
+  ["Thundermaw Hellkite", "m13"], ["Stormbreath Dragon", "ths"], ["Dragonlord Ojutai", "dtk"],
+  ["Glorybringer", "akh"], ["Goldspan Dragon", "khm"], ["The Ur-Dragon", "c17"],
+]
+
+[[hand]]
+title = "Legendary landscapes"
+cards = [
+  ["Maze of Ith", "drk"], ["Glacial Chasm", "ice"], ["Thawing Glaciers", "all"], ["Volrath's Stronghold", "sth"],
+  ["Dark Depths", "csp"], ["Urborg, Tomb of Yawgmoth", "plc"], ["Valakut, the Molten Pinnacle", "zen"],
+  ["Nykthos, Shrine to Nyx", "ths"], ["Field of the Dead", "m20"], ["Karakas", "leg"],
+  ["Library of Alexandria", "arn"],
+]
+
+[[hand]]
+title = "Beloved commons"
+cards = [
+  ["Unsummon", "lea"], ["Shock", "sth"], ["Mana Leak", "sth"], ["Rampant Growth", "mir"], ["Pacifism", "mir"],
+  ["Opt", "inv"], ["Preordain", "m11"], ["Ninja of the Deep Hours", "bok"], ["Spellstutter Sprite", "lrw"],
+  ["Young Pyromancer", "m14"], ["Thraben Inspector", "soi"], ["Evolving Wilds", "roe"],
+]
+
+[[hand]]
+title = "Basic lands: Unglued and Unhinged"
+cards = [
+  ["Plains", "ugl"], ["Island", "ugl"], ["Swamp", "ugl"], ["Mountain", "ugl"], ["Forest", "ugl"],
+  ["Plains", "unh"], ["Island", "unh"], ["Swamp", "unh"], ["Mountain", "unh"], ["Forest", "unh"],
+]
+
+[[hand]]
+title = "Basic lands: Guru and Unstable"
+cards = [
+  ["Plains", "ust"], ["Island", "ust"], ["Swamp", "ust"], ["Mountain", "ust"], ["Forest", "ust"],
+  ["Plains", "pgru"], ["Island", "pgru"], ["Swamp", "pgru"], ["Mountain", "pgru"], ["Forest", "pgru"],
+]
+
+[[hand]]
+title = "Basic lands under strange skies"
+cards = [
+  ["Plains", "thb", "250"], ["Island", "thb", "251"], ["Swamp", "thb", "252"], ["Mountain", "thb", "253"],
+  ["Forest", "thb", "254"],
+  ["Plains", "unf"], ["Island", "unf"], ["Swamp", "unf"], ["Mountain", "unf"], ["Forest", "unf"],
+]

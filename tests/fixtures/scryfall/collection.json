@@ -1,0 +1,644 @@
+{
+ "object": "list",
+ "not_found": [
+  {
+   "name": "Card That Never Was",
+   "set": "fx1"
+  }
+ ],
+ "data": [
+  {
+   "object": "card",
+   "id": "b284e288-70c9-57b5-be0e-1948cca38c67",
+   "lang": "en",
+   "name": "Pearl of First Light",
+   "released_at": "1993-06-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/b/2/b284e288-70c9-57b5-be0e-1948cca38c67.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/b/2/b284e288-70c9-57b5-be0e-1948cca38c67.jpg?1700000000"
+   },
+   "mana_cost": "{0}",
+   "cmc": 0.0,
+   "type_line": "Artifact",
+   "oracle_text": "{T}: Add {W}.",
+   "colors": [],
+   "color_identity": [],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fx1",
+   "set_name": "Fixture First Edition",
+   "set_type": "expansion",
+   "collector_number": "1",
+   "digital": false,
+   "rarity": "rare",
+   "artist": "B. Testwright",
+   "border_color": "black",
+   "frame": "1993",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "cfc0ec53-34c2-596a-854a-23cf5cfbc31c",
+   "lang": "en",
+   "name": "Sapphire of First Light",
+   "released_at": "1993-06-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/c/f/cfc0ec53-34c2-596a-854a-23cf5cfbc31c.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/c/f/cfc0ec53-34c2-596a-854a-23cf5cfbc31c.jpg?1700000000"
+   },
+   "mana_cost": "{0}",
+   "cmc": 0.0,
+   "type_line": "Artifact",
+   "oracle_text": "{T}: Add {U}.",
+   "colors": [],
+   "color_identity": [],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fx1",
+   "set_name": "Fixture First Edition",
+   "set_type": "expansion",
+   "collector_number": "2",
+   "digital": false,
+   "rarity": "rare",
+   "artist": "Corin Mockingbird",
+   "border_color": "black",
+   "frame": "1993",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "fe9e106c-d14d-53eb-9c75-d6ba89bddbb4",
+   "lang": "en",
+   "name": "Thunderpeal",
+   "released_at": "1993-06-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/f/e/fe9e106c-d14d-53eb-9c75-d6ba89bddbb4.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/f/e/fe9e106c-d14d-53eb-9c75-d6ba89bddbb4.jpg?1700000000"
+   },
+   "mana_cost": "{R}",
+   "cmc": 0.0,
+   "type_line": "Instant",
+   "oracle_text": "Thunderpeal deals 2 damage to any target and 1 damage to you.",
+   "colors": [
+    "R"
+   ],
+   "color_identity": [
+    "R"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fx1",
+   "set_name": "Fixture First Edition",
+   "set_type": "expansion",
+   "collector_number": "3",
+   "digital": false,
+   "rarity": "common",
+   "artist": "D. Sample-Hale",
+   "border_color": "black",
+   "frame": "1993",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "70c99ddf-6fe1-519c-80c1-33d67346df8c",
+   "lang": "en",
+   "name": "Seraph of the Old Road",
+   "released_at": "1993-06-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/7/0/70c99ddf-6fe1-519c-80c1-33d67346df8c.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/7/0/70c99ddf-6fe1-519c-80c1-33d67346df8c.jpg?1700000000"
+   },
+   "mana_cost": "{3}{W}{W}",
+   "cmc": 0.0,
+   "type_line": "Creature — Angel",
+   "oracle_text": "Flying, vigilance",
+   "colors": [
+    "W"
+   ],
+   "color_identity": [
+    "W"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fx1",
+   "set_name": "Fixture First Edition",
+   "set_type": "expansion",
+   "collector_number": "4",
+   "digital": false,
+   "rarity": "uncommon",
+   "artist": "Élan Placeholder",
+   "border_color": "white",
+   "frame": "1993",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "flavor_text": "She has walked this road since before it was one.",
+   "power": "4",
+   "toughness": "4"
+  },
+  {
+   "object": "card",
+   "id": "4ad1905b-b8d2-5eda-8bf0-184a7856ffc1",
+   "lang": "en",
+   "name": "Qasím the Patient",
+   "released_at": "1994-06-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/4/a/4ad1905b-b8d2-5eda-8bf0-184a7856ffc1.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/4/a/4ad1905b-b8d2-5eda-8bf0-184a7856ffc1.jpg?1700000000"
+   },
+   "mana_cost": "{2}{B}{B}",
+   "cmc": 0.0,
+   "type_line": "Legendary Creature — Efreet",
+   "oracle_text": "This creature can't attack unless you've drawn two or more cards this turn.",
+   "colors": [
+    "B"
+   ],
+   "color_identity": [
+    "B"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fx2",
+   "set_name": "Fixture Nights",
+   "set_type": "expansion",
+   "collector_number": "5",
+   "digital": false,
+   "rarity": "rare",
+   "artist": "Ada Fixture",
+   "border_color": "black",
+   "frame": "1993",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "power": "5",
+   "toughness": "4"
+  },
+  {
+   "object": "card",
+   "id": "53bcd2d0-bea1-53ce-9b26-c433f86d2a97",
+   "lang": "en",
+   "name": "Midnight Lotus",
+   "released_at": "1993-06-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/5/3/53bcd2d0-bea1-53ce-9b26-c433f86d2a97.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/5/3/53bcd2d0-bea1-53ce-9b26-c433f86d2a97.jpg?1700000000"
+   },
+   "mana_cost": "{0}",
+   "cmc": 0.0,
+   "type_line": "Artifact",
+   "oracle_text": "{T}, Sacrifice this artifact: Add two mana in any combination of colors.",
+   "colors": [],
+   "color_identity": [],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fx1",
+   "set_name": "Fixture First Edition",
+   "set_type": "expansion",
+   "collector_number": "6",
+   "digital": false,
+   "rarity": "rare",
+   "artist": "B. Testwright",
+   "border_color": "black",
+   "frame": "1993",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "f3de0e59-c593-56d5-9e2b-de2ca5f43fb2",
+   "lang": "en",
+   "name": "Will of the Tides",
+   "released_at": "1996-06-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/f/3/f3de0e59-c593-56d5-9e2b-de2ca5f43fb2.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/f/3/f3de0e59-c593-56d5-9e2b-de2ca5f43fb2.jpg?1700000000"
+   },
+   "mana_cost": "{3}{U}{U}",
+   "cmc": 0.0,
+   "type_line": "Instant",
+   "oracle_text": "As an additional cost to cast this spell, return an Island you control to its owner's hand.\nCounter target spell. Its controller draws a card.",
+   "colors": [
+    "U"
+   ],
+   "color_identity": [
+    "U"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fx3",
+   "set_name": "Fixture Alliances",
+   "set_type": "expansion",
+   "collector_number": "7",
+   "digital": false,
+   "rarity": "uncommon",
+   "artist": "Corin Mockingbird",
+   "border_color": "black",
+   "frame": "1997",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "7b26342c-db53-5c40-bd6b-27fd8ef955a1",
+   "lang": "en",
+   "name": "Goyf of the Shoals",
+   "released_at": "2007-06-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/7/b/7b26342c-db53-5c40-bd6b-27fd8ef955a1.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/7/b/7b26342c-db53-5c40-bd6b-27fd8ef955a1.jpg?1700000000"
+   },
+   "mana_cost": "{1}{G}",
+   "cmc": 0.0,
+   "type_line": "Creature — Lhurgoyf",
+   "oracle_text": "This creature's power is equal to the number of Islands you control and its toughness is equal to that number plus 1.",
+   "colors": [
+    "G"
+   ],
+   "color_identity": [
+    "G"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fx4",
+   "set_name": "Fixture Sight",
+   "set_type": "expansion",
+   "collector_number": "8",
+   "digital": false,
+   "rarity": "rare",
+   "artist": "D. Sample-Hale",
+   "border_color": "black",
+   "frame": "future",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "power": "*",
+   "toughness": "1+*"
+  },
+  {
+   "object": "card",
+   "id": "89d015dd-3afe-561f-befc-7a01acfd8621",
+   "lang": "en",
+   "name": "Wren, Mind Shaper",
+   "released_at": "2010-06-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/8/9/89d015dd-3afe-561f-befc-7a01acfd8621.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/8/9/89d015dd-3afe-561f-befc-7a01acfd8621.jpg?1700000000"
+   },
+   "mana_cost": "{2}{U}{U}",
+   "cmc": 0.0,
+   "type_line": "Legendary Planeswalker — Wren",
+   "oracle_text": "+1: Scry 2.\n0: Draw a card, then discard a card.\n−3: Tap up to two target creatures. They don't untap during their controllers' next untap steps.",
+   "colors": [
+    "U"
+   ],
+   "color_identity": [
+    "U"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fx5",
+   "set_name": "Fixture Wake",
+   "set_type": "expansion",
+   "collector_number": "9",
+   "digital": false,
+   "rarity": "mythic",
+   "artist": "Élan Placeholder",
+   "border_color": "black",
+   "frame": "2003",
+   "full_art": false,
+   "textless": false,
+   "booster": true,
+   "loyalty": "3"
+  },
+  {
+   "object": "card",
+   "id": "1a8e047d-79fc-58df-858d-a257f2a200ac",
+   "lang": "en",
+   "name": "Island",
+   "released_at": "2004-06-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/1/a/1a8e047d-79fc-58df-858d-a257f2a200ac.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/1/a/1a8e047d-79fc-58df-858d-a257f2a200ac.jpg?1700000000"
+   },
+   "mana_cost": "",
+   "cmc": 0.0,
+   "type_line": "Basic Land — Island",
+   "oracle_text": "({T}: Add {U}.)",
+   "colors": [],
+   "color_identity": [
+    "U"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fx6",
+   "set_name": "Fixture Unhinged",
+   "set_type": "expansion",
+   "collector_number": "10",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Ada Fixture",
+   "border_color": "black",
+   "frame": "2003",
+   "full_art": true,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "be57c2cc-38a5-5bd7-b1e5-4d45eb3d0f02",
+   "lang": "en",
+   "name": "Island",
+   "released_at": "2004-06-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/b/e/be57c2cc-38a5-5bd7-b1e5-4d45eb3d0f02.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/b/e/be57c2cc-38a5-5bd7-b1e5-4d45eb3d0f02.jpg?1700000000"
+   },
+   "mana_cost": "",
+   "cmc": 0.0,
+   "type_line": "Basic Land — Island",
+   "oracle_text": "({T}: Add {U}.)",
+   "colors": [],
+   "color_identity": [
+    "U"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fx6",
+   "set_name": "Fixture Unhinged",
+   "set_type": "expansion",
+   "collector_number": "11",
+   "digital": false,
+   "rarity": "common",
+   "artist": "B. Testwright",
+   "border_color": "black",
+   "frame": "2003",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "1c9ad256-e438-5991-af1a-0d5856a03288",
+   "lang": "en",
+   "name": "Mountain",
+   "released_at": "2004-06-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/1/c/1c9ad256-e438-5991-af1a-0d5856a03288.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/1/c/1c9ad256-e438-5991-af1a-0d5856a03288.jpg?1700000000"
+   },
+   "mana_cost": "",
+   "cmc": 0.0,
+   "type_line": "Basic Land — Mountain",
+   "oracle_text": "({T}: Add {R}.)",
+   "colors": [],
+   "color_identity": [
+    "R"
+   ],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fx6",
+   "set_name": "Fixture Unhinged",
+   "set_type": "expansion",
+   "collector_number": "12",
+   "digital": false,
+   "rarity": "common",
+   "artist": "Corin Mockingbird",
+   "border_color": "black",
+   "frame": "2003",
+   "full_art": true,
+   "textless": false,
+   "booster": true
+  },
+  {
+   "object": "card",
+   "id": "edb74725-f36c-5807-b826-2c5f6b263dd3",
+   "lang": "en",
+   "name": "The Last Ring",
+   "released_at": "2023-06-01",
+   "layout": "normal",
+   "image_status": "highres_scan",
+   "image_uris": {
+    "art_crop": "https://cards.scryfall.io/art_crop/front/e/d/edb74725-f36c-5807-b826-2c5f6b263dd3.jpg?1700000000",
+    "normal": "https://cards.scryfall.io/normal/front/e/d/edb74725-f36c-5807-b826-2c5f6b263dd3.jpg?1700000000"
+   },
+   "mana_cost": "{4}",
+   "cmc": 0.0,
+   "type_line": "Legendary Artifact",
+   "oracle_text": "Hexproof\n{2}, {T}: Target creature can't be blocked this turn.",
+   "colors": [],
+   "color_identity": [],
+   "legalities": {
+    "standard": "not_legal"
+   },
+   "games": [
+    "paper"
+   ],
+   "reserved": false,
+   "finishes": [
+    "nonfoil",
+    "foil"
+   ],
+   "oversized": false,
+   "promo": false,
+   "reprint": false,
+   "variation": false,
+   "set": "fx7",
+   "set_name": "Fixture Tales",
+   "set_type": "expansion",
+   "collector_number": "13",
+   "digital": false,
+   "rarity": "mythic",
+   "artist": "D. Sample-Hale",
+   "border_color": "black",
+   "frame": "2015",
+   "full_art": false,
+   "textless": false,
+   "booster": true
+  },
+  null,
+  {
+   "id": 3
+  }
+ ]
+}

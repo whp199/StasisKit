@@ -98,14 +98,17 @@ breathe_end = [
 viewport = [
   "The forward viewport. Every one of those points is a sun, and none of them need anything from you.",
   "Cruising speed. Tens of thousands of kilometers every second, and it still looks peaceful.",
+  "Every so often a world drifts past the window. No need to name it; it was here long before us.",
 ]
 poolrooms = [
   "The pool rooms again. Warm water, white tile, the hum of lights that never turn off. Strangely calming.",
   "This channel just appears on the ship's feed. Endless rooms, no one in them. Rather restful, actually.",
+  "Somewhere in these rooms there's a water slide. Nobody is on it. It just keeps the water moving.",
 ]
 cards = [
   "The card archive. Old games from the crew's long shifts. Some of the foils still catch the light.",
   "Each card is a small world with its own rules. I like that about them.",
+  "Someone left sealed packs in the archive. We can open them slowly, one card at a time.",
 ]
 nails = [
   "The tapping channel. There's something about a steady rhythm that tells the body it's safe.",
@@ -114,10 +117,12 @@ nails = [
 garden = [
   "The hydroponics bay. Growth is slow enough here that you can watch it happen, if you're patient.",
   "Branches follow simple rules, repeated. The result is something no one had to design.",
+  "The hydroponics bay after lights-out. Moonlight through the dome, and a bird or two that hasn't settled yet.",
 ]
 abyss = [
-  "The aquarium deck. Calm jellyfish pulse about once a second. You might try matching them.",
+  "The aquarium deck. The jellyfish pulse every few seconds. You might try breathing with them.",
   "Bioluminescence: light made by living things in the dark, for reasons that are mostly their own.",
+  "Jellyfish, squid, and now and then something far larger, very far off. None of them in any hurry.",
 ]
 julia = [
   "A Julia set, drifting. The same equation, slightly different each moment.",

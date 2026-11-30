@@ -118,6 +118,8 @@ def draw_hud(cv, app, alpha):
     cv.fill(0, y, w, 1, " ")
     hints = [("←→", "view"), ("v", "variant"), ("m", "mixer"), ("t", "timer"), ("b", "breathe"),
              ("c", "talk"), ("r", "ascii/hi-res"), ("[]", "dim"), ("?", "help"), ("q", "quit")]
+    if hasattr(scene, "cycle_source"):          # the Arcane Archive: v turns a card, o changes the source
+        hints[1:2] = [("v", "card"), ("o", "source")]
     x = 1
     for k, label in hints:
         need = len(k) + len(label) + 3
@@ -185,10 +187,13 @@ def draw_speech(cv, app, now):
     w, h = cv.w, cv.h
     pw, ph = comp.portrait.cells
     bottom = h - 2
+    keep = keep_clear(app)
     if not has_bubble:
         # Always-show idle companion portrait anchored cleanly in the bottom-left
         if min(pw, ph) > 0 and w >= pw + 6 and h >= ph + 5:
             px, py = 2, bottom - ph - 1
+            if not _clear(keep, px - 1, py - 1, pw + 2, ph + 2):
+                return                          # it would cover what the view keeps clear (a card's art)
             panel(cv, px - 1, py - 1, pw + 2, ph + 2, comp.accent, title=comp.name, alpha=1.0)
             bg = tuple(v for v in cv.bg[py, px])
             face = comp.face(now, False, False)
@@ -206,7 +211,22 @@ def draw_speech(cv, app, now):
         lines = wrap_text(sp.text, bw - 4)
     shown = sp.visible_chars(now)
     bh = max(len(lines) + 2, 4 if not show_portrait else 3)
-    if show_portrait:
+    spot = None
+    if keep:
+        # the view asks overlays to leave some cells alone (the Arcane Archive: a card face showing art, whose
+        # artist and copyright lines must stay visible): move the bubble beside them, or above them
+        px, py = 2, bottom - ph - 1
+        bx = px + pw + 2 if show_portrait else 2
+        if not (_clear(keep, bx, bottom - bh + 1, bw, bh)
+                and (not show_portrait or _clear(keep, px - 1, py - 1, pw + 2, ph + 2))):
+            spot = _beside(keep, sp.text, w, bottom)
+            if spot is None:
+                return                          # no room that leaves the card alone: stay quiet this time
+            show_portrait, (bx, by, bw, lines) = False, spot
+            bh = max(len(lines) + 2, 4)
+    if spot is not None:
+        pass                                    # placed beside the kept cells, without the portrait
+    elif show_portrait:
         pa = 1.0 if pin else a
         px, py = 2, bottom - ph - 1
         panel(cv, px - 1, py - 1, pw + 2, ph + 2, comp.accent, alpha=pa)
@@ -234,6 +254,43 @@ def draw_speech(cv, app, now):
         li = min(len(lines) - 1, max(0, _line_of(lines, shown)))
         cx = bx + 2 + min(len(lines[li]), shown - sum(len(l) + 1 for l in lines[:li]))
         cv.put(min(cx, bx + bw - 2), by + 1 + li, "▌", _a(comp.accent2, a))
+
+
+def keep_clear(app):
+    """Cell rectangles (x, y, w, h) the current view asks overlays to leave alone; [] when it asks for none."""
+    f = getattr(getattr(app, "scene", None), "keep_clear", None)
+    if f is None:
+        return []
+    try:
+        return [tuple(int(v) for v in r) for r in f() or () if len(r) == 4]
+    except Exception:                           # a view's bug must not take the companion down with it
+        return []
+
+
+def _clear(rects, x, y, w, h):
+    """True when the box (x, y, w, h) overlaps none of the rectangles."""
+    return all(x + w <= rx or rx + rw <= x or y + h <= ry or ry + rh <= y for rx, ry, rw, rh in rects)
+
+
+def _beside(rects, text, w, bottom):
+    """A speech bubble (x, y, width, lines) that leaves the rectangles alone: in the margin to their left or
+    right, bottom-aligned as usual, or above them; None when none of those has room."""
+    left = min(r[0] for r in rects)
+    right = max(r[0] + r[2] for r in rects)
+    top = min(r[1] for r in rects)
+    for x0, room in ((2, left - 3), (right + 1, w - right - 3)):
+        if room >= 24:
+            bw = min(66, room)
+            lines = wrap_text(text, bw - 4)
+            bh = max(len(lines) + 2, 4)
+            if bottom - bh + 1 >= 1 and _clear(rects, x0, bottom - bh + 1, bw, bh):
+                return x0, bottom - bh + 1, bw, lines
+    bw = max(8, min(66, w - 4))
+    lines = wrap_text(text, bw - 4)
+    bh = max(len(lines) + 2, 4)
+    if 1 + bh <= top and _clear(rects, 2, 1, bw, bh):
+        return 2, 1, bw, lines
+    return None
 
 
 def _line_of(lines, n):
@@ -363,7 +420,8 @@ def draw_timer(cv, app):
 
 HELP = [
     ("← →  1-9 0", "change view"),
-    ("v / V", "next / previous variant of this view"),
+    ("v / V", "next / previous variant; cards: next card"),
+    ("o", "cards: boosters, vault or originals"),
     ("a", "toggle auto-cycling views"),
     ("r", "ASCII  ⇄  hi-res block rendering"),
     ("[  ]", "dim / brighten the screen"),

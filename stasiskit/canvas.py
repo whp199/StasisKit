@@ -240,6 +240,12 @@ class AnsiEncoder:
         fgp = (f8[..., 0] << 16) | (f8[..., 1] << 8) | f8[..., 2]
         bgp = (b8[..., 0] << 16) | (b8[..., 1] << 8) | b8[..., 2]
         ch = cv.ch
+        # A cell is drawn, never obeyed: a control character (ESC, BEL, CR, a C1 code...) that slipped into a
+        # cell - from a bug, or from text that came over the network - would be read by the terminal as a
+        # command (clear the screen, ring the bell, reset).  Such cells go out as blanks.  (~0.1 ms at 274x75)
+        bad = (ch < " ") | ((ch >= "\x7f") & (ch <= "\x9f"))
+        if bad.any():
+            ch = np.where(bad, " ", ch)
         prev = self.prev
         parts = ["\x1b[?2026h"]
         if prev is None or prev[0].shape != ch.shape:
