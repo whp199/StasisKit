@@ -26,7 +26,7 @@ DEFAULTS = {
     "timer_fade_minutes": 3.0,   # length of the fade at the end of a sleep timer
     "on_timer_end": "dark",      # "dark", "dim" or "exit"
     "audio": True,
-    "audio_backend": "auto",     # auto, paplay, pw-cat, pacat, aplay, sox, ffplay
+    "audio_backend": "auto",     # auto, aaudio, paplay, pw-cat, pacat, aplay, sox, ffplay, mpv
     "hud_seconds": 7.0,          # HUD auto-hides after this many idle seconds
     "brightness": 1.0,
     "master_volume": 0.8,
@@ -38,7 +38,7 @@ DEFAULTS = {
 STATE_VERSION = 2                # 2: the Arcane Archive's saved variant is a source of cards, not a card
 RENDER_MODES = ("ascii", "blocks")
 END_ACTIONS = ("dark", "dim", "exit")
-AUDIO_BACKENDS = ("auto", "paplay", "pw-cat", "pacat", "aplay", "sox", "ffplay")   # engine.BACKENDS
+AUDIO_BACKENDS = ("auto", "aaudio", "paplay", "pw-cat", "pacat", "aplay", "sox", "ffplay", "mpv")   # engine.BACKENDS
 CARD_SOURCES = ("", "boosters + vault", "boosters", "vault", "crew originals")     # "" or one of Cards.variants
 CHOICES = {"render_mode": RENDER_MODES, "on_timer_end": END_ACTIONS, "audio_backend": AUDIO_BACKENDS,
            "cards_source": CARD_SOURCES}
@@ -263,7 +263,7 @@ timer_minutes = 45
 timer_fade_minutes = 3
 on_timer_end = "dark"        # "dark", "dim" or "exit"
 audio = true
-audio_backend = "auto"       # auto, paplay, pw-cat, pacat, aplay, sox, ffplay
+audio_backend = "auto"       # auto, aaudio, paplay, pw-cat, pacat, aplay, sox, ffplay, mpv
 hud_seconds = 7
 cards_online = true          # Arcane Archive: fetch real Magic cards and their art from Scryfall
                              # (only while that view is open; false = cached packs or the original cards)

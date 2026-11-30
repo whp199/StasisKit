@@ -27,11 +27,13 @@ to keep it offline: it then deals from its cache, or opens its own original card
 ./bin/stasiskit
 ```
 
-Requirements: Python ≥ 3.11 and numpy. For sound you need one of `paplay`
-(PulseAudio or PipeWire-pulse), `pw-cat`, `pacat`, `aplay`, `play` (sox) or
-`ffplay`. The first one found is used. PIL (Pillow) is needed for `--snapshot` and
-to show real card art in the Arcane Archive; without it that view opens its
-original cards.
+Requirements: Python ≥ 3.11 and numpy. For sound on Linux you need one of `paplay`
+(PulseAudio or PipeWire-pulse), `pw-cat`, `pacat`, `aplay`, `play` (sox),
+`ffplay` or `mpv`. On Android (Termux, Android 8+), sound works out of the box
+via Android's native `aaudio` library with no extra packages needed (and falls
+back to `paplay` / `mpv` / etc. if available). The first working backend is used.
+PIL (Pillow) is needed for `--snapshot` and to show real card art in the Arcane
+Archive; without it that view opens its original cards.
 
 To put it on your PATH:
 
@@ -145,7 +147,7 @@ scene_cycle_minutes = 7    # 0 = never auto-cycle
 chattiness = 2             # 0 silent .. 3 chatty
 timer_fade_minutes = 3
 on_timer_end = "dark"      # "dark", "dim" (night-light) or "exit"
-audio_backend = "auto"     # paplay, pw-cat, pacat, aplay, sox, ffplay
+audio_backend = "auto"     # aaudio, paplay, pw-cat, pacat, aplay, sox, ffplay, mpv
 cards_online = true        # Arcane Archive: fetch real Magic cards from Scryfall while that view is open
 cards_source = ""          # "" = resume the last one; or "boosters + vault", "boosters", "vault", "crew originals"
 # cards_user_agent = ""    # the User-Agent sent to Scryfall (default: StasisKit and its version)

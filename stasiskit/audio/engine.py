@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Audio engine: a mixer running in its own process, streaming raw PCM to a
-system player (paplay / pw-cat / pacat / aplay / sox / ffplay).
+native sink (Android AAudio) or system player (paplay / pw-cat / pacat /
+aplay / sox / ffplay / mpv).
 
 The UI process talks to it through a multiprocessing pipe with small tuples,
 so heavy numpy synthesis never stalls the animation (no shared GIL).
@@ -29,6 +30,7 @@ DEFAULT_LEVELS = {
 DEFAULT_PRESETS = {k: (p[0] if p else None) for k, p in LAYER_PRESETS.items()}
 
 BACKENDS = [
+    ("aaudio", None),   # Android / Termux native AAudio (libaaudio.so via ctypes)
     ("paplay", ["paplay", "--raw", "--format=s16le", f"--rate={SR}", "--channels=2",
                 "--latency-msec=120", "--client-name=StasisKit", "--stream-name=StasisKit"]),
     ("pw-cat", ["pw-cat", "--playback", "--raw", "--format", "s16", "--rate", str(SR), "--channels", "2",
@@ -39,6 +41,9 @@ BACKENDS = [
     ("sox", ["play", "-q", "-t", "raw", "-r", str(SR), "-e", "signed", "-b", "16", "-c", "2", "-"]),
     ("ffplay", ["ffplay", "-nodisp", "-autoexit", "-loglevel", "quiet", "-f", "s16le", "-ar", str(SR),
                 "-ch_layout", "stereo", "-i", "-"]),
+    ("mpv", ["mpv", "--no-video", "--no-terminal", "--no-config", "--really-quiet", "--cache=no",
+             "--audio-buffer=0.12", "--demuxer=rawaudio", f"--demuxer-rawaudio-rate={SR}",
+             "--demuxer-rawaudio-channels=2", "--demuxer-rawaudio-format=s16le", "-"]),
 ]
 
 STATE_EVENTS = {"drone"}   # layers whose events are state hints, not sounds: kept while silent or busy
@@ -163,11 +168,51 @@ def _close_player(proc, grace=0.3):
         pass
 
 
+class _PipeSink:
+    """Subprocess player reading raw 16-bit stereo PCM from stdin."""
+
+    def __init__(self, proc):
+        self.proc = proc
+        self.fd = proc.stdin.fileno()
+
+    def write(self, data):
+        try:
+            return os.write(self.fd, data)
+        except BlockingIOError:
+            return 0
+        except OSError:
+            return -1
+
+    def wait(self, conn, timeout=0.1):
+        select.select([conn], [self.proc.stdin], [], timeout)
+
+    def close(self):
+        _close_player(self.proc)
+        self.proc = None
+
+
+def _is_android():
+    from .aaudio import is_android
+    return is_android()
+
+
+def _open_aaudio():
+    from .aaudio import open_stream
+    return open_stream(sr=SR, channels=2, block=BLOCK)
+
+
 def _open_backend(preferred=None):
     order = BACKENDS
     if preferred and preferred != "auto":
         order = [b for b in BACKENDS if b[0] == preferred] + [b for b in BACKENDS if b[0] != preferred]
     for name, cmd in order:
+        if name == "aaudio":
+            if preferred != "aaudio" and not _is_android():
+                continue
+            sink = _open_aaudio()
+            if sink is not None:
+                return sink, name
+            continue
         if not shutil.which(cmd[0]):
             continue
         try:
@@ -192,7 +237,7 @@ def _open_backend(preferred=None):
             continue
         time.sleep(0.25)
         if proc.poll() is None:
-            return proc, name
+            return _PipeSink(proc), name
         _close_player(proc)
     return None, None
 
@@ -242,9 +287,12 @@ def audio_main(conn, init, backend="auto", ui_conn=None):
     except Exception as e:  # pragma: no cover - logged for the user
         _tell(conn, ("error", f"synth init failed: {e}"))
         raise
-    proc, name = _open_backend(backend)
-    if proc is None:
-        _tell(conn, ("error", "no audio player found (install pulseaudio-utils/pipewire, alsa-utils or sox)"))
+    sink, name = _open_backend(backend)
+    if sink is None:
+        hint = ("AAudio unavailable and no player found (try: pkg install pulseaudio or mpv)"
+                if _is_android() else
+                "no audio player found (install pulseaudio-utils/pipewire, alsa-utils, sox or mpv)")
+        _tell(conn, ("error", hint))
         return
     _tell(conn, ("ready", name))
     restarts = 0
@@ -268,12 +316,7 @@ def audio_main(conn, init, backend="auto", ui_conn=None):
             if not pending:
                 block = mixer.render()
                 pending = memoryview((np.clip(block.T, -1.0, 1.0) * 32767.0).astype("<i2").tobytes())
-            try:
-                n = os.write(proc.stdin.fileno(), pending)
-            except BlockingIOError:
-                n = 0
-            except OSError:          # player exited
-                n = -1
+            n = sink.write(pending)
             now = time.monotonic()
             if n > 0:
                 pending = pending[n:]
@@ -283,10 +326,11 @@ def audio_main(conn, init, backend="auto", ui_conn=None):
                     _tell(conn, ("ready", name))
                 continue
             if n == 0 and now - last_io < STALL_SECS:
-                select.select([conn], [proc.stdin], [], 0.1)   # room in the pipe, or a message
+                sink.wait(conn, 0.1)   # room in the pipe, or a message
                 continue
             # the player died or stopped taking data: replace it
-            _close_player(proc)
+            sink.close()
+            pending = b""              # start the new sink on a clean frame boundary
             if n == 0:
                 _tell(conn, ("error", f"{name} stopped taking audio - restarting it"))
             else:
@@ -296,14 +340,19 @@ def audio_main(conn, init, backend="auto", ui_conn=None):
                 if restarts > 5:
                     _tell(conn, ("error", f"{name} keeps exiting"))
                     return
-            proc, name = _open_backend(backend)
-            if proc is None:
+                time.sleep(0.15)       # let audio routing / Bluetooth switches settle
+            sink, name = _open_backend(backend)
+            if sink is None:
+                time.sleep(0.35)
+                sink, name = _open_backend(backend)
+            if sink is None:
                 _tell(conn, ("error", "audio player died"))
                 return
             started = last_io = time.monotonic()
             announce = True
     finally:
-        _close_player(proc)
+        if sink is not None:
+            sink.close()
 
 
 class AudioClient:
