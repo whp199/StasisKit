@@ -84,10 +84,13 @@ jobs:
           )
           $notesFile = Join-Path $env:RUNNER_TEMP "release-notes.md"
           $lines -join "`n" | Set-Content -Encoding utf8 $notesFile
-          $exists = $true
-          try { gh release view $tag | Out-Null } catch { $exists = $false }
+          $ErrorActionPreference = "Continue"
+          gh release view $tag *>$null
+          $exists = ($LASTEXITCODE -eq 0)
+          $ErrorActionPreference = "Stop"
           if ($exists) {
             gh release upload $tag dist/StasisKit.exe dist/SHA256SUMS.txt --clobber
           } else {
             gh release create $tag dist/StasisKit.exe dist/SHA256SUMS.txt --title "StasisKit $tag" --notes-file $notesFile
           }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
