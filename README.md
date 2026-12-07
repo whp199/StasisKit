@@ -31,9 +31,25 @@ Requirements: Python ≥ 3.11 and numpy. For sound on Linux you need one of `pap
 (PulseAudio or PipeWire-pulse), `pw-cat`, `pacat`, `aplay`, `play` (sox),
 `ffplay` or `mpv`. On Android (Termux, Android 8+), sound works out of the box
 via Android's native `aaudio` library with no extra packages needed (and falls
-back to `paplay` / `mpv` / etc. if available). The first working backend is used.
-PIL (Pillow) is needed for `--snapshot` and to show real card art in the Arcane
-Archive; without it that view opens its original cards.
+back to `paplay` / `mpv` / etc. if available). On Windows, sound works out of
+the box via Windows' built-in `winmm` library with no extra packages needed.
+The first working backend is used.
+PIL (Pillow) is needed for `--snapshot`, the Windows standalone window, and to
+show real card art in the Arcane Archive; without it that view opens its
+original cards.
+
+### Windows (`StasisKit.exe`)
+
+Download `StasisKit.exe` from the latest GitHub Release (or build it on Windows
+with `powershell -ExecutionPolicy Bypass -File packaging\windows\build.ps1`)
+and double-click it — no Python install or terminal setup needed. It opens
+straight into a resizable dark window with a bundled monospace font, native
+Windows audio, and full Magic card art support. Press `F11` (or `Alt+Enter`)
+for fullscreen and `Ctrl +` / `Ctrl -` / `Ctrl 0` (or `Ctrl + scroll`) to zoom
+cell size; pass `--console` to run inside Windows Terminal or PowerShell instead.
+Because the `.exe` is unsigned, Windows SmartScreen may show a warning on first
+launch (*More info → Run anyway*). Settings and state are stored in
+`%APPDATA%\StasisKit\` and the card cache in `%LOCALAPPDATA%\StasisKit\cache\`.
 
 To put it on your PATH:
 
@@ -147,7 +163,7 @@ scene_cycle_minutes = 7    # 0 = never auto-cycle
 chattiness = 2             # 0 silent .. 3 chatty
 timer_fade_minutes = 3
 on_timer_end = "dark"      # "dark", "dim" (night-light) or "exit"
-audio_backend = "auto"     # aaudio, paplay, pw-cat, pacat, aplay, sox, ffplay, mpv
+audio_backend = "auto"     # aaudio, winmm, paplay, pw-cat, pacat, aplay, sox, ffplay, mpv
 cards_online = true        # Arcane Archive: fetch real Magic cards from Scryfall while that view is open
 cards_source = ""          # "" = resume the last one; or "boosters + vault", "boosters", "vault", "crew originals"
 # cards_user_agent = ""    # the User-Agent sent to Scryfall (default: StasisKit and its version)

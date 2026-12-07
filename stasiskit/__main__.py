@@ -3,6 +3,7 @@
 
 import argparse
 import math
+import multiprocessing as mp
 import os
 import re
 import sys
@@ -48,6 +49,10 @@ def build_parser():
     p.add_argument("--no-boot", action="store_true", help="skip the boot sequence")
     p.add_argument("--screensaver", action="store_true",
                    help="no HUD or chatter, auto-cycle views, any key exits")
+    p.add_argument("--gui", action="store_true",
+                   help="open in a dedicated window on Windows (default for StasisKit.exe)")
+    p.add_argument("--console", action="store_true",
+                   help="run inside a terminal window instead of the GUI window on Windows")
     p.add_argument("--list", action="store_true", help="list views, companions and sound layers")
     p.add_argument("--init-config", action="store_true", help="write an example ~/.config/stasiskit/config.toml")
     p.add_argument("--snapshot", metavar="VIEW", help="render a view to a PNG instead of running")
@@ -154,7 +159,7 @@ def main(argv=None):
         if os.path.exists(p):
             sys.exit(f"{p} already exists - not overwriting")
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        with open(p, "w") as f:
+        with open(p, "w", encoding="utf-8") as f:
             f.write(EXAMPLE_CONFIG)
         print(f"wrote {p}")
         return
@@ -165,20 +170,54 @@ def main(argv=None):
 
     from .app import App
     from .config import load_config, load_state
-    if not (sys.stdin.isatty() and sys.stdout.isatty()):
-        sys.exit("StasisKit needs an interactive terminal.")
+
+    has_tty = bool(sys.stdin and sys.stdout and sys.stdin.isatty() and sys.stdout.isatty())
+    use_gui = (sys.platform == "win32" and not args.console
+               and (args.gui or getattr(sys, "frozen", False) or not has_tty))
+    if not use_gui:
+        if sys.platform == "win32" and args.console and not has_tty:
+            _ensure_win_console()
+            has_tty = bool(sys.stdin and sys.stdout and sys.stdin.isatty() and sys.stdout.isatty())
+        if not has_tty:
+            sys.exit("StasisKit needs an interactive terminal.")
     cfg = load_config()
     app = App(cfg, load_state(), args)
     try:
-        app.run()
+        if use_gui:
+            from .gui import Win32Window
+            with Win32Window() as win:
+                app.run(term=win)
+        else:
+            app.run()
     except KeyboardInterrupt:
         pass
-    if not args.screensaver:
+    if not args.screensaver and not use_gui and sys.stdout is not None:
         try:
             print(app.farewell())
         except OSError:                  # the terminal went away (hang-up)
             pass
 
 
+def _ensure_win_console():
+    """Attach to a parent console or allocate a fresh one when --console is requested from a GUI exe."""
+    if sys.platform != "win32":
+        return
+    try:
+        import ctypes
+        k32 = ctypes.WinDLL("kernel32")
+        k32.AttachConsole.argtypes = [ctypes.c_uint32]
+        k32.AttachConsole.restype = ctypes.c_int32
+        k32.AllocConsole.argtypes = []
+        k32.AllocConsole.restype = ctypes.c_int32
+        if not k32.AttachConsole(0xFFFFFFFF):  # ATTACH_PARENT_PROCESS
+            k32.AllocConsole()
+        sys.stdin = open("CONIN$", "r", encoding="utf-8", errors="replace")
+        sys.stdout = open("CONOUT$", "w", encoding="utf-8", errors="replace")
+        sys.stderr = open("CONOUT$", "w", encoding="utf-8", errors="replace")
+    except OSError:
+        pass
+
+
 if __name__ == "__main__":
+    mp.freeze_support()
     main()

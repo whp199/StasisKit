@@ -222,6 +222,8 @@ class App:
         if was:
             self.audio.fade_to(1.0, 4.0)
             self.enc.invalidate()
+            if self.term is not None and hasattr(self.term, "invalidate"):
+                self.term.invalidate()
             if not silent:
                 self.say("wake")
 
@@ -261,6 +263,9 @@ class App:
 
     # ------------------------------------------------------------------ input
     def on_key(self, k, now):
+        if k == "window-close":
+            self.running = False
+            return
         if self.timer_phase == "asleep":
             self.wake()
             return
@@ -346,6 +351,8 @@ class App:
             self.hud_pin = {None: True, True: False, False: None}[self.hud_pin]
         elif k == "ctrl-l":
             self.enc.invalidate()
+            if self.term is not None and hasattr(self.term, "invalidate"):
+                self.term.invalidate()
 
     def _key_mixer(self, k):
         rows = ["master"] + LAYER_KEYS
@@ -567,7 +574,9 @@ class App:
         tty), and a second SIGTERM/SIGHUP (systemd sends both) cannot cut the cleanup short."""
         old = {}
         if term is not None:
-            for sig in (signal.SIGTERM, signal.SIGHUP):
+            for sig in (getattr(signal, "SIGTERM", None), getattr(signal, "SIGHUP", None)):
+                if sig is None:
+                    continue
                 try:
                     old[sig] = signal.signal(sig, signal.SIG_IGN)
                 except (ValueError, OSError):
@@ -608,9 +617,12 @@ class App:
             last = now
             self.step(dt, now)
             gain = self.draw(now)
-            out = self.enc.encode(self.cv, gain)
-            if out:
-                term.write(out)
+            if hasattr(term, "present"):
+                term.present(self.cv, gain)
+            else:
+                out = self.enc.encode(self.cv, gain)
+                if out:
+                    term.write(out)
 
     def farewell(self):
         line = self.companion.line("quit")

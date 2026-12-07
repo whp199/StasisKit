@@ -440,9 +440,15 @@ HELP = [
 
 def draw_help(cv, app):
     acc = app.companion.accent
-    x, y, w, h = _center_box(cv, 62, len(HELP) + 6)
+    rows = list(HELP)
+    if getattr(app.term, "is_gui", False):
+        rows.extend([
+            ("F11 / Alt+↵", "toggle fullscreen"),
+            ("Ctrl +/-/0", "zoom cell size (or Ctrl+scroll)"),
+        ])
+    x, y, w, h = _center_box(cv, 62, len(rows) + 6)
     panel(cv, x, y, w, h, acc, title="? CONTROLS")
-    for i, (k, d) in enumerate(HELP):
+    for i, (k, d) in enumerate(rows):
         if y + 2 + i >= y + h - 2:
             break
         cv.text(x + 3, y + 2 + i, k, app.companion.accent2)

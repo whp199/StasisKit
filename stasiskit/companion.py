@@ -15,6 +15,7 @@ import tomllib
 
 import numpy as np
 
+from .config import config_dir
 from .util import hexrgb
 
 BUILTIN_DIR = os.path.join(os.path.dirname(__file__), "companions")
@@ -23,8 +24,7 @@ errors = {}                      # {path: reason} for companion files the last l
 
 
 def user_dir():
-    base = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
-    return os.path.join(base, "stasiskit", "companions")
+    return os.path.join(config_dir(), "companions")
 
 
 def load_all():

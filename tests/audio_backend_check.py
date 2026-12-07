@@ -251,40 +251,62 @@ def test_backend_selection_and_config():
     for name in expected_backends:
         check(config.clean_value("audio_backend", name) == name, f"config rejected backend {name!r}")
 
-    # Verify desktop skips aaudio, Android prefers aaudio, explicit preference overrides order
+    # Verify desktop skips aaudio/winmm as appropriate, Android prefers aaudio, Windows prefers winmm
     calls = []
     orig_is_android = engine._is_android
     orig_open_aaudio = engine._open_aaudio
+    orig_is_windows = engine._is_windows
+    orig_open_winmm = engine._open_winmm
     orig_which = engine.shutil.which
     try:
         engine._open_aaudio = lambda: (calls.append("aaudio") or object())
+        engine._open_winmm = lambda: (calls.append("winmm") or object())
         engine.shutil.which = lambda cmd: (calls.append(cmd) and None)
 
         engine._is_android = lambda: False
+        engine._is_windows = lambda: False
         calls.clear()
         sink, name = engine._open_backend("auto")
-        check(sink is None and "aaudio" not in calls, f"non-Android auto probed aaudio: {calls}")
+        check(sink is None and "aaudio" not in calls and "winmm" not in calls,
+              f"Linux desktop auto probed aaudio/winmm: {calls}")
 
         engine._is_android = lambda: True
+        engine._is_windows = lambda: False
         calls.clear()
         sink, name = engine._open_backend("auto")
         check(sink is not None and name == "aaudio" and calls == ["aaudio"],
               f"Android auto did not pick aaudio first: {name}, {calls}")
 
+        engine._is_android = lambda: False
+        engine._is_windows = lambda: True
+        calls.clear()
+        sink, name = engine._open_backend("auto")
+        check(sink is not None and name == "winmm" and calls == ["winmm"],
+              f"Windows auto did not pick winmm first: {name}, {calls}")
+
+        engine._is_android = lambda: True
+        engine._is_windows = lambda: False
         calls.clear()
         sink, name = engine._open_backend("paplay")
         check(calls[0] == "paplay" and name == "aaudio",
               f"Android preferred paplay should try paplay first then fall back to aaudio: {calls}, {name}")
 
         engine._is_android = lambda: False
+        engine._is_windows = lambda: False
         calls.clear()
         sink, name = engine._open_backend("aaudio")
         check(sink is not None and name == "aaudio", "explicit aaudio should be attempted on any OS")
+
+        calls.clear()
+        sink, name = engine._open_backend("winmm")
+        check(sink is not None and name == "winmm", "explicit winmm should be attempted on any OS")
     finally:
         engine._is_android = orig_is_android
         engine._open_aaudio = orig_open_aaudio
+        engine._is_windows = orig_is_windows
+        engine._open_winmm = orig_open_winmm
         engine.shutil.which = orig_which
-    print("ok   backend priority, Android auto-detection, and config choices")
+    print("ok   backend priority, Android/Windows auto-detection, and config choices")
 
 
 def test_audio_main_restart_loop():
@@ -304,6 +326,7 @@ def test_audio_main_restart_loop():
     orig_open = engine._open_backend
     orig_sig = engine.signal.signal
     orig_dup2 = engine.os.dup2
+    orig_stdout, orig_stderr = sys.stdout, sys.stderr
     try:
         engine._open_backend = fake_open
         engine.signal.signal = lambda *a, **k: None
@@ -324,6 +347,7 @@ def test_audio_main_restart_loop():
         check(len(sinks) == 2, f"expected 2 sinks (initial + restarted), got {len(sinks)}")
         check(all(not lib.streams_live for _, lib in sinks), "not all AAudio streams were closed on exit")
     finally:
+        sys.stdout, sys.stderr = orig_stdout, orig_stderr
         engine._open_backend = orig_open
         engine.signal.signal = orig_sig
         engine.os.dup2 = orig_dup2

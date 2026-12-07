@@ -7,6 +7,7 @@ falls back to the default, a number out of range is clamped."""
 import json
 import math
 import os
+import sys
 import tomllib
 
 from . import __version__
@@ -26,7 +27,7 @@ DEFAULTS = {
     "timer_fade_minutes": 3.0,   # length of the fade at the end of a sleep timer
     "on_timer_end": "dark",      # "dark", "dim" or "exit"
     "audio": True,
-    "audio_backend": "auto",     # auto, aaudio, paplay, pw-cat, pacat, aplay, sox, ffplay, mpv
+    "audio_backend": "auto",     # auto, aaudio, winmm, paplay, pw-cat, pacat, aplay, sox, ffplay, mpv
     "hud_seconds": 7.0,          # HUD auto-hides after this many idle seconds
     "brightness": 1.0,
     "master_volume": 0.8,
@@ -38,7 +39,7 @@ DEFAULTS = {
 STATE_VERSION = 2                # 2: the Arcane Archive's saved variant is a source of cards, not a card
 RENDER_MODES = ("ascii", "blocks")
 END_ACTIONS = ("dark", "dim", "exit")
-AUDIO_BACKENDS = ("auto", "aaudio", "paplay", "pw-cat", "pacat", "aplay", "sox", "ffplay", "mpv")   # engine.BACKENDS
+AUDIO_BACKENDS = ("auto", "aaudio", "winmm", "paplay", "pw-cat", "pacat", "aplay", "sox", "ffplay", "mpv")   # engine.BACKENDS
 CARD_SOURCES = ("", "boosters + vault", "boosters", "vault", "crew originals")     # "" or one of Cards.variants
 CHOICES = {"render_mode": RENDER_MODES, "on_timer_end": END_ACTIONS, "audio_backend": AUDIO_BACKENDS,
            "cards_source": CARD_SOURCES}
@@ -52,8 +53,23 @@ STATE_KEYS = {"companion": "companion", "always_show_companion": "always_show_co
 
 
 def config_dir():
-    base = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
-    return os.path.join(base, "stasiskit")
+    xdg = os.environ.get("XDG_CONFIG_HOME")
+    if xdg:
+        return os.path.join(xdg, "stasiskit")
+    if sys.platform == "win32":
+        base = os.environ.get("APPDATA") or os.path.expanduser("~")
+        return os.path.join(base, "StasisKit")
+    return os.path.join(os.path.expanduser("~/.config"), "stasiskit")
+
+
+def cache_dir():
+    xdg = os.environ.get("XDG_CACHE_HOME")
+    if xdg:
+        return os.path.join(xdg, "stasiskit")
+    if sys.platform == "win32":
+        base = os.environ.get("LOCALAPPDATA") or os.environ.get("APPDATA") or os.path.expanduser("~")
+        return os.path.join(base, "StasisKit", "cache")
+    return os.path.join(os.path.expanduser("~/.cache"), "stasiskit")
 
 
 def config_path():
@@ -263,7 +279,7 @@ timer_minutes = 45
 timer_fade_minutes = 3
 on_timer_end = "dark"        # "dark", "dim" or "exit"
 audio = true
-audio_backend = "auto"       # auto, aaudio, paplay, pw-cat, pacat, aplay, sox, ffplay, mpv
+audio_backend = "auto"       # auto, aaudio, winmm, paplay, pw-cat, pacat, aplay, sox, ffplay, mpv
 hud_seconds = 7
 cards_online = true          # Arcane Archive: fetch real Magic cards and their art from Scryfall
                              # (only while that view is open; false = cached packs or the original cards)

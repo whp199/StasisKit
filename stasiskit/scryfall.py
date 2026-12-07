@@ -76,6 +76,7 @@ import unicodedata
 import numpy as np
 
 from . import __version__
+from .config import cache_dir
 
 API = "https://api.scryfall.com"
 API_HOST = "api.scryfall.com"
@@ -173,8 +174,7 @@ def offline_forced():
 
 
 def cache_root():
-    base = os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache")
-    return os.path.join(base, "stasiskit", "scryfall")
+    return os.path.join(cache_dir(), "scryfall")
 
 
 def clean_ua(ua):
@@ -899,7 +899,8 @@ def _read_art(path):
     It is read once, so the bytes that are checked are the bytes that are decoded, whatever happens to the
     file meanwhile; and opened without blocking, so that a FIFO in its place cannot hang the reader."""
     try:
-        fd = os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_CLOEXEC", 0))
+        fd = os.open(path, os.O_RDONLY | getattr(os, "O_BINARY", 0)
+                     | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_CLOEXEC", 0))
     except (OSError, TypeError, ValueError):
         return None
     try:

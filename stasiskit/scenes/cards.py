@@ -100,6 +100,7 @@ from .base import Scene
 from .cards_script import QUIET, Script
 from .. import scryfall
 from ..canvas import Canvas
+from ..config import config_dir
 from ..scryfall import clean as _clean
 from ..util import hexrgb, periodic_noise, hash01, smoothstep
 
@@ -146,8 +147,7 @@ def _card(c):
 def load_cards():
     cards = []
     paths = [DATA]
-    base = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
-    ud = os.path.join(base, "stasiskit", "cards")
+    ud = os.path.join(config_dir(), "cards")
     if os.path.isdir(ud):
         paths += [os.path.join(ud, f) for f in sorted(os.listdir(ud)) if f.endswith(".toml")]
     for p in paths:

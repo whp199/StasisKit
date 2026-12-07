@@ -328,8 +328,22 @@ def save_png(cv, path, font_size=16, gain=1.0):
     import os
     from PIL import Image, ImageDraw, ImageFont
 
-    fonts = [ImageFont.truetype(p, font_size) for p in _FONT_CANDIDATES if os.path.exists(p)][:1]
-    fonts += [ImageFont.truetype(p, font_size) for p in _FALLBACK_CANDIDATES if os.path.exists(p)]
+    pkg_fonts = os.path.join(os.path.dirname(__file__), "fonts")
+    win_fonts = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts")
+    primary = [
+        os.path.join(pkg_fonts, "Hack-Regular.ttf"),
+        os.path.join(pkg_fonts, "NotoSansMono-Regular.ttf"),
+        *_FONT_CANDIDATES,
+        os.path.join(win_fonts, "CascadiaMono.ttf"),
+        os.path.join(win_fonts, "consola.ttf"),
+    ]
+    fallback = [
+        os.path.join(pkg_fonts, "NotoSansSymbols2-Regular.ttf"),
+        *_FALLBACK_CANDIDATES,
+        os.path.join(win_fonts, "seguisym.ttf"),
+    ]
+    fonts = [ImageFont.truetype(p, font_size) for p in primary if os.path.exists(p)][:1]
+    fonts += [ImageFont.truetype(p, font_size) for p in fallback if os.path.exists(p)]
     if not fonts:
         fonts = [ImageFont.load_default()]
     cw = max(1, round(fonts[0].getlength("M")))

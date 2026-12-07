@@ -883,12 +883,17 @@ def check_library(tmp):
     lib.stop(2)
     # a cache that cannot be written, or holds garbage, never stops the library
     ro = os.path.join(tmp, "readonly")
-    os.makedirs(ro)
-    os.chmod(ro, 0o555)
+    if sys.platform == "win32":
+        with open(ro, "wb") as f:           # on Windows NTFS chmod(0o555) still permits owner writes;
+            f.write(b"not a directory")     # a file in the cache path blocks creation of sets/ and art/
+    else:
+        os.makedirs(ro)
+        os.chmod(ro, 0o555)
     lib = _library(ro, FakeClient())
     assert not lib.prepare(5) and lib._thread.is_alive() and "stopped" not in lib.status(), lib.status()
     lib.stop(2)
-    os.chmod(ro, 0o755)
+    if sys.platform != "win32":
+        os.chmod(ro, 0o755)
     bad = os.path.join(tmp, "garbage")
     assert fixture_cache(bad)
     for name, junk in (("sets/fxs.json", b'{"v": 1, "cards": "nope"}'), ("vault.json", b"\x00\xff not json"),
@@ -1176,7 +1181,11 @@ def check_library_limits(tmp):
             os.utime(os.path.join(art, cid + ".jpg"), (1e9 + i, 1e9 + i))
         with open(os.path.join(art, "notes.jpg"), "wb") as f:      # not a name the cache gives
             f.write(b"x" * 5000)
-        os.symlink(os.path.join(photos, "holiday0.jpg"), os.path.join(art, ids[6] + ".jpg"))
+        can_symlink = True
+        try:
+            os.symlink(os.path.join(photos, "holiday0.jpg"), os.path.join(art, ids[6] + ".jpg"))
+        except OSError:                     # Windows without SeCreateSymbolicLinkPrivilege / Developer Mode
+            can_symlink = False
         os.makedirs(os.path.join(art, ids[7] + ".jpg"))
         temps = {"ours": [os.path.join(art, ids[0] + ".jpg.123.456.tmp"), os.path.join(root, "vault.json.1.2.tmp")],
                  "not": [os.path.join(art, "draft.tmp"), os.path.join(root, "notes.tmp"),
@@ -1190,28 +1199,30 @@ def check_library_limits(tmp):
             lib._tidy()
             lib._prune()
             left = set(os.listdir(art))
-            assert {"notes.jpg", ids[6] + ".jpg", ids[7] + ".jpg"} <= left, left
+            expected_keep = {"notes.jpg", ids[7] + ".jpg"} | ({ids[6] + ".jpg"} if can_symlink else set())
+            assert expected_keep <= left, left
             assert [cid for cid in ids[:6] if cid + ".jpg" in left] == ids[4:6], left      # the oldest went first
             assert sorted(os.listdir(photos)) == ["holiday0.jpg", "holiday1.jpg", "holiday2.jpg", "x.tmp"]
             assert not any(map(os.path.exists, temps["ours"])) and all(map(os.path.exists, temps["not"]))
             # art/ a symbolic link (to the user's pictures, say), or the cache itself one: nothing at all
-            root2 = os.path.join(tmp, "linked")
-            os.makedirs(root2)
-            os.symlink(photos, os.path.join(root2, "art"))
-            mine = os.path.join(photos, ids[8] + ".jpg")
-            with open(mine, "wb") as f:
-                f.write(b"x" * 9000)
-            with open(mine + ".1.2.tmp", "wb") as f:
-                pass
-            os.utime(mine + ".1.2.tmp", (old, old))
-            os.symlink(root, os.path.join(tmp, "root-link"))
-            for where in (root2, os.path.join(tmp, "root-link")):
-                before = {d: sorted(os.listdir(d)) for d in (photos, art)}
-                lib = scryfall.Library(cache_dir=where, online=False)
-                scryfall.CACHE_CAP = 1
-                lib._tidy()
-                lib._prune()
-                assert {d: sorted(os.listdir(d)) for d in (photos, art)} == before, where
+            if can_symlink:
+                root2 = os.path.join(tmp, "linked")
+                os.makedirs(root2)
+                os.symlink(photos, os.path.join(root2, "art"))
+                mine = os.path.join(photos, ids[8] + ".jpg")
+                with open(mine, "wb") as f:
+                    f.write(b"x" * 9000)
+                with open(mine + ".1.2.tmp", "wb") as f:
+                    pass
+                os.utime(mine + ".1.2.tmp", (old, old))
+                os.symlink(root, os.path.join(tmp, "root-link"))
+                for where in (root2, os.path.join(tmp, "root-link")):
+                    before = {d: sorted(os.listdir(d)) for d in (photos, art)}
+                    lib = scryfall.Library(cache_dir=where, online=False)
+                    scryfall.CACHE_CAP = 1
+                    lib._tidy()
+                    lib._prune()
+                    assert {d: sorted(os.listdir(d)) for d in (photos, art)} == before, where
         finally:
             scryfall.CACHE_CAP = cap
         # the cap holds from the start: a cache left over it by earlier runs is pruned as the worker starts,

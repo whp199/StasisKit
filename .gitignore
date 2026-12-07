@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 *.orig
 *.wav
+build/
+dist/
+packaging/windows/build/

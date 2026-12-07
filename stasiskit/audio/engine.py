@@ -7,6 +7,7 @@ The UI process talks to it through a multiprocessing pipe with small tuples,
 so heavy numpy synthesis never stalls the animation (no shared GIL).
 """
 
+import collections
 import math
 import multiprocessing as mp
 import os
@@ -15,11 +16,13 @@ import shutil
 import signal
 import subprocess
 import sys
+import threading
 import time
 import wave
 
 import numpy as np
 
+from ..config import cache_dir
 from .dsp import BLOCK, SR, Param, Reverb
 from .sources import LAYER_KEYS, LAYER_LABELS, LAYER_PRESETS, LAYERS
 
@@ -31,6 +34,7 @@ DEFAULT_PRESETS = {k: (p[0] if p else None) for k, p in LAYER_PRESETS.items()}
 
 BACKENDS = [
     ("aaudio", None),   # Android / Termux native AAudio (libaaudio.so via ctypes)
+    ("winmm", None),    # Windows native audio (winmm.dll waveOut via ctypes)
     ("paplay", ["paplay", "--raw", "--format=s16le", f"--rate={SR}", "--channels=2",
                 "--latency-msec=120", "--client-name=StasisKit", "--stream-name=StasisKit"]),
     ("pw-cat", ["pw-cat", "--playback", "--raw", "--format", "s16", "--rate", str(SR), "--channels", "2",
@@ -184,7 +188,13 @@ class _PipeSink:
             return -1
 
     def wait(self, conn, timeout=0.1):
-        select.select([conn], [self.proc.stdin], [], timeout)
+        if sys.platform == "win32":
+            try:
+                conn.poll(min(timeout, 0.02))
+            except (OSError, ValueError):
+                time.sleep(min(timeout, 0.02))
+        else:
+            select.select([conn], [self.proc.stdin], [], timeout)
 
     def close(self):
         _close_player(self.proc)
@@ -201,6 +211,16 @@ def _open_aaudio():
     return open_stream(sr=SR, channels=2, block=BLOCK)
 
 
+def _is_windows():
+    from .winmm import is_windows
+    return is_windows()
+
+
+def _open_winmm():
+    from .winmm import open_stream
+    return open_stream(sr=SR, channels=2, block=BLOCK)
+
+
 def _open_backend(preferred=None):
     order = BACKENDS
     if preferred and preferred != "auto":
@@ -213,11 +233,22 @@ def _open_backend(preferred=None):
             if sink is not None:
                 return sink, name
             continue
+        if name == "winmm":
+            if preferred != "winmm" and not _is_windows():
+                continue
+            sink = _open_winmm()
+            if sink is not None:
+                return sink, name
+            continue
         if not shutil.which(cmd[0]):
             continue
+        popen_kw = dict(stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if sys.platform == "win32":
+            popen_kw["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        else:
+            popen_kw["start_new_session"] = True
         try:
-            proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
-                                    stderr=subprocess.DEVNULL, start_new_session=True)
+            proc = subprocess.Popen(cmd, **popen_kw)
         except OSError:
             continue
         fd = proc.stdin.fileno()
@@ -227,7 +258,8 @@ def _open_backend(preferred=None):
         except (OSError, AttributeError, ImportError):
             pass
         # all writes go straight to the fd, non-blocking, so a stuck player can never hang us
-        os.set_blocking(fd, False)
+        if hasattr(os, "set_blocking"):
+            os.set_blocking(fd, False)
         try:
             os.write(fd, bytes(BLOCK * 4 * 2))
         except BlockingIOError:
@@ -243,8 +275,7 @@ def _open_backend(preferred=None):
 
 
 def _log_path():
-    base = os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache")
-    d = os.path.join(base, "stasiskit")
+    d = cache_dir()
     os.makedirs(d, exist_ok=True)
     return os.path.join(d, "audio.log")
 
@@ -258,10 +289,56 @@ def _layer(msg):
 def _tell(conn, msg):
     """Status message to the UI; dropped rather than blocking if the UI is not reading."""
     try:
-        if select.select([], [conn], [], 0)[1]:
+        if sys.platform == "win32" or select.select([], [conn], [], 0)[1]:
             conn.send(msg)
     except (OSError, ValueError):
         pass
+
+
+class _ParentWatch:
+    """Detect whether the UI process that spawned audio_main is still alive."""
+
+    def __init__(self, ppid0):
+        self._ppid0 = ppid0
+        self._handle = None
+        self._k32 = None
+        self._dead = False
+        if sys.platform == "win32" and ppid0:
+            try:
+                import ctypes
+                k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+                k32.OpenProcess.argtypes = [ctypes.c_uint32, ctypes.c_int32, ctypes.c_uint32]
+                k32.OpenProcess.restype = ctypes.c_void_p
+                k32.WaitForSingleObject.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+                k32.WaitForSingleObject.restype = ctypes.c_uint32
+                k32.CloseHandle.argtypes = [ctypes.c_void_p]
+                k32.CloseHandle.restype = ctypes.c_int32
+                h = k32.OpenProcess(0x00100000, 0, int(ppid0))   # SYNCHRONIZE
+                if h:
+                    self._handle = h
+                    self._k32 = k32
+                elif ctypes.get_last_error() == 87:              # ERROR_INVALID_PARAMETER: already gone
+                    self._dead = True
+            except Exception:
+                pass
+
+    def alive(self):
+        if self._dead:
+            return False
+        if sys.platform == "win32":
+            if self._handle is not None:
+                return int(self._k32.WaitForSingleObject(self._handle, 0)) == 0x00000102  # WAIT_TIMEOUT
+            return True
+        return os.getppid() == self._ppid0
+
+    def close(self):
+        h = self._handle
+        self._handle = None
+        if h is not None and self._k32 is not None:
+            try:
+                self._k32.CloseHandle(h)
+            except Exception:
+                pass
 
 
 def audio_main(conn, init, backend="auto", ui_conn=None):
@@ -269,16 +346,26 @@ def audio_main(conn, init, backend="auto", ui_conn=None):
     if ui_conn is not None:
         ui_conn.close()   # drop the inherited UI end, so recv() sees EOF if the UI dies
     ppid0 = init.get("ppid") or os.getppid()
+    parent_watch = _ParentWatch(ppid0)
+    log_file = None
     try:
-        fd = os.open(_log_path(), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
-        os.dup2(fd, 1)
-        os.dup2(fd, 2)
-        devnull = os.open(os.devnull, os.O_RDONLY)
-        os.dup2(devnull, 0)
+        if sys.platform == "win32":
+            log_file = open(_log_path(), "a", encoding="utf-8", buffering=1)
+            sys.stdout = log_file
+            sys.stderr = log_file
+        else:
+            fd = os.open(_log_path(), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
+            os.dup2(fd, 1)
+            os.dup2(fd, 2)
+            devnull = os.open(os.devnull, os.O_RDONLY)
+            os.dup2(devnull, 0)
     except OSError:
         pass
-    signal.signal(signal.SIGINT, signal.SIG_IGN)
-    signal.signal(signal.SIGTERM, lambda *a: sys.exit(0))
+    try:
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
+        signal.signal(signal.SIGTERM, lambda *a: sys.exit(0))
+    except (ValueError, OSError):
+        pass
     try:
         mixer = Mixer(init.get("seed"), init.get("levels"), init.get("presets"), init.get("master", 0.8))
         mixer.muted = bool(init.get("muted"))
@@ -286,13 +373,20 @@ def audio_main(conn, init, backend="auto", ui_conn=None):
             mixer.sources["ambience"].set_scene(init["ambience"])
     except Exception as e:  # pragma: no cover - logged for the user
         _tell(conn, ("error", f"synth init failed: {e}"))
+        parent_watch.close()
         raise
     sink, name = _open_backend(backend)
     if sink is None:
-        hint = ("AAudio unavailable and no player found (try: pkg install pulseaudio or mpv)"
-                if _is_android() else
-                "no audio player found (install pulseaudio-utils/pipewire, alsa-utils, sox or mpv)")
+        if _is_android():
+            hint = "AAudio unavailable and no player found (try: pkg install pulseaudio or mpv)"
+        elif _is_windows():
+            hint = "Windows audio device unavailable (check output device)"
+        else:
+            hint = "no audio player found (install pulseaudio-utils/pipewire, alsa-utils, sox or mpv)"
         _tell(conn, ("error", hint))
+        parent_watch.close()
+        if log_file is not None:
+            log_file.close()
         return
     _tell(conn, ("ready", name))
     restarts = 0
@@ -311,7 +405,7 @@ def audio_main(conn, init, backend="auto", ui_conn=None):
                     return
                 if not (stuck and msg[0] == "event" and _layer(msg) not in STATE_EVENTS):
                     mixer.apply(msg)    # (but don't pile up taps while the player is stuck)
-            if os.getppid() != ppid0:   # orphaned (reparented to init or a subreaper)
+            if not parent_watch.alive():   # orphaned (parent exited)
                 return
             if not pending:
                 block = mixer.render()
@@ -353,6 +447,12 @@ def audio_main(conn, init, backend="auto", ui_conn=None):
     finally:
         if sink is not None:
             sink.close()
+        parent_watch.close()
+        if log_file is not None:
+            try:
+                log_file.close()
+            except OSError:
+                pass
 
 
 class AudioClient:
@@ -374,6 +474,12 @@ class AudioClient:
         self.conn = None
         self.proc = None
         self.unsent = {}          # settings waiting for room in the pipe, latest per control
+        self._tx_lock = threading.Lock()
+        self._tx_wake = threading.Event()
+        self._tx_events = collections.deque(maxlen=8)
+        self._tx_stop = False
+        self._tx_lost = False
+        self._tx_thread = None
         self.fade_level = 1.0
         self.ambience_key = None
 
@@ -382,19 +488,55 @@ class AudioClient:
         if not self.enabled:
             return
         self.ambience_key = ambience
-        ctx = mp.get_context("fork")
+        method = "fork" if "fork" in mp.get_all_start_methods() else "spawn"
+        ctx = mp.get_context(method)
         parent, child = ctx.Pipe()
         init = dict(levels=self.levels, presets=self.presets, master=self.master, muted=self.muted,
                     ambience=ambience, seed=int(time.time()) & 0xFFFFFF, ppid=os.getpid())
-        # the child also gets our end, only to close its inherited copy of it
-        self.proc = ctx.Process(target=audio_main, args=(child, init, self.backend, parent), daemon=True,
+        # under fork, the child also inherits our end and closes its copy so EOF works if the UI dies
+        ui_end = parent if method == "fork" else None
+        self.proc = ctx.Process(target=audio_main, args=(child, init, self.backend, ui_end), daemon=True,
                                 name="stasiskit-audio")
         self.proc.start()
         child.close()
         self.conn = parent
+        if sys.platform == "win32":
+            self._tx_stop = False
+            self._tx_lost = False
+            self._tx_thread = threading.Thread(target=self._tx_loop, name="stasiskit-audio-tx", daemon=True)
+            self._tx_thread.start()
+
+    def _tx_loop(self):
+        """Windows non-blocking sender: drains coalesced controls so the UI thread never blocks."""
+        conn = self.conn
+        while True:
+            self._tx_wake.wait(0.2)
+            self._tx_wake.clear()
+            while True:
+                with self._tx_lock:
+                    if ("quit",) in self.unsent:
+                        msg = self.unsent.pop(("quit",))
+                    elif self._tx_stop:
+                        return
+                    elif self.unsent:
+                        msg = self.unsent.pop(next(iter(self.unsent)))
+                    elif self._tx_events:
+                        msg = self._tx_events.popleft()
+                    else:
+                        break
+                try:
+                    conn.send(msg)
+                except (OSError, ValueError):
+                    self._tx_lost = True
+                    return
+                if msg[0] == "quit":
+                    return
 
     def poll(self):
         if not self.conn:
+            return
+        if self._tx_lost:
+            self._lost()
             return
         try:
             while self.conn.poll():
@@ -406,21 +548,31 @@ class AudioClient:
                     self.status = "error: " + msg[1]
         except (EOFError, OSError):
             self._lost()
-        if self.unsent:
+        if sys.platform != "win32" and self.unsent:
             self._flush()
 
     def _lost(self):
         if not self.status.startswith("error"):   # keep the reason the audio process gave
             self.status = "stopped"
+        self._tx_stop = True
+        self._tx_wake.set()
         try:
             self.conn.close()
         except Exception:
             pass
         self.conn = None
-        self.unsent.clear()
+        with self._tx_lock:
+            self.unsent.clear()
+            self._tx_events.clear()
 
     def stop(self):
         self._send("quit")    # best effort, never blocks
+        if self._tx_thread is not None:
+            with self._tx_lock:
+                self._tx_stop = True
+            self._tx_wake.set()
+            self._tx_thread.join(timeout=0.4)
+            self._tx_thread = None
         if self.proc is not None:
             self.proc.join(timeout=1.5)
             for kill in (self.proc.terminate, self.proc.kill):
@@ -429,7 +581,10 @@ class AudioClient:
                 kill()
                 self.proc.join(timeout=1.0)
         if self.conn:
-            self.conn.close()
+            try:
+                self.conn.close()
+            except OSError:
+                pass
         self.conn = None
 
     def _send(self, *msg):
@@ -437,6 +592,14 @@ class AudioClient:
         on a player), taps are dropped; settings, and the drone's hints, wait in `unsent`
         (the latest of each) until there is room."""
         if not self.conn:
+            return
+        if sys.platform == "win32":
+            with self._tx_lock:
+                if msg[0] == "event" and _layer(msg) not in STATE_EVENTS:
+                    self._tx_events.append(msg)
+                else:
+                    self.unsent[msg[:2] if msg[0] in ("vol", "preset", "event") else msg[:1]] = msg
+            self._tx_wake.set()
             return
         if msg[0] == "event" and _layer(msg) not in STATE_EVENTS:
             self._flush(msg)

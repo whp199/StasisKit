@@ -153,8 +153,8 @@ class AAudioSink:
         dt = 0.0 if self._last_write_dur >= 0.005 else min(timeout, 0.02)
         try:
             select.select([conn], [], [], dt)
-        except (OSError, ValueError):
-            pass
+        except (OSError, ValueError, TypeError):
+            time.sleep(dt)
 
     def close(self):
         stream = self._stream
