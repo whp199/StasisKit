@@ -459,7 +459,13 @@ def check_client():
 
     def drip(parts, gap):
         def opener(req, timeout=None):
-            a, b = socket.socketpair()
+            # On Windows socket.socketpair() emulates a pair via loopback connect(); allow it briefly
+            cur_connect = socket.socket.connect
+            socket.socket.connect = _REAL_CONNECT
+            try:
+                a, b = socket.socketpair()
+            finally:
+                socket.socket.connect = cur_connect
             pairs.append((a, b))
             c._here.watch.add(a)
 
@@ -531,14 +537,20 @@ class _Unanswered:
         self.lookup, self.connects, self.lookups = lookup, [], []
         self.over = threading.Event()
         self._shut = {}
-        self._saved = socket.getaddrinfo, socket.socket.connect, socket.socket.shutdown
+        self._alias = {}
+        self._saved = socket.getaddrinfo, socket.socket.connect, socket.socket.shutdown, socket.socket.dup
 
     def _cut(self, sock):
-        # (a socket and its duplicates share one inode: shutting any of them down ends the connect)
-        return self._shut.setdefault(os.fstat(sock.fileno()).st_ino, threading.Event())
+        # A socket and its duplicates share one event: via inode on POSIX, or via dup() tracking on Windows
+        fd = sock.fileno()
+        if sys.platform != "win32":
+            key = os.fstat(fd).st_ino
+        else:
+            key = self._alias.get(fd, fd)
+        return self._shut.setdefault(key, threading.Event())
 
     def __enter__(self):
-        real_shutdown, me = socket.socket.shutdown, self
+        real_shutdown, real_dup, me = socket.socket.shutdown, socket.socket.dup, self
 
         def getaddrinfo(host, port, *a, **k):
             me.lookups.append(host)
@@ -558,11 +570,20 @@ class _Unanswered:
             me._cut(sock).set()
             return real_shutdown(sock, how)
 
-        socket.getaddrinfo, socket.socket.connect, socket.socket.shutdown = getaddrinfo, connect, shutdown
+        def dup(sock):
+            d = real_dup(sock)
+            if sys.platform == "win32":
+                src = sock.fileno()
+                me._alias[d.fileno()] = me._alias.get(src, src)
+            return d
+
+        socket.getaddrinfo, socket.socket.connect = getaddrinfo, connect
+        socket.socket.shutdown, socket.socket.dup = shutdown, dup
         return self
 
     def __exit__(self, *a):
-        socket.getaddrinfo, socket.socket.connect, socket.socket.shutdown = self._saved
+        (socket.getaddrinfo, socket.socket.connect,
+         socket.socket.shutdown, socket.socket.dup) = self._saved
         self.over.set()                                 # (the lookups left behind end now)
         _until(lambda: not any(t.name == "stasiskit-lookup" for t in threading.enumerate()), "lookups ended", 5.0)
 
@@ -2061,6 +2082,9 @@ def check_config(tmp):
     assert config.clean_state({"variants": {"cards": 9, "surf": 1}}) == {"variants": {"surf": 1}}
     config.save_state({"variants": {"cards": 2, "surf": 1}})
     assert config.load_state()["variants"] == {"cards": 2, "surf": 1}
+
+
+_REAL_CONNECT = socket.socket.connect
 
 
 def main():
