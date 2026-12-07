@@ -30,11 +30,11 @@ jobs:
 
       - name: Run offline tests on Windows
         run: |
-          python -I tests/windows_check.py
-          python -I tests/audio_backend_check.py
-          python -I tests/encoder_check.py
-          python -I tests/vterm_check.py
-          python -I tests/scryfall_check.py
+          python -X utf8 -I tests/windows_check.py
+          python -X utf8 -I tests/audio_backend_check.py
+          python -X utf8 -I tests/encoder_check.py
+          python -X utf8 -I tests/vterm_check.py
+          python -X utf8 -I tests/scryfall_check.py
 
       - name: Prepare bundled font and app icon
         run: |

@@ -68,6 +68,7 @@ import json
 import os
 import re
 import stat
+import sys
 import threading
 import time
 import tomllib
@@ -276,9 +277,9 @@ class _Watch:
             return None
         with self._lock:
             if not self._over:
-                self._socks.append(dup)
+                self._socks.append((dup, sock))
                 if self.cut is not None:    # (cut off already: whatever the socket tries next fails at once)
-                    self._shut(dup)
+                    self._shut(dup, sock)
                 return dup
         dup.close()
         return None
@@ -286,9 +287,10 @@ class _Watch:
     def drop(self, dup):
         """Let go of a socket that did not connect (the next address gets a socket of its own)."""
         with self._lock:
-            if dup not in self._socks:
+            pair = next((p for p in self._socks if p[0] is dup), None)
+            if pair is None:
                 return
-            self._socks.remove(dup)
+            self._socks.remove(pair)
         dup.close()
 
     def cut_off(self, why):
@@ -296,8 +298,8 @@ class _Watch:
             if self._over or self.cut is not None:
                 return
             self.cut = why
-            for s in self._socks:
-                self._shut(s)
+            for dup, orig in self._socks:
+                self._shut(dup, orig)
             self._news.notify_all()
 
     def lookup(self, host, port):
@@ -328,18 +330,31 @@ class _Watch:
         return answer
 
     @staticmethod
-    def _shut(sock):
+    def _shut(sock, orig=None):
         import socket
         try:
             sock.shutdown(socket.SHUT_RDWR)
         except OSError:                     # the far end has already gone
             pass
+        if sys.platform == "win32" and orig is not None:
+            # Winsock shutdown(SD_BOTH) does not unblock a pending recv() while the peer stays silent
+            # (it waits out the 120 s FIN_WAIT_2 timer); CancelIoEx aborts it immediately.
+            try:
+                fd = orig.fileno()
+                if fd != -1:
+                    import ctypes
+                    k32 = ctypes.WinDLL("kernel32")
+                    k32.CancelIoEx.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+                    k32.CancelIoEx.restype = ctypes.c_int32
+                    k32.CancelIoEx(ctypes.c_void_p(fd), None)
+            except Exception:
+                pass
 
     def close(self):
         with self._lock:
             self._over, socks, self._socks = True, self._socks, []
-        for s in socks:
-            s.close()
+        for dup, _ in socks:
+            dup.close()
 
 
 class Client:
@@ -424,10 +439,10 @@ class Client:
                 return sock
             except OSError as e:
                 err = e
-                if sock is not None:
-                    sock.close()
                 if dup is not None:
                     watch.drop(dup)
+                if sock is not None:
+                    sock.close()
         if watch.cut is not None or time.monotonic() >= watch.end:
             watch.cut_off("too slow")           # (past the deadline, unless something else cut it off first)
             raise TimeoutError("connect")
