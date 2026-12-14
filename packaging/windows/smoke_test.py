@@ -38,9 +38,9 @@ def main():
         out, _ = run_cmd(exe, ["--list"], env)
         for token in ("viewport", "abyss", "reef", "surf", "poolrooms",
                       "garden", "cards", "nails", "julia", "cathedral",
-                      "gemma", "neon", "claude"):
+                      "gemma", "neon", "miku", "claude", "mantle"):
             assert token in out, f"--list missing {token!r}"
-        print("ok   --list (all 10 views + 3 bundled companions)")
+        print("ok   --list (all 10 views + 4 bundled companions + mantle drone)")
 
         cathedral_png = os.path.join(tmp, "cathedral.png")
         run_cmd(exe, ["--snapshot", "cathedral", "--mode", "blocks",

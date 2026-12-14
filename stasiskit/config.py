@@ -266,7 +266,7 @@ EXAMPLE_CONFIG = """\
 # companion, always_show_companion, render_mode, autocycle and timer_minutes are
 # also remembered from the last session (C, s, r, a and the timer panel); an edit
 # here takes over from that.
-companion = "gemma"          # "gemma", "neon", "claude", or the id of your own companion file
+companion = "gemma"          # "gemma", "neon", "miku", "claude", or the id of your own companion file
 always_show_companion = false # keep the companion portrait on screen when quiet (toggle with s)
 human_name = ""              # what your companion calls you
 fps = 24                     # 4 .. 60

@@ -122,6 +122,9 @@ The mixer has twelve layers and they can all play at once:
     beating voix céleste. Every few minutes a flute plays a Gregorian chant: Salve Regina, Ave Maria,
     Adoro te devote, Tantum ergo, O salutaris, Parce Domine or Attende Domine. In the Cathedral
     view it picks chants that fit what you're looking at.
+  * *mantle*: an ethereal wordless choir whose overlapping soprano lines are mapped on a
+    golden-ratio diatonic grid from the stars of Our Lady of Guadalupe's mantle and the flowers on
+    her tunic, over a hushed humming choral bed in a stone hall.
 * **Noise**: brown, pink, white, grey (equal-loudness), deep, blue, violet.
 * **Scene ambience**: follows the view you're on, and much of it answers what you see:
   * engine hum and solar wind;
@@ -140,7 +143,7 @@ The mixer has twelve layers and they can all play at once:
 * **Nail taps**: only sounds in Tap Tap; acrylic, glass or wood.
 
 Drones and ambience go through a 4.8-second convolution hall reverb (the organ
-sends it less: it has its own longer, darker cathedral tail). All synthesis
+and mantle send it less: each has its own longer, darker cathedral tail). All synthesis
 runs in its own process, so the animation never stutters the audio.
 
 Mixer levels, presets, your companion, render mode and per-view variants are
@@ -153,7 +156,7 @@ if you edit a setting in `config.toml` afterwards, your edit wins.
 optional:
 
 ```toml
-companion = "gemma"        # "gemma", "neon", "claude", or your own
+companion = "gemma"        # "gemma", "neon", "miku", "claude", or your own
 always_show_companion = false
 human_name = ""            # what your companion calls you
 fps = 24
@@ -178,8 +181,12 @@ and edit it:
 * `[portrait]` is either:
   * `kind = "sprite"`: pixel-art frames, where each character is one pixel
     mapped through `palette` and `.` is transparent. Provide `idle`, `blink`,
-    `talk` and optionally `happy`.
-  * `kind = "spark"`: a procedural starburst, as Claude uses.
+    `talk` and optionally `happy`. During Advent (First Sunday of Advent through
+    Christmas Eve), companions automatically wear a Santa hat—you can supply
+    custom `advent_palette` and `advent_frames`, or set `advent_hat = false` to
+    opt out.
+  * `kind = "spark"`: a procedural starburst, as Claude uses (also wears a
+    Santa hat during Advent unless `advent_hat = false`).
 * `[lines]` holds dialogue lists for `greeting`, `idle`, `talk`, `timer_set`
   (`{duration}`), `timer_warn`, `goodnight`, `wake`, `quit`, `mixer`,
   `breathe_start`, `breathe_end`, and per-view `[lines.scene]` keys (`viewport`,
@@ -238,6 +245,11 @@ The Cathedral view's sources:
 * **Chant**: the organ's melodies are public-domain Gregorian chant, taken from
   [GregoBase](https://gregobase.selapa.net/) transcriptions (each one's
   edition and page are cited in `stasiskit/audio/sacred.py`).
+* **Mantle stars**: the *mantle* drone's star and flower coordinates are
+  measured from the public-domain photograph of the 1531 tilma
+  (`File:Virgen_de_guadalupe1.jpg` on Wikimedia Commons), mapped onto a
+  golden-ratio diatonic grid in the spirit of Fernando Ojeda Llanes's study
+  (cited in `stasiskit/audio/mantle.py`).
 * **Divine Mercy image**: drawn after St. Faustina's description (Diary 47
   and 299) and Fr. Sopoćko's account of the original Vilnius painting: the
   pale ray on the viewer's right, the red ray on the left.
@@ -259,10 +271,11 @@ The Cathedral view's sources:
   the renderer's output frame by frame, and `encoder_check.py` that no control
   character in a cell ever reaches the terminal. `python3 -I tests/scryfall_check.py`
   checks the card archive's network layer, cache, packs and ceremony on
-  synthetic cards, with the network switched off. `audio_garden_check.py`,
-  `audio_cardtable_check.py` and `audio_events_check.py` check the newer sound
-  offline: levels against the bed, clicks, flutter, and what odd or excessive
-  events do. None of them play audio, use the network or touch your config.
+  synthetic cards, with the network switched off. `companion_check.py` verifies
+  the built-in companions and Advent calendar Santa hats; `audio_garden_check.py`,
+  `audio_cardtable_check.py`, `audio_mantle_check.py` and `audio_events_check.py`
+  check the newer sound offline: levels against the bed, clicks, flutter, and what
+  odd or excessive events do. None of them play audio, use the network or touch your config.
 * `XDG_CACHE_HOME=<dir> STASISKIT_OFFLINE=1 stasiskit --snapshot cards --at 30`
   renders real cards from a cache without the network; the curated lists are
   data: `stasiskit/data/mtg_sets.toml` (sets and their booster models) and

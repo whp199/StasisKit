@@ -2,6 +2,7 @@
 """Small shared helpers: colours, easing, smooth randomness, noise fields."""
 
 import colorsys
+import datetime
 import math
 
 import numpy as np
@@ -143,3 +144,19 @@ def wrap_text(text, width):
 def lerp_angle(a, b, t):
     d = (b - a + math.pi) % (2 * math.pi) - math.pi
     return a + d * t
+
+
+def advent_bounds(year):
+    """(first_sunday_of_advent, christmas_eve) for `year` (Western liturgical calendar)."""
+    eve = datetime.date(year, 12, 24)
+    fourth_sunday = eve - datetime.timedelta(days=(eve.weekday() + 1) % 7)
+    return fourth_sunday - datetime.timedelta(days=21), eve
+
+
+def is_advent(today=None):
+    """True when `today` (default: local calendar date) falls in Advent (First Sunday of Advent .. Dec 24)."""
+    d = datetime.date.today() if today is None else today
+    if isinstance(d, datetime.datetime):
+        d = d.date()
+    start, end = advent_bounds(d.year)
+    return start <= d <= end

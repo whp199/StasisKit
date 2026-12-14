@@ -16,7 +16,7 @@ import tomllib
 import numpy as np
 
 from .config import config_dir
-from .util import hexrgb
+from .util import hexrgb, is_advent
 
 BUILTIN_DIR = os.path.join(os.path.dirname(__file__), "companions")
 PW_MAX, PH_MAX = 64, 64          # sanity cap in pixels (64 px = 32 rows); ui.py hides portraits that do not fit
@@ -49,7 +49,8 @@ def load_all():
                     data = tomllib.loads(f.read().decode("utf-8-sig"))  # tolerate a BOM
                 data["id"] = _text(data.get("id"), None) or _text(fn[:-5], "companion")
                 comp = Companion(data)
-                comp.portrait.pixels("idle", 0.0)
+                comp.portrait.pixels("idle", 0.0, advent=False)
+                comp.portrait.pixels("idle", 0.0, advent=True)
             except Exception as e:  # OSError, ValueError (bad TOML / UTF-8), or anything unusable
                 errors[path] = f"{type(e).__name__}: {e}"
                 continue
@@ -111,14 +112,103 @@ def _clean_lines(node):
 
 
 # =============================================================================
-# Portraits
+# Portraits (with seasonal Advent Santa hats)
 # =============================================================================
+_SANTA_PALETTE = {
+    "O": np.array(hexrgb("#481420"), np.float32),
+    "L": np.array(hexrgb("#ff4d5e"), np.float32),
+    "R": np.array(hexrgb("#de2238"), np.float32),
+    "D": np.array(hexrgb("#a01428"), np.float32),
+    "W": np.array(hexrgb("#ffffff"), np.float32),
+    "C": np.array(hexrgb("#d8e0ef"), np.float32),
+}
+_SANTA_HAT_ROWS = (
+    "....OOOO......",
+    "..OOLLRROO....",
+    ".OLLRRRRRROO..",
+    ".OLRRRRRRDRWO.",
+    ".ORRRRRRROWWWO",
+    "OOWWWWWWWOCWWO",
+    "OWWWWWWWWWOCOO",
+    ".OWCCCCCCWOO..",
+    "..OOOOOOOOO...",
+)
+
+
+def _render_hat_rgba():
+    h = len(_SANTA_HAT_ROWS)
+    w = max(len(r) for r in _SANTA_HAT_ROWS)
+    img = np.zeros((h, w, 4), np.float32)
+    for y, row in enumerate(_SANTA_HAT_ROWS):
+        for x, c in enumerate(row):
+            col = _SANTA_PALETTE.get(c)
+            if col is not None:
+                img[y, x, :3] = col
+                img[y, x, 3] = 1.0
+    return img
+
+
+_SANTA_HAT = _render_hat_rgba()
+
+
+def _parse_palette(pal):
+    out = {}
+    for k, v in (pal.items() if isinstance(pal, dict) else ()):
+        c = _colour(v, None)
+        if isinstance(k, str) and len(k) == 1 and c is not None:
+            out[k] = np.array(c, np.float32)
+    return out
+
+
+def _parse_frames(frames):
+    out = {}
+    for name, art in (frames.items() if isinstance(frames, dict) else ()):
+        if isinstance(art, list) and all(isinstance(r, str) for r in art):
+            art = "\n".join(art)  # rows given as an array
+        if not isinstance(art, str):
+            continue
+        rows = [r.rstrip()[:PW_MAX] for r in art.replace("\r", "").strip("\n").split("\n")][:PH_MAX]
+        if any(rows):
+            out[name] = rows
+    return out
+
+
+def _blit_hat(base, hat_x, hat_y, pad_top=0):
+    """Composite `_SANTA_HAT` onto an RGBA portrait, adding `pad_top` pixel rows above it."""
+    bh, bw = base.shape[:2]
+    hh, hw = _SANTA_HAT.shape[:2]
+    ph = min(PH_MAX, bh + pad_top)
+    ph += ph % 2
+    pw = min(PW_MAX, max(bw, hw))
+    out = np.zeros((ph, pw, 4), np.float32)
+    x_off = max(0, (pw - bw) // 2)
+    y_off = pad_top
+    cpy_h = min(bh, ph - y_off)
+    cpy_w = min(bw, pw - x_off)
+    out[y_off:y_off + cpy_h, x_off:x_off + cpy_w] = base[:cpy_h, :cpy_w]
+    hx = max(0, min(pw - hw, x_off + hat_x))
+    hy = hat_y
+    sx0 = max(0, -hx)
+    sy0 = max(0, -hy)
+    dx0 = max(0, hx)
+    dy0 = max(0, hy)
+    cw = min(hw - sx0, pw - dx0)
+    ch = min(hh - sy0, ph - dy0)
+    if cw > 0 and ch > 0:
+        src = _SANTA_HAT[sy0:sy0 + ch, sx0:sx0 + cw]
+        mask = src[..., 3] > 0.5
+        dst = out[dy0:dy0 + ch, dx0:dx0 + cw]
+        dst[mask] = src[mask]
+    return out
+
+
 class Portrait:
     def __init__(self, spec):
         if isinstance(spec, str):  # portrait = "spark"
             spec = {"kind": spec}
         if not isinstance(spec, dict):
             spec = {}
+        self.advent_hat = spec.get("advent_hat", True) is not False
         kind = spec.get("kind", "sprite")
         self.kind = kind.strip().lower() if isinstance(kind, str) else None
         if self.kind == "sprite":
@@ -128,22 +218,8 @@ class Portrait:
             self._init_spark(spec)
 
     def _init_sprite(self, spec):
-        pal = spec.get("palette")
-        self.palette = {}
-        for k, v in (pal.items() if isinstance(pal, dict) else ()):
-            c = _colour(v, None)
-            if isinstance(k, str) and len(k) == 1 and c is not None:
-                self.palette[k] = np.array(c, np.float32)
-        frames = spec.get("frames")
-        self.frames = {}
-        for name, art in (frames.items() if isinstance(frames, dict) else ()):
-            if isinstance(art, list) and all(isinstance(r, str) for r in art):
-                art = "\n".join(art)  # rows given as an array
-            if not isinstance(art, str):
-                continue
-            rows = [r.rstrip()[:PW_MAX] for r in art.replace("\r", "").strip("\n").split("\n")][:PH_MAX]
-            if any(rows):
-                self.frames[name] = rows
+        self.palette = _parse_palette(spec.get("palette"))
+        self.frames = _parse_frames(spec.get("frames"))
         if not self.frames or not self.palette:
             self.kind = "spark"
             return
@@ -152,6 +228,24 @@ class Portrait:
         h = max(len(rows) for rows in self.frames.values())
         self.pw, self.ph = w, h + h % 2
         self._cache = {}
+        # Optional handcrafted Advent frames (with optional advent_palette merged over palette)
+        adv_pal = dict(self.palette)
+        adv_pal.update(_parse_palette(spec.get("advent_palette")))
+        self.advent_palette = adv_pal
+        self.advent_frames = _parse_frames(spec.get("advent_frames"))
+        if self.advent_frames:
+            self.advent_frames.setdefault("idle", next(iter(self.advent_frames.values())))
+            aw = max(len(r) for rows in self.advent_frames.values() for r in rows)
+            ah = max(len(rows) for rows in self.advent_frames.values())
+            self.adv_pw, self.adv_ph = aw, ah + ah % 2
+        elif self.advent_hat and self.pw >= 12 and self.ph + 4 <= PH_MAX:
+            self._fallback_pad = 4
+            self.adv_pw = max(self.pw, _SANTA_HAT.shape[1])
+            self.adv_ph = self.ph + self._fallback_pad + (self.ph + self._fallback_pad) % 2
+        else:
+            self._fallback_pad = 0
+            self.adv_pw, self.adv_ph = self.pw, self.ph
+        self._advent_cache = {}
 
     def _init_spark(self, spec):  # procedural spark
         self.pw = int(_num(spec.get("size"), 20, 4, PH_MAX))
@@ -165,30 +259,71 @@ class Portrait:
                         + rs.uniform(-0.12, 0.12, self.rays) + _num(spec.get("rotation"), 0.3) % (2 * math.pi))
         self.ray_len = rs.uniform(0.8, 1.0, self.rays)
         self.ray_ph = rs.uniform(0, 2 * math.pi, self.rays)
+        if self.advent_hat and self.pw >= 14 and self.ph + 4 <= PH_MAX:
+            self._spark_pad = 4
+            self.adv_pw = max(self.pw, _SANTA_HAT.shape[1])
+            self.adv_ph = self.ph + self._spark_pad
+        else:
+            self._spark_pad = 0
+            self.adv_pw, self.adv_ph = self.pw, self.ph
+
+    def dimensions(self, advent=None):
+        """(width_px, height_px) for the active seasonal mode."""
+        use_adv = self.advent_hat and (is_advent() if advent is None else bool(advent))
+        return (self.adv_pw, self.adv_ph) if use_adv else (self.pw, self.ph)
 
     @property
     def cells(self):
-        return self.pw, self.ph // 2
+        w, h = self.dimensions()
+        return w, h // 2
 
     def frame_names(self):
         return list(self.frames) if self.kind == "sprite" else ["idle", "blink", "talk", "happy"]
 
-    def pixels(self, state, t):
+    def _render_rows(self, rows, palette, pw, ph):
+        img = np.zeros((ph, pw, 4), np.float32)
+        for y, row in enumerate(rows):
+            for x, c in enumerate(row):
+                col = palette.get(c)
+                if col is not None:
+                    img[y, x, :3] = col
+                    img[y, x, 3] = 1.0
+        return img
+
+    def pixels(self, state, t, advent=None):
         """RGBA float image (ph, pw, 4)."""
+        use_adv = self.advent_hat and (is_advent() if advent is None else bool(advent))
         if self.kind == "sprite":
-            name = state if state in self.frames else ("idle" if state != "happy" else "idle")
+            if use_adv and self.advent_frames:
+                name = state if state in self.advent_frames else "idle"
+                img = self._advent_cache.get(name)
+                if img is None:
+                    img = self._render_rows(self.advent_frames[name], self.advent_palette, self.adv_pw, self.adv_ph)
+                    self._advent_cache[name] = img
+                return img
+            name = state if state in self.frames else "idle"
             img = self._cache.get(name)
             if img is None:
-                img = np.zeros((self.ph, self.pw, 4), np.float32)
-                for y, row in enumerate(self.frames[name]):
-                    for x, c in enumerate(row):
-                        col = self.palette.get(c)
-                        if col is not None:
-                            img[y, x, :3] = col
-                            img[y, x, 3] = 1.0
+                img = self._render_rows(self.frames[name], self.palette, self.pw, self.ph)
                 self._cache[name] = img
+            if use_adv and self._fallback_pad > 0:
+                cached = self._advent_cache.get(name)
+                if cached is None:
+                    ys, xs = np.where(img[..., 3] > 0.5)
+                    cx = int(round(float(xs.mean()))) if len(xs) else self.pw // 2
+                    top_y = int(ys.min()) if len(ys) else 0
+                    hat_x = max(0, min(self.pw - _SANTA_HAT.shape[1], cx - 5))
+                    hat_y = max(0, top_y + self._fallback_pad - 6)
+                    cached = _blit_hat(img, hat_x, hat_y, pad_top=self._fallback_pad)
+                    self._advent_cache[name] = cached
+                return cached
             return img
-        return self._spark(state, t)
+        img = self._spark(state, t)
+        if use_adv and self._spark_pad > 0:
+            hat_x = max(0, (self.pw - _SANTA_HAT.shape[1]) // 2 + 1)
+            bob = 2 if state == "blink" else 1
+            img = _blit_hat(img, hat_x, bob, pad_top=self._spark_pad)
+        return img
 
     def _spark(self, state, t):
         n = self.pw

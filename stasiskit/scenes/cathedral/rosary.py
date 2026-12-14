@@ -26,6 +26,8 @@ import re
 import time
 from dataclasses import dataclass
 
+from ...util import is_advent
+
 MYSTERIES = {
     "Joyful": ("The Annunciation", "The Visitation", "The Nativity", "The Presentation in the Temple",
                "The Finding in the Temple"),
@@ -103,7 +105,7 @@ def mysteries_on(date):
     Joyful and the Sundays of Lent (the First Sunday of Lent to Palm Sunday) the Sorrowful."""
     wd = date.weekday()
     if wd == 6:
-        if (date.month, date.day) >= (11, 27) and (date.month, date.day) <= (12, 24):
+        if is_advent(date):
             return "Joyful"
         e = easter(date.year)
         if e - datetime.timedelta(days=42) <= date <= e - datetime.timedelta(days=7):

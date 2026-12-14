@@ -31,7 +31,9 @@ jobs:
       - name: Run offline tests on Windows
         run: |
           python -X utf8 -I tests/windows_check.py
+          python -X utf8 -I tests/companion_check.py
           python -X utf8 -I tests/audio_backend_check.py
+          python -X utf8 -I tests/audio_mantle_check.py --cpu-limit 15.0
           python -X utf8 -I tests/encoder_check.py
           python -X utf8 -I tests/vterm_check.py
           python -X utf8 -I tests/scryfall_check.py

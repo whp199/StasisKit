@@ -13,6 +13,7 @@ from .dsp import (BLOCK, F_SAFE, FREQS, NFFT, SR, TAU, GrainBus, Param, Partials
                   SpectralNoise, bandpass, highpass, lowpass, normalize, pan_gains, peak, tilt)
 from .cardtable import CardTable
 from .garden import NightGarden, Water
+from .mantle import Mantle
 from .sacred import CathedralAir, Organ
 
 DT = BLOCK / SR
@@ -438,7 +439,7 @@ class _Slush:
 
 
 DRONES = {"stasis": _Stasis, "lumen": _Lumen, "abyss": _Abyss, "halo": _Halo, "orbit": _Orbit, "slush": _Slush,
-          "organ": Organ}
+          "organ": Organ, "mantle": Mantle}
 
 
 class Drone(Source):

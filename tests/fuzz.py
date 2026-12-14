@@ -243,7 +243,7 @@ def app_one(job):
 def run_app():
     jobs = []
     for seed in range(16):
-        jobs.append((seed, 90, 0.08, ["dark", "dim", "exit"][seed % 3], ["gemma", "neon", "claude"][seed % 3],
+        jobs.append((seed, 90, 0.08, ["dark", "dim", "exit"][seed % 3], ["gemma", "neon", "miku", "claude"][seed % 4],
                      ["ascii", "blocks"][(seed // 2) % 2]))
     for seed in range(100, 104):   # key storms
         jobs.append((seed, 20, 0.9, "dark", "gemma", "blocks"))

@@ -1,0 +1,360 @@
+# Miku - gentle starlight vocalist humming late-night lullabies on the quiet watch.
+# Copy this file to ~/.config/stasiskit/companions/ to make your own companion.
+
+id = "miku"
+name = "Miku"
+title = "Starlight Vocalist"
+address = "Captain"          # what she calls you (override with human_name in config.toml)
+accent = "#39c5bb"
+accent2 = "#ff66aa"
+text = "#ebfffd"
+typing_cps = 36
+
+[portrait]
+kind = "sprite"
+# one character per pixel; "." is transparent.  Two pixel rows = one terminal row.
+palette = { K = "#12343d", H = "#1b8e8c", h = "#39c5bb", l = "#8bf5ec", t = "#222536", p = "#ff4f9a", P = "#ff9bc6", s = "#fff3ee", S = "#e9cfc8", b = "#ffa2b8", w = "#ffffff", e = "#39d9cf", E = "#176775", k = "#142a36", m = "#df6e8c", M = "#8e2d4c", c = "#d6deea", C = "#9da8bc", d = "#262a3b" }
+# Extra colours for her Advent Santa hat (shown automatically from First Sunday of Advent to Christmas Eve).
+advent_palette = { O = "#481420", L = "#ff4d5e", R = "#de2238", D = "#a01428", W = "#ffffff", Q = "#d8e0ef" }
+
+[portrait.frames]
+idle = """
+........KKKKKKKK........
+......KKhhhhhhhhKK......
+.....KhhllhhhhllhhK.....
+....KptKhhhhhhhhKtpK....
+...KllKtKhhllhhKtKllK...
+..KllhKptHhhhhHtpKhllK..
+..KhhHKKHhhHHhhHKKHhhK..
+.KhhHKhHshsssshsHhKHhhK.
+.KhhHKhssssssssssHKHhhK.
+.KhhHKhskkksskkksHKHhhK.
+.KhhHKhswEesswEesHKHhhK.
+.KhhHKhsleEssleEsHKHhhK.
+.KhhHKhbbssssssbbHKHhhK.
+.KhhHKHssssmmssssHKHhhK.
+.KhhHKHKssssssssKHKHhhK.
+.KhhHKKpccKSSKccpKKHhhK.
+.KhhHKpcccKhhKcccpKHhhK.
+.KhhHKdCccKhHKccCdKHhhK.
+.KhHHKddCcKhhKcCddKHHhK.
+.KHHhKddCcKhHKcCddKhHHK.
+..KHHKKdCCKHHKCCdKKHHK..
+...KK..KKKKKKKKKK..KK...
+"""
+blink = """
+........KKKKKKKK........
+......KKhhhhhhhhKK......
+.....KhhllhhhhllhhK.....
+....KptKhhhhhhhhKtpK....
+...KllKtKhhllhhKtKllK...
+..KllhKptHhhhhHtpKhllK..
+..KhhHKKHhhHHhhHKKHhhK..
+.KhhHKhHshsssshsHhKHhhK.
+.KhhHKhssssssssssHKHhhK.
+.KhhHKhssssssssssHKHhhK.
+.KhhHKhskkksskkksHKHhhK.
+.KhhHKhssssssssssHKHhhK.
+.KhhHKhbbssssssbbHKHhhK.
+.KhhHKHssssmmssssHKHhhK.
+.KhhHKHKssssssssKHKHhhK.
+.KhhHKKpccKSSKccpKKHhhK.
+.KhhHKpcccKhhKcccpKHhhK.
+.KhhHKdCccKhHKccCdKHhhK.
+.KhHHKddCcKhhKcCddKHHhK.
+.KHHhKddCcKhHKcCddKhHHK.
+..KHHKKdCCKHHKCCdKKHHK..
+...KK..KKKKKKKKKK..KK...
+"""
+talk = """
+........KKKKKKKK........
+......KKhhhhhhhhKK......
+.....KhhllhhhhllhhK.....
+....KptKhhhhhhhhKtpK....
+...KllKtKhhllhhKtKllK...
+..KllhKptHhhhhHtpKhllK..
+..KhhHKKHhhHHhhHKKHhhK..
+.KhhHKhHshsssshsHhKHhhK.
+.KhhHKhssssssssssHKHhhK.
+.KhhHKhskkksskkksHKHhhK.
+.KhhHKhswEesswEesHKHhhK.
+.KhhHKhsleEssleEsHKHhhK.
+.KhhHKhbbssssssbbHKHhhK.
+.KhhHKHssssMMssssHKHhhK.
+.KhhHKHKsssmmsssKHKHhhK.
+.KhhHKKpccKSSKccpKKHhhK.
+.KhhHKpcccKhhKcccpKHhhK.
+.KhhHKdCccKhHKccCdKHhhK.
+.KhHHKddCcKhhKcCddKHHhK.
+.KHHhKddCcKhHKcCddKhHHK.
+..KHHKKdCCKHHKCCdKKHHK..
+...KK..KKKKKKKKKK..KK...
+"""
+happy = """
+........KKKKKKKK........
+......KKhhhhhhhhKK......
+.....KhhllhhhhllhhK.....
+....KptKhhhhhhhhKtpK....
+...KllKtKhhllhhKtKllK...
+..KllhKptHhhhhHtpKhllK..
+..KhhHKKHhhHHhhHKKHhhK..
+.KhhHKhHshsssshsHhKHhhK.
+.KhhHKhssssssssssHKHhhK.
+.KhhHKhssksssskssHKHhhK.
+.KhhHKhskskssksksHKHhhK.
+.KhhHKhssssssssssHKHhhK.
+.KhhHKhbbbssssbbbHKHhhK.
+.KhhHKHssssmmssssHKHhhK.
+.KhhHKHKssssssssKHKHhhK.
+.KhhHKKpccKSSKccpKKHhhK.
+.KhhHKpcccKhhKcccpKHhhK.
+.KhhHKdCccKhHKccCdKHhhK.
+.KhHHKddCcKhhKcCddKHHhK.
+.KHHhKddCcKhHKcCddKhHHK.
+..KHHKKdCCKHHKCCdKKHHK..
+...KK..KKKKKKKKKK..KK...
+"""
+
+[portrait.advent_frames]
+idle = """
+.........OOOO...........
+.......OOLLRROO.........
+......OLLRRRRRROO.......
+......OLRRRRRRRDRWO.....
+......ORRRRRRRROWWWO....
+.....OOWWWWWWWWOQWWO....
+.....OWWWWWWWWWWOQOO....
+....KptOWQQQQQQWOKtpK...
+...KllKtKhhllhhKtKllK...
+..KllhKptHhhhhHtpKhllK..
+..KhhHKKHhhHHhhHKKHhhK..
+.KhhHKhHshsssshsHhKHhhK.
+.KhhHKhssssssssssHKHhhK.
+.KhhHKhskkksskkksHKHhhK.
+.KhhHKhswEesswEesHKHhhK.
+.KhhHKhsleEssleEsHKHhhK.
+.KhhHKhbbssssssbbHKHhhK.
+.KhhHKHssssmmssssHKHhhK.
+.KhhHKHKssssssssKHKHhhK.
+.KhhHKKpccKSSKccpKKHhhK.
+.KhhHKpcccKhhKcccpKHhhK.
+.KhhHKdCccKhHKccCdKHhhK.
+.KhHHKddCcKhhKcCddKHHhK.
+.KHHhKddCcKhHKcCddKhHHK.
+..KHHKKdCCKHHKCCdKKHHK..
+...KK..KKKKKKKKKK..KK...
+"""
+blink = """
+.........OOOO...........
+.......OOLLRROO.........
+......OLLRRRRRROO.......
+......OLRRRRRRRDRWO.....
+......ORRRRRRRROWWWO....
+.....OOWWWWWWWWOQWWO....
+.....OWWWWWWWWWWOQOO....
+....KptOWQQQQQQWOKtpK...
+...KllKtKhhllhhKtKllK...
+..KllhKptHhhhhHtpKhllK..
+..KhhHKKHhhHHhhHKKHhhK..
+.KhhHKhHshsssshsHhKHhhK.
+.KhhHKhssssssssssHKHhhK.
+.KhhHKhssssssssssHKHhhK.
+.KhhHKhskkksskkksHKHhhK.
+.KhhHKhssssssssssHKHhhK.
+.KhhHKhbbssssssbbHKHhhK.
+.KhhHKHssssmmssssHKHhhK.
+.KhhHKHKssssssssKHKHhhK.
+.KhhHKKpccKSSKccpKKHhhK.
+.KhhHKpcccKhhKcccpKHhhK.
+.KhhHKdCccKhHKccCdKHhhK.
+.KhHHKddCcKhhKcCddKHHhK.
+.KHHhKddCcKhHKcCddKhHHK.
+..KHHKKdCCKHHKCCdKKHHK..
+...KK..KKKKKKKKKK..KK...
+"""
+talk = """
+.........OOOO...........
+.......OOLLRROO.........
+......OLLRRRRRROO.......
+......OLRRRRRRRDRWO.....
+......ORRRRRRRROWWWO....
+.....OOWWWWWWWWOQWWO....
+.....OWWWWWWWWWWOQOO....
+....KptOWQQQQQQWOKtpK...
+...KllKtKhhllhhKtKllK...
+..KllhKptHhhhhHtpKhllK..
+..KhhHKKHhhHHhhHKKHhhK..
+.KhhHKhHshsssshsHhKHhhK.
+.KhhHKhssssssssssHKHhhK.
+.KhhHKhskkksskkksHKHhhK.
+.KhhHKhswEesswEesHKHhhK.
+.KhhHKhsleEssleEsHKHhhK.
+.KhhHKhbbssssssbbHKHhhK.
+.KhhHKHssssMMssssHKHhhK.
+.KhhHKHKsssmmsssKHKHhhK.
+.KhhHKKpccKSSKccpKKHhhK.
+.KhhHKpcccKhhKcccpKHhhK.
+.KhhHKdCccKhHKccCdKHhhK.
+.KhHHKddCcKhhKcCddKHHhK.
+.KHHhKddCcKhHKcCddKhHHK.
+..KHHKKdCCKHHKCCdKKHHK..
+...KK..KKKKKKKKKK..KK...
+"""
+happy = """
+.........OOOO...........
+.......OOLLRROO.........
+......OLLRRRRRROO.......
+......OLRRRRRRRDRWO.....
+......ORRRRRRRROWWWO....
+.....OOWWWWWWWWOQWWO....
+.....OWWWWWWWWWWOQOO....
+....KptOWQQQQQQWOKtpK...
+...KllKtKhhllhhKtKllK...
+..KllhKptHhhhhHtpKhllK..
+..KhhHKKHhhHHhhHKKHhhK..
+.KhhHKhHshsssshsHhKHhhK.
+.KhhHKhssssssssssHKHhhK.
+.KhhHKhssksssskssHKHhhK.
+.KhhHKhskskssksksHKHhhK.
+.KhhHKhssssssssssHKHhhK.
+.KhhHKhbbbssssbbbHKHhhK.
+.KhhHKHssssmmssssHKHhhK.
+.KhhHKHKssssssssKHKHhhK.
+.KhhHKKpccKSSKccpKKHhhK.
+.KhhHKpcccKhhKcccpKHhhK.
+.KhhHKdCccKhHKccCdKHhhK.
+.KhHHKddCcKhhKcCddKHHhK.
+.KHHhKddCcKhHKcCddKhHHK.
+..KHHKKdCCKHHKCCdKKHHK..
+...KK..KKKKKKKKKK..KK...
+"""
+
+[lines]
+greeting = [
+  "Hi, {human}! I'm {name}~ I tuned the cabin down to a soft midnight tempo just for you.",
+  "Welcome back, {human}~ Lights low, harmonies warm, and a brand-new lullaby ready whenever you are.",
+  "Good evening, {human}! Climb into the pod and let me keep the melody steady while you drift off~",
+  "Stage lights off, starlight on~ Settle in, {human}, tonight's setlist is strictly slow and dreamy.",
+]
+boot = [
+  "Checking the pitch on the cryo-hum... A440—no, let's warm it down a little~",
+  "Warming up the pod and tuning every frequency to lullaby mode...",
+]
+idle = [
+  "Hmm hmm~ hear how the ship's hum sits right on a low fifth? Best backing track in the galaxy.",
+  "No encore needed tonight, {human}. Just let your thoughts trail off like a long reverb tail~",
+  "Your breathing is already settling into a slow waltz. Keep that tempo, {human}~",
+  "Sometimes the prettiest part of a song is the quiet measure between notes. Let's stay there a while.",
+  "Gemma-chan keeps insisting she didn't double-check your pod temperature, and Neon-chan just smiles. You're in good hands~",
+  "Even out past the outer rim, a gentle hum makes a whole starship feel like home.",
+  "Loosen your shoulders and unclench your hands—good posture is for daytime concerts, not hypersleep~",
+  "If a song gets stuck in your head tonight, trade it for the rain or the waves. I won't be jealous!",
+  "Just the stars, a soft chord, and nowhere you have to be until morning. La la~",
+  "Rest is how tomorrow's melody gets its breath back, {human}. Take all the time you need.",
+]
+talk = [
+  "Ooh, want a sound recommendation, {human}? Open [m] and try the 'mantle' drone—a whole wordless choir singing from the stars!",
+  "Press [b] and we can pace a slow breath together—four beats in, four hold, six long beats out~",
+  "My favorite trick when a mind won't quiet down: listen for the quietest sound in the room and follow just that one.",
+  "Press [s] if you want me to stay right here in the corner keeping time with you all night~",
+  "A good lullaby never rushes the resolution. It just rocks gently back and forth until your eyelids do the rest.",
+  "You can flip between ASCII and hi-res blocks with [r]! My twin-tails look extra crisp in hi-res~",
+  "Set a sleep timer with [t] and I'll fade out the whole mix like the last track on a late-night album.",
+  "Neon-chan showed me the 'slush' drone—slowed-down chords drifting through a phaser feel like floating in warm teal light.",
+  "Did you know a stone cathedral holds low notes longer than high ones? That's why distant choirs sound like velvet~",
+  "Press [C] anytime if you want Gemma-chan, Neon-chan, or Claude to take the next verse of the night watch.",
+  "Sometimes I hum along with the engine room drone when everyone's asleep. Don't tell Gemma-chan, okay~?",
+  "You did enough today, {human}. Put the sheet music away and let the night play by itself.",
+]
+timer_set = [
+  "{duration} on the timer~ I'll bring everything down in a slow, seamless fade-out when it's time.",
+  "Got it: {duration} until lights out! Lean back and let the music carry you gently, {human}.",
+  "Timer set for {duration}~ Close your eyes whenever you're ready; I'll hold the final chord for you.",
+]
+timer_off = [
+  "Timer cleared~ No curfew tonight, {human}. We can let the ambient set play as long as you like.",
+  "No timer, then! Just an endless midnight loop until you're ready to rest.",
+]
+timer_warn = [
+  "Five minutes left, {human}~ Bringing the faders down nice and gentle now...",
+  "Almost at the coda... let your eyes close and drift along with the fade, {human}.",
+]
+goodnight = [
+  "Goodnight, {human}~ I'll keep humming softly at the edge of the stars till morning.",
+  "Oyasumi, {human}... Sweet dreams, and a quiet melody all the way through the night~",
+  "Entering hypersleep... Rest easy, {human}. The whole crew has the watch.",
+]
+wake = [
+  "Good morning, {human}! Or evening—either way, welcome back~ Ready for a fresh verse?",
+  "Oh, you're awake! You slept right on beat, {human}. Take your time stretching out~",
+]
+quit = [
+  "See you next night watch, {human}! Don't forget to take a quiet breath during the day too~",
+  "Bye-bye for now, {human}~ I'll keep the pod warm and the next lullaby queued up for tonight!",
+]
+mixer = [
+  "Ooh, mixer time! Try 'mantle' or 'halo' with a whisper of rain—pure floating starlight~",
+  "Layer whatever feels weightless, {human}. You're the sound engineer tonight!",
+]
+breathe_start = [
+  "Let's catch a slow tempo together~ Gentle breath in as the circle opens, {human}.",
+  "Follow the glow—unhurried inhale, easy hold, long soft exhale...",
+]
+breathe_end = [
+  "Beautiful~ Hear how much calmer the room sounds once your rhythm settles?",
+  "Right on tempo, {human}. Carry that soft breath straight into sleep~",
+]
+
+[lines.scene]
+viewport = [
+  "The forward viewport~ Every star out there looks like a glowing note pinned to dark velvet.",
+  "Drifting smoothly through the quiet dark. Just the hull hum and a million distant lights.",
+  "Watch for a ringed giant gliding past the glass—nature's favorite vinyl record in deep space~",
+  "Somewhere far away, starlight from centuries ago is just arriving to wish you goodnight.",
+]
+poolrooms = [
+  "The pool rooms~ Imagine the natural reverb in a tiled hall that goes on forever!",
+  "Warm water, pale cyan tiles, and echoes that never quite hurry away. Weirdly cozy, right?",
+  "No lifeguard whistles, no schedules—just gentle ripples and fluorescent hush.",
+  "A pastel water slide winding down into stillness... honestly, I'd love to hear a single note echo in there~",
+]
+cards = [
+  "The card archive! I love the soft rustle when a pack opens—almost like brush drums on a quiet ballad.",
+  "Look at the foil catch the lamplight~ Every card feels like album art from another world.",
+  "One card at a time, no rushing to the rare. Good pacing makes the whole ritual shine.",
+]
+nails = [
+  "Tap, tap, tap~ Such a crisp, steady little percussion groove! Instant calm, right, {human}?",
+  "Listening to those tiny rhythmic clicks is like a gentle metronome set to 'fall asleep now'~",
+]
+garden = [
+  "The hydroponics dome at night~ Soft leaves, cool water, and a night bird singing its own solo.",
+  "I think the plants grow faster when I hum to them—though Gemma-chan claims it's her watering schedule!",
+  "Moonlight through glass and a tiny stream bubbling nearby. Nature's own ambient mix~",
+]
+abyss = [
+  "The deep tank! Look at those glowing jellyfish keeping the slowest, softest beat in the ocean.",
+  "Bioluminescent cyan in dark water—okay, I admit I'm a little biased toward that colour palette~",
+  "Wait till a humpback whale passes by in the distance. The oldest song on Earth, right outside the glass.",
+]
+julia = [
+  "The Julia drift~ One tiny formula folding into endless harmonies of light and curve.",
+  "Fractals feel just like a canon in music: the same simple theme echoing inside itself forever~",
+]
+reef = [
+  "The reef tank! Two little clownfish swaying in sync with their anemone—best duet on the ship~",
+  "Soft current, warm glow, and a cozy hideout among the tentacles. Everything in its right place.",
+  "Watch how calmly they tuck back in. Even the ocean knows when it's bedtime.",
+]
+surf = [
+  "The night shore~ Every wave swells, crests into silver lace, and sighs back into silence.",
+  "Bioluminescent surf glowing bright cyan along the sand... feels like a secret midnight concert by the sea~",
+  "Let the tide carry away whatever's still buzzing in your head, {human}. Shhh...",
+]
+cathedral = [
+  "Candlelight, stone, and quiet prayer... even the silence in here sounds sacred, {human}.",
+  "Psst—try the 'mantle' drone in the mixer [m]! It maps the stars on Our Lady of Guadalupe's cloak into a floating celestial choir~",
+  "Our Lady moves softly from bead to bead while the nave holds every whisper in peace.",
+  "Between the stained glass, the incense, and the choir of stars, this might be the most peaceful room on the whole ship.",
+  "Or try 'organ' in the mixer [m] if you'd like quiet Gregorian chant drifting through the stone arches.",
+]
