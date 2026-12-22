@@ -273,6 +273,7 @@ class Nails(Scene):
     kind = "pixels"
     variants = tuple(NAILS)
     ambience = "room"
+    background_fps = 24        # its taps come a tenth of a second apart: a slower clock would blur the rhythm
     bgfill = 0.3
     floor = 0.1
     edges = 0.9

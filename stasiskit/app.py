@@ -599,8 +599,15 @@ class App:
         next_frame = time.perf_counter()
         last = time.time()
         while self.running:
-            fdt = frame_dt if not (self.timer_phase == "asleep" and self.sleep_gain < 0.01) else 0.25
             keys = term.read_keys(max(0.0, next_frame - time.perf_counter()))
+            # a phone with its screen off: the sound, the timer and the view's own sounds go on, nothing is drawn
+            hidden = getattr(term, "hidden", False)
+            if self.timer_phase == "asleep" and self.sleep_gain < 0.01:
+                fdt = 0.25
+            elif hidden:
+                fdt = max(frame_dt, 1.0 / self.scene.background_fps)
+            else:
+                fdt = frame_dt
             now = time.time()
             for k in keys:
                 self.on_key(k, now)
@@ -616,6 +623,8 @@ class App:
             dt = max(0.0, min(max(0.1, 1.5 * frame_dt), now - last))
             last = now
             self.step(dt, now)
+            if hidden:
+                continue
             gain = self.draw(now)
             if hasattr(term, "present"):
                 term.present(self.cv, gain)

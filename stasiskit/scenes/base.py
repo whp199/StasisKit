@@ -22,6 +22,7 @@ class Scene:
     edges = 0.0                # ascii edge-glyph threshold (0 = off)
     variants = ("default",)
     ambience = None            # key of the scene-ambience sound generator
+    background_fps = 12        # updates a second while nothing is drawn (a phone with its screen off)
 
     def __init__(self, app=None, seed=None):
         self.app = app

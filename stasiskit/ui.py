@@ -509,7 +509,8 @@ def draw_breathe(cv, app, now):
     cv.text(int(cx - len(label) / 2), int(cy), label, TEXT)
     cv.text(int(cx) - 1, int(cy) + 1, f"{remaining}", acc2)
     left = BREATH_CYCLES - n
-    s = f"breath {min(n + 1, BREATH_CYCLES)} of {BREATH_CYCLES} · any key to stop"
+    stop = "tap" if getattr(app.term, "touch", False) else "any key"
+    s = f"breath {min(n + 1, BREATH_CYCLES)} of {BREATH_CYCLES} · {stop} to stop"
     cv.text(int(cx - len(s) / 2), min(h - 3, int(cy + Rmax / 2 + 3)), s, DIM)
     return left <= 0
 
@@ -566,6 +567,6 @@ def draw_boot(cv, app, now):
             cv.text(x + w - 2 - len(val), yy, val, acc2)
     done_t = 0.5 + len(lines) * step
     if el > done_t:
-        msg = "all systems nominal · press any key"
+        msg = "all systems nominal · " + ("tap to begin" if getattr(app.term, "touch", False) else "press any key")
         cv.text(x + (w - len(msg)) // 2, y + h - 2, msg, DIM if int(now * 1.5) % 2 else acc)
     return done_t

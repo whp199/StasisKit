@@ -51,6 +51,29 @@ Because the `.exe` is unsigned, Windows SmartScreen may show a warning on first
 launch (*More info → Run anyway*). Settings and state are stored in
 `%APPDATA%\StasisKit\` and the card cache in `%LOCALAPPDATA%\StasisKit\cache\`.
 
+### Android app (`StasisKit.apk`)
+
+A regular app for phones with Android 8 or newer (64-bit), no Termux needed. Tap the
+picture for the controls, swipe sideways to change the view, and swipe up or down for
+another variant. The sound and the sleep timer go on with the screen off, with pause and
+stop on the lock screen; when the timer runs out the app closes itself. Swiping it away
+from the recent apps stops it too.
+
+Build it on Linux with a JDK (17 or newer), the Android SDK (platform 36, build-tools
+36.0.0), Python 3.13 and, for `prepare.py`, numpy and Pillow:
+
+```bash
+cd packaging/android
+python3 prepare.py                # the font and the icon
+./gradlew :app:assembleRelease    # app/build/outputs/apk/release/ (add -Pabi=x86_64 for an emulator)
+```
+
+The release APK is signed with the key named in `~/.config/stasiskit-android/signing.properties`
+(`storeFile`, `storePassword`, `keyAlias`, `keyPassword`); without that file it is left unsigned.
+Keep a backup of the key: Android installs an update over an older version only if both are signed
+with the same one. It runs the same Python code as everywhere else, through
+[Chaquopy](https://chaquo.com/chaquopy/); `tests/android_check.py` checks the Android half on a desktop.
+
 To put it on your PATH:
 
 ```bash
