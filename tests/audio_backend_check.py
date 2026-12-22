@@ -41,6 +41,7 @@ class FakeAAudioLib:
         self.sr = sr
         self.cap = cap
         self.buf_size = BLOCK * 2
+        self.xruns = 0
         self.open_rc = open_rc
         self.start_rc = start_rc
         self.create_rc = create_rc
@@ -58,6 +59,7 @@ class FakeAAudioLib:
             self.AAudioStreamBuilder_setUsage = None
             self.AAudioStreamBuilder_setContentType = None
             self.AAudio_convertResultToText = None
+            self.AAudioStream_getXRunCount = None
 
     def AAudio_createStreamBuilder(self, out_ptr):
         self.calls.append("createStreamBuilder")
@@ -129,6 +131,9 @@ class FakeAAudioLib:
 
     def AAudioStream_getBufferSizeInFrames(self, stream):
         return self.buf_size
+
+    def AAudioStream_getXRunCount(self, stream):
+        return self.xruns
 
     def AAudioStream_requestStart(self, stream):
         self.calls.append("requestStart")
@@ -226,6 +231,38 @@ def test_aaudio_float_and_api26():
     check(np.allclose(got, expected, atol=1e-6), f"float conversion mismatch: {got} vs {expected}")
     sink.close()
     print("ok   aaudio API 26 fallback & PCM_FLOAT conversion")
+
+
+def test_aaudio_buffer_depth():
+    pcm = memoryview(bytes(BLOCK * 4))
+    lib = FakeAAudioLib(cap=BLOCK * 12)
+    sink = aaudio.open_stream(_lib=lib)
+    check(lib.buf_size == BLOCK * 3, f"the buffer starts at 3 blocks, got {lib.buf_size / BLOCK}")
+    sink.write(pcm)
+    check(lib.buf_size == BLOCK * 3, "no dropout, no change")
+    lib.xruns += 2
+    sink.write(pcm)
+    sink.write(pcm)
+    check(lib.buf_size == BLOCK * 4, f"a dropout adds one block, got {lib.buf_size / BLOCK}")
+    sink.set_deep(True)
+    check(lib.buf_size == BLOCK * 12, "screen off: the whole buffer")
+    lib.xruns += 1
+    sink.write(pcm)
+    check(lib.buf_size == BLOCK * 12, "a dropout while deep changes nothing")
+    sink.set_deep(False)
+    check(lib.buf_size == BLOCK * 4, "screen on: back to the size learned before")
+    for _ in range(20):
+        lib.xruns += 1
+        sink.write(pcm)
+    check(lib.buf_size == BLOCK * 12, "never more than the device's capacity")
+    sink.close()
+    sink.set_deep(True)                       # after close: nothing to resize
+    lib = FakeAAudioLib(api28=False)          # no dropout counter: a fixed size, as before
+    sink = aaudio.open_stream(_lib=lib)
+    lib.xruns = 9
+    sink.write(pcm)
+    check(lib.buf_size == BLOCK * 3, "without a counter the size stays")
+    print("ok   aaudio buffer grows after dropouts and deepens on request")
 
 
 def test_aaudio_failures_cleanup():
@@ -333,6 +370,7 @@ def test_audio_main_restart_loop():
         engine.os.dup2 = lambda *a, **k: None
         init = dict(levels={"drone": 0.5}, presets={}, master=0.5, muted=False, seed=1, ppid=os.getppid())
         th = threading.Thread(target=engine.audio_main, args=(child, init, "auto"), daemon=True)
+        parent.send(("deep", True))            # the screen is off
         th.start()
 
         msgs = []
@@ -345,6 +383,8 @@ def test_audio_main_restart_loop():
         check(not th.is_alive(), "audio_main did not exit on quit")
         check(msgs == [("ready", "aaudio"), ("ready", "aaudio")], f"expected ready + reconnect ready, got {msgs}")
         check(len(sinks) == 2, f"expected 2 sinks (initial + restarted), got {len(sinks)}")
+        check(all(lib.buf_size == BLOCK * 4 for _, lib in sinks),
+              "a restarted player should keep the deep buffer")
         check(all(not lib.streams_live for _, lib in sinks), "not all AAudio streams were closed on exit")
     finally:
         sys.stdout, sys.stderr = orig_stdout, orig_stderr
@@ -360,6 +400,7 @@ if __name__ == "__main__":
     t0 = time.time()
     test_aaudio_lifecycle()
     test_aaudio_float_and_api26()
+    test_aaudio_buffer_depth()
     test_aaudio_failures_cleanup()
     test_backend_selection_and_config()
     test_audio_main_restart_loop()

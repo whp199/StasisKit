@@ -10,6 +10,7 @@ Two processes, as on the desktop:
   app's private folder, since an Android app cannot fork.
 """
 
+import collections
 import json
 import os
 import re
@@ -29,6 +30,9 @@ CELL_DP = 6.0                                 # normal cell width in dp
 MIN_COLS = 66                                 # the companion's portrait needs 64 columns
 MAX_CELLS = 7000                              # keeps big screens (tablets) at a workable frame rate
 UNKNOWN = 0xFFFF
+SOUND_BLOCKS = 12                             # sound kept ready with the screen off: ~0.5 s; Android then never keeps
+                                              # less than half of that, so with the screen on it is ~0.25 s
+PICTURE_DELAY = 3                             # frames: the picture waits for that sound, so taps are heard when seen
 IDLE_END_SECS = 600                           # paused, or asleep with the screen still lit, for this long: stop
 
 
@@ -45,7 +49,9 @@ def _setup_env(files, cache):
 def audio_service(files, cache):
     """Serve the app process for as long as Android keeps the service alive."""
     _setup_env(files, cache)
+    from stasiskit.audio import aaudio
     from stasiskit.audio.engine import audio_main
+    aaudio.CAPACITY_BLOCKS = SOUND_BLOCKS
     path = os.path.join(files, SOCKET)
     while True:
         s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
@@ -78,6 +84,7 @@ def _service_audio_class():
 
         bridge = None
         paused = False                        # by a call, another app, or the lock-screen button
+        deep = False                          # the screen is off: keep more sound ready
         _srv = None
 
         def start(self, ambience=None):
@@ -117,6 +124,8 @@ def _service_audio_class():
             self.status = "starting"
             if self.fade_level != 1.0:
                 self._send("fade", float(self.fade_level), 0.05)
+            if self.deep:
+                self._send("deep", True)
 
         def poll(self):
             if self._srv is not None:
@@ -127,6 +136,11 @@ def _service_audio_class():
             if msg[0] == "mute":
                 msg = ("mute", bool(self.muted or self.paused))
             super()._send(*msg)
+
+        def set_deep(self, deep):
+            if deep != self.deep:
+                self.deep = deep
+                self._send("deep", deep)
 
         def set_paused(self, paused):
             if paused != self.paused:
@@ -165,7 +179,9 @@ class Phone:
         self.atlas = None
         self._lut = None
         self._sent_glyphs = 0
-        self._last = None
+        self._last = None                     # the cells on screen; None: show the next picture at once
+        self.delay = PICTURE_DELAY
+        self._waiting = collections.deque(maxlen=PICTURE_DELAY + 1)
         self._state = None
         self._state_t = 0.0
         self._save_at = None
@@ -180,6 +196,7 @@ class Phone:
 
     def read_keys(self, timeout):
         keys = []
+        t_end = time.perf_counter() + timeout
         self._tick()
         cmd = self.bridge.poll(max(0, int(timeout * 1000)))
         while cmd is not None:
@@ -191,7 +208,15 @@ class Phone:
             if k:
                 keys.append(k)
             cmd = self.bridge.poll(0)
+        # pictures go out here, when a frame is due, so their pace stays even however long each took to draw
+        if len(self._waiting) >= self.delay and self._last is not None and time.perf_counter() >= t_end - 0.002:
+            self._show(*self._waiting.popleft())
         return keys
+
+    def _show(self, data, cols, rows):
+        if data != self._last:
+            self._last = data
+            self.bridge.frame(data, cols, rows)
 
     def present(self, cv, gain=1.0):
         if self.atlas is None:
@@ -207,16 +232,17 @@ class Phone:
         if self.atlas._count != self._sent_glyphs:
             self._sent_glyphs = n = self.atlas._count
             self.bridge.atlas(self.atlas.masks[:n].tobytes(), n, self.atlas.cw, self.atlas.ch)
-            self._last = None
         cells = np.empty((2, cv.h, cv.w, 4), np.uint8)
         for i, col in enumerate((cv.fg, cv.bg)):
             cells[i, ..., :3] = np.clip(np.nan_to_num(col * (gain * 255.0)) + 0.5, 0, 255)
         cells[0, ..., 3] = ids & 0xFF
         cells[1, ..., 3] = ids >> 8
         data = cells.tobytes()
-        if data != self._last:
-            self._last = data
-            self.bridge.frame(data, cv.w, cv.h)
+        if self._last is None or not self.delay:
+            self._waiting.clear()
+            self._show(data, cv.w, cv.h)
+        else:
+            self._waiting.append((data, cv.w, cv.h))
 
     # -- screen ---------------------------------------------------------------
     def _resize(self):
@@ -254,6 +280,7 @@ class Phone:
                 self._resize()
         elif op == "visible":
             self.hidden = arg != "1"
+            au.set_deep(self.hidden)
             self._last = None
             self._save_at = now
         elif op == "scene":

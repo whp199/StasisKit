@@ -341,6 +341,13 @@ class _ParentWatch:
                 pass
 
 
+def _set_deep(sink, deep):
+    """Ask a player that can (AAudio) to keep more sound ready."""
+    fn = getattr(sink, "set_deep", None)
+    if fn is not None:
+        fn(deep)
+
+
 def audio_main(conn, init, backend="auto", ui_conn=None):
     """Entry point of the audio process."""
     if ui_conn is not None:
@@ -393,6 +400,7 @@ def audio_main(conn, init, backend="auto", ui_conn=None):
     started = last_io = time.monotonic()
     pending = b""          # rendered PCM the player has not taken yet
     announce = False       # tell the UI once a restarted player takes data
+    deep = False           # nobody is watching: smooth playback matters more than quick reactions
     try:
         while True:
             stuck = pending and time.monotonic() - last_io > 0.5
@@ -403,6 +411,9 @@ def audio_main(conn, init, backend="auto", ui_conn=None):
                     return
                 if msg[0] == "quit":
                     return
+                if msg[0] == "deep":
+                    deep = bool(msg[1])
+                    _set_deep(sink, deep)
                 if not (stuck and msg[0] == "event" and _layer(msg) not in STATE_EVENTS):
                     mixer.apply(msg)    # (but don't pile up taps while the player is stuck)
             if not parent_watch.alive():   # orphaned (parent exited)
@@ -442,6 +453,7 @@ def audio_main(conn, init, backend="auto", ui_conn=None):
             if sink is None:
                 _tell(conn, ("error", "audio player died"))
                 return
+            _set_deep(sink, deep)
             started = last_io = time.monotonic()
             announce = True
     finally:

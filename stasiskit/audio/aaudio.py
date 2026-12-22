@@ -30,6 +30,12 @@ AAUDIO_ERROR_DISCONNECTED = -899
 AAUDIO_ERROR_TIMEOUT = -885
 AAUDIO_ERROR_WOULD_BLOCK = -884
 
+# How much sound is kept ready, in blocks of 42.7 ms. A phone slows its processor down when the
+# screen goes off, and a block then sometimes takes far longer than usual to synthesise.
+START_BLOCKS = 3       # ~128 ms (matches paplay/pw-cat): controls and taps are heard at once
+CAPACITY_BLOCKS = 4    # the most: reached a block at a time after dropouts, or at once with set_deep().
+                       # Android never keeps less than half of it (the Android app sets this higher)
+
 _REQUIRED_SIGNATURES = (
     ("AAudio_createStreamBuilder", [ctypes.POINTER(ctypes.c_void_p)], ctypes.c_int32),
     ("AAudioStreamBuilder_delete", [ctypes.c_void_p], ctypes.c_int32),
@@ -56,6 +62,7 @@ _REQUIRED_SIGNATURES = (
 _OPTIONAL_SIGNATURES = (
     ("AAudioStreamBuilder_setUsage", [ctypes.c_void_p, ctypes.c_int32], None),
     ("AAudioStreamBuilder_setContentType", [ctypes.c_void_p, ctypes.c_int32], None),
+    ("AAudioStream_getXRunCount", [ctypes.c_void_p], ctypes.c_int32),
     ("AAudio_convertResultToText", [ctypes.c_int32], ctypes.c_char_p),
 )
 
@@ -116,7 +123,8 @@ def _load_lib():
 class AAudioSink:
     """Output sink backed by an open, started AAudioStream."""
 
-    def __init__(self, lib, stream, fmt=AAUDIO_FORMAT_PCM_I16, channels=2, write_timeout_ns=25_000_000):
+    def __init__(self, lib, stream, fmt=AAUDIO_FORMAT_PCM_I16, channels=2, write_timeout_ns=25_000_000,
+                 block=BLOCK, size=0, capacity=0):
         self._lib = lib
         self._stream = stream
         self._fmt = fmt
@@ -124,6 +132,29 @@ class AAudioSink:
         self._in_frame_bytes = channels * 2      # engine always supplies s16le stereo
         self._timeout_ns = write_timeout_ns
         self._last_write_dur = 0.0
+        self._block = block
+        self._size = size                        # frames kept ready, and the most there can be
+        self._capacity = capacity
+        self._deep = False
+        self._xrun_count = getattr(lib, "AAudioStream_getXRunCount", None)
+        self._xruns = self._count_xruns()
+
+    def _count_xruns(self):
+        return max(0, int(self._xrun_count(self._stream))) if self._xrun_count is not None else 0
+
+    def set_deep(self, deep):
+        """Keep much more sound ready (at the price of slower reactions), or go back to normal."""
+        if self._stream and bool(deep) != self._deep:
+            self._deep = bool(deep)
+            self._lib.AAudioStream_setBufferSizeInFrames(self._stream, self._capacity if deep else self._size)
+
+    def _after_dropouts(self):
+        """The device ran dry since the last look: keep a little more ready from now on."""
+        n = self._count_xruns()
+        if n > self._xruns and not self._deep and self._size < self._capacity:
+            self._size = min(self._size + self._block, self._capacity)
+            self._lib.AAudioStream_setBufferSizeInFrames(self._stream, self._size)
+        self._xruns = n
 
     def write(self, data):
         """Write s16le PCM bytes. Returns bytes consumed, 0 if buffer full, or -1 on error."""
@@ -142,6 +173,7 @@ class AAudioSink:
         written = int(self._lib.AAudioStream_write(self._stream, raw, nframes, self._timeout_ns))
         self._last_write_dur = time.monotonic() - t0
         if written > 0:
+            self._after_dropouts()
             return written * self._in_frame_bytes
         if written in (0, AAUDIO_ERROR_TIMEOUT, AAUDIO_ERROR_WOULD_BLOCK):
             return 0
@@ -188,7 +220,7 @@ def open_stream(sr=SR, channels=2, block=BLOCK, _lib=None):
         lib.AAudioStreamBuilder_setSampleRate(builder, sr)
         lib.AAudioStreamBuilder_setChannelCount(builder, channels)
         lib.AAudioStreamBuilder_setFormat(builder, AAUDIO_FORMAT_PCM_I16)
-        lib.AAudioStreamBuilder_setBufferCapacityInFrames(builder, block * 4)
+        lib.AAudioStreamBuilder_setBufferCapacityInFrames(builder, block * CAPACITY_BLOCKS)
         set_usage = getattr(lib, "AAudioStreamBuilder_setUsage", None)
         if set_usage is not None:
             set_usage(builder, AAUDIO_USAGE_MEDIA)
@@ -212,7 +244,7 @@ def open_stream(sr=SR, channels=2, block=BLOCK, _lib=None):
             return None
 
         cap = int(lib.AAudioStream_getBufferCapacityInFrames(stream))
-        target = min(cap, block * 3) if cap > 0 else block * 3      # ~128 ms (matches paplay/pw-cat)
+        target = min(cap, block * START_BLOCKS) if cap > 0 else block * START_BLOCKS
         if target > 0:
             lib.AAudioStream_setBufferSizeInFrames(stream, target)
         buf_size = int(lib.AAudioStream_getBufferSizeInFrames(stream))
@@ -231,7 +263,8 @@ def open_stream(sr=SR, channels=2, block=BLOCK, _lib=None):
             return None
 
         _log(f"aaudio: opened {actual_sr} Hz, {actual_ch} ch, fmt={actual_fmt}, buf={buf_size}/{cap}")
-        return AAudioSink(lib, stream, fmt=actual_fmt, channels=actual_ch)
+        return AAudioSink(lib, stream, fmt=actual_fmt, channels=actual_ch, block=block,
+                          size=buf_size, capacity=max(cap, buf_size))
     except Exception as e:
         _log(f"aaudio: setup failed: {e}")
         try:

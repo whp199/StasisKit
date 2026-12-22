@@ -128,6 +128,7 @@ def drawing(home):
     app, phone = sa.make_app(br, home, home)
     phone.command("size:640:900:1.5")
     app.cv.resize(*phone.size())
+    phone.delay = 0
     worst = 0.0
     for i in range(len(app.scene_classes)):
         app.scene_idx = i
@@ -146,6 +147,20 @@ def drawing(home):
     n = br.frames
     phone.present(app.cv, 0.8)
     check("an unchanged frame is not sent again", br.frames == n)
+    phone.delay = sa.PICTURE_DELAY
+    seen, app.cv.ch[:] = [], " "
+    for i in range(8):
+        app.cv.bg[:] = (i + 1) / 10
+        phone.present(app.cv)
+        phone.read_keys(0)
+        seen.append(round(br.cells[1, 0, 0, 0] / 25.5))
+    check("the picture waits three frames for the sound", seen[2:] == [1, 2, 3, 4, 5, 6], str(seen))
+    phone.command("size:900:640:1.5")
+    phone.read_keys(0)
+    app.cv.resize(*phone.size())
+    app.cv.bg[:] = 1.0
+    phone.present(app.cv)
+    check("...but not after the screen turned", br.cells.shape[1:3] == (app.cv.h, app.cv.w) and br.cells[1, 0, 0, 0] == 255)
     gui.MAX_CELL_W = 20
 
 
@@ -196,8 +211,14 @@ def session(home):
     n = br.frames
     time.sleep(0.6)
     check("nothing is drawn with the screen off", br.frames == n)
+    check("the sound process is told to keep more ready", wait(lambda: ("deep", True) in got))
+    conns[-1].close()
+    k = len(got)
+    threading.Thread(target=fake_audio, args=(home, got, conns), daemon=True).start()
+    check("...and so is one restarted meanwhile", wait(lambda: ("deep", True) in got[k:]))
     br.q.put("visible:1")
     check("drawing resumes", wait(lambda: br.frames > n + 3))
+    check("...and the sound reacts quickly again", wait(lambda: got[-1] == ("deep", False)))
     br.q.put("quit")
     t.join(8)
     check("quit ends the session cleanly", not t.is_alive() and result == [None], str(result))

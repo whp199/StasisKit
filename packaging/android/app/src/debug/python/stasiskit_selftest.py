@@ -51,6 +51,20 @@ def bodies():
         n = int((~np.isfinite(a)).sum())
         bad += n
         print(f"arccos {dt.__name__}: {n} bad of {len(a)}")
+    # ARM phones raise the same kind of false flag for a picture times the three brightness weights
+    luma = np.array([0.2126, 0.7152, 0.0722], np.float32)
+    rng, off = np.random.default_rng(1), 0.0
+    for h in range(1, 90):
+        c = rng.random((h, 163 - h, 3), np.float32) * 4
+        for part in (c, c[::2, 1:]):
+            got = part @ luma
+            want = part[..., 0] * luma[0] + part[..., 1] * luma[1] + part[..., 2] * luma[2]
+            if not np.isfinite(got).all():
+                bad += 1
+            elif got.size:
+                off = max(off, float(np.abs(got - want).max()))
+    print(f"matmul: largest difference from the plain sum {off:.1e}")
+    bad += off > 1e-5
     for name, f in sorted(vars(vt).items()):
         if not name.startswith("bake_"):
             continue
