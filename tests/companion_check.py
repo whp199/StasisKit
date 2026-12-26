@@ -82,7 +82,7 @@ def test_builtin_companions():
         missing_core = [k for k in core_cats if not comp.has(k)]
         missing_scenes = [k for k in scene_keys if not comp.has(f"scene.{k}")]
         check(not missing_core, f"{cid}: all core dialogue categories present (missing {missing_core})")
-        check(not missing_scenes, f"{cid}: all 10 scene dialogue lists present (missing {missing_scenes})")
+        check(not missing_scenes, f"{cid}: all {len(scene_keys)} scene dialogue lists present (missing {missing_scenes})")
         for adv in (False, True):
             w, h = comp.portrait.dimensions(advent=adv)
             check(w > 0 and h > 0 and h % 2 == 0, f"{cid} (advent={adv}): even valid dimensions {w}x{h}")

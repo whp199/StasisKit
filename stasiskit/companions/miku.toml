@@ -358,3 +358,8 @@ cathedral = [
   "Between the stained glass, the incense, and the choir of stars, this might be the most peaceful room on the whole ship.",
   "Or try 'organ' in the mixer [m] if you'd like quiet Gregorian chant drifting through the stone arches.",
 ]
+rainwindow = [
+  "Rain tapping softly on the glass while the city glows out of focus... like a quiet late-night melody~",
+  "Watch the raindrops race down the pane and leave bright little ribbons through the mist.",
+  "Try 'amber cafe' or 'harbour fog' with [v] whenever you want a softer colour for the night, {human}~",
+]

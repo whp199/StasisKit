@@ -625,6 +625,24 @@ class Rain(Source):
                          self.rng.uniform(-0.9, 0.9))
         return out + self.bus.pull()
 
+    def event(self, name, pan=0.0, vel=0.5, **kw):
+        if name != "drop":
+            return
+        try:
+            pan = float(pan)
+            vel = float(vel)
+        except (TypeError, ValueError):
+            return
+        if not (math.isfinite(pan) and math.isfinite(vel)):
+            return
+        pan = max(-1.0, min(1.0, pan))
+        amp = max(0.0, min(1.0, vel)) * 0.28
+        if amp <= 1e-4:
+            return
+        bank = self.tent if self.preset == "on a tent" else self.drops
+        self.bus.add(bank[self.rng.integers(len(bank))],
+                     int(self.rng.integers(BLOCK)), amp, pan * 0.85)
+
 
 class Ocean(Source):
     key = "ocean"
@@ -1287,6 +1305,7 @@ AMBIENCE_MAP = {
     "cathedral": (Cathedral, None),
     "garden": (NightGarden, None),
     "cardtable": (CardTable, None),
+    "rainwindow": (Rain, "steady"),
 }
 
 

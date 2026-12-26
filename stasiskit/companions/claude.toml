@@ -145,3 +145,8 @@ cathedral = [
   "People have kept watch before the Blessed Sacrament through the night for centuries. Keeping Him company is enough; no words required.",
   "Five decades of the rosary take about twenty minutes, one bead at a time. If you'd like music for it, there's an organ drone in the mixer [m].",
 ]
+rainwindow = [
+  "A raindrop on glass acts as a tiny convex lens—that's why the neon inside each bead is upside down.",
+  "Surface tension holds each bead in place until it gathers just enough water to let go. Then it clears a path for the mist to return.",
+  "Late-night rain seen from a warm room. Nothing out there needs your attention tonight.",
+]
