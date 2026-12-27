@@ -321,7 +321,7 @@ class RainWindow(Scene):
                 c.y = float(rng.uniform(HORIZON + 0.04, HORIZON + 0.14))
 
         # Spawn fresh tiny droplets landing on the pane
-        self._spawn_acc += dt * 4.2
+        self._spawn_acc = min(self._spawn_acc + dt * 4.2, 4.0)
         while self._spawn_acc >= 1.0 and len(self.drops) < MAX_DROPS:
             self._spawn_acc -= 1.0
             r = float(rng.uniform(0.008, 0.017))
@@ -339,7 +339,7 @@ class RainWindow(Scene):
                 if d.r >= d.thresh:
                     d.moving = True
                     d.vy = float(rng.uniform(0.04, 0.09))
-                    self.emit("drop", pan=d.x * 2.0 - 1.0, vel=min(1.0, d.r * 22.0))
+                    self.emit("drop", layer="ambience", pan=d.x * 2.0 - 1.0, vel=min(1.0, d.r * 22.0))
             else:
                 target_vy = 0.08 + (d.r * 7.5) ** 1.4
                 d.vy += (target_vy - d.vy) * min(1.0, dt * 3.0)
@@ -362,7 +362,7 @@ class RainWindow(Scene):
             if d.y <= 1.06:
                 alive.append(d)
             elif d.moving and d.r > 0.022:
-                self.emit("drop", pan=d.x * 2.0 - 1.0, vel=min(0.85, d.r * 18.0))
+                self.emit("drop", layer="ambience", pan=d.x * 2.0 - 1.0, vel=min(0.85, d.r * 18.0))
 
         # Coalesce overlapping drops (volume-conserving)
         n = len(alive)

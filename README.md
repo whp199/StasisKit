@@ -128,6 +128,7 @@ cells) makes the pixel views look much richer.
 | 8 | **Tap Tap** | ASMR: a hand drums long glossy stiletto nails on a dark lacquered table that mirrors it; every tap is synced to a binaural tap sound and leaves a soft bloom of light | oxblood · chrome · pearl · french tip · neon |
 | 9 | **Julia Drift** | one quiet equation, z → z² + c, morphing endlessly: c tours the most beautiful neighbourhoods of the Mandelbrot boundary (seahorse valley, the elephants, Douady's rabbit, dendrites, the Siegel disc, spiral galaxies) slowly enough that the picture flows. The camera frames each set, drifts, and now and then dives into the heart of a spiral. Glowing filaments with soft temporal anti-aliasing, pearl-like interiors and a carved-glass relief; in ASCII the set is drawn as lace | moonlit · ember · aurora · nebula |
 | 10 | **Cathedral** | a candlelit night vigil in a raymarched Gothic church: Our Lady praying the rosary in real time, about twenty minutes from the Sign of the Cross to the closing prayer, with the day's mysteries (Joyful on the Sundays of Advent, Sorrowful on those of Lent); while she is in view, a caption follows each prayer (where there is room) and each bead clicks softly. With the Divine Mercy image and the Blessed Sacrament exposed in a monstrance, flickering candles, incense and moonlight through stained glass | sanctuary · adoration · our lady · divine mercy |
+| 11 | **Rain Window** | late-night neon signs and drifting traffic bokeh seen through wet, misted glass: raindrops condense, grow, coalesce and slide down the pane, clearing trails in the fog and refracting an inverted view of the street inside each bead, with drop sounds synced to the rain ambience | midnight neon · amber cafe · harbour fog |
 
 ## Sound
 
@@ -159,7 +160,8 @@ The mixer has twelve layers and they can all play at once:
     see calling;
   * a card table by the hearth, where you hear the pack torn open and each card slide, turn and land;
   * room tone;
-  * the hush of a stone cathedral, with each rosary bead while Our Lady is in view.
+  * the hush of a stone cathedral, with each rosary bead while Our Lady is in view;
+  * steady rain on glass, with individual drops timed to beads sliding down the Rain Window pane.
 * **Rain, ocean, wind, stream, crickets, fire, deep sea, ship hum**: each has
   its own variants. The stream is running water built from thousands of tiny
   ringing air bubbles a second, as real water is: brook, trickle or river.
@@ -214,7 +216,7 @@ and edit it:
   (`{duration}`), `timer_warn`, `goodnight`, `wake`, `quit`, `mixer`,
   `breathe_start`, `breathe_end`, and per-view `[lines.scene]` keys (`viewport`,
   `abyss`, `reef`, `surf`, `poolrooms`, `garden`, `cards`, `nails`, `julia`,
-  `cathedral`). Use `{human}` and `{name}` anywhere.
+  `cathedral`, `rainwindow`). Use `{human}` and `{name}` anywhere.
 
 `C` cycles through every companion it finds.
 
@@ -276,6 +278,10 @@ The Cathedral view's sources:
 * **Divine Mercy image**: drawn after St. Faustina's description (Diary 47
   and 299) and Fr. Sopoćko's account of the original Vilnius painting: the
   pale ray on the viewer's right, the red ray on the left.
+
+The **Rain Window** view was authored by an instance of Neon running inside
+[StasisArk](https://github.com/whp199/StasisArk) and submitted as a pull request
+from inside the ark.
 
 ## For tinkerers
 

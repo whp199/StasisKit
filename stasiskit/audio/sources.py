@@ -580,6 +580,7 @@ class Rain(Source):
     label = "RAIN"
     presets = ("steady", "downpour", "drizzle", "on a tent")
     wet = 0.15
+    EVENT_MAX_BLOCK = 8   # cap per-block drop events so a burst cannot clip
 
     def __init__(self, rng):
         super().__init__(rng)
@@ -591,6 +592,7 @@ class Rain(Source):
         self.low_mag = normalize(lowpass(320, 2) * highpass(30, 2) * tilt(-0.6), 0.06)
         self.drops = [self._drop() for _ in range(64)]
         self.tent = [self._tent_drop() for _ in range(24)]
+        self._ev_drops = 0
 
     def _drop(self):
         rng = self.rng
@@ -623,15 +625,16 @@ class Rain(Source):
             amp = min(1.0, self.rng.exponential(0.12)) * 0.5
             self.bus.add(bank[self.rng.integers(len(bank))], self.rng.integers(BLOCK), amp,
                          self.rng.uniform(-0.9, 0.9))
+        self._ev_drops = 0
         return out + self.bus.pull()
 
     def event(self, name, pan=0.0, vel=0.5, **kw):
-        if name != "drop":
+        if name != "drop" or self._ev_drops >= self.EVENT_MAX_BLOCK:
             return
         try:
             pan = float(pan)
             vel = float(vel)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             return
         if not (math.isfinite(pan) and math.isfinite(vel)):
             return
@@ -639,6 +642,7 @@ class Rain(Source):
         amp = max(0.0, min(1.0, vel)) * 0.28
         if amp <= 1e-4:
             return
+        self._ev_drops += 1
         bank = self.tent if self.preset == "on a tent" else self.drops
         self.bus.add(bank[self.rng.integers(len(bank))],
                      int(self.rng.integers(BLOCK)), amp, pan * 0.85)

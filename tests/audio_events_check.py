@@ -34,7 +34,7 @@ DT = BLOCK / SR
 VALUES = [None, 0, 1, -1, 0.5, -0.0, 1e308, -1e308, float("nan"), float("inf"), -float("inf"), 10 ** 400,
           -10 ** 400, True, "0.5", "left", "", b"x", [0.3], (0.1, 0.2), {"a": 1}, 1j, np.float32(0.4), np.int64(3),
           np.array([0.1, 0.2]), np.array(0.3), object(), "nan", "1e999"]
-NAMES = ["bird", "gust", "water", "card", "whale", "rush", "bead", "wave", "tap", None, 42, b"bird", "", "BIRD",
+NAMES = ["bird", "gust", "water", "card", "whale", "rush", "bead", "wave", "tap", "drop", None, 42, b"bird", "", "BIRD",
          ["bird"]]
 KINDS = ["songbird", "owl", "flock", "wings", "tear", "crinkle", "slide", "flip", "place", "riffle", "shimmer",
          None, 7, "dragon", " Owl ", b"owl", ["owl"], "", "x" * 10000]
@@ -46,6 +46,7 @@ VALID = {  # what the views really send
                   for k in ("tear", "crinkle", "slide", "flip", "place", "riffle", "shimmer") for p in (-1, 0, 1)],
     "deepsea": [("whale", dict(level=1.0, pan=p)) for p in (-1, 0, 1)],
     "pool": [("rush", dict(level=1.0, pan=p)) for p in (-1, 0, 1)],
+    "rain": [("drop", dict(pan=p, vel=1.0)) for p in (-1, 0, 1)],
 }
 fails = []
 
@@ -59,7 +60,8 @@ def check_block(label, b, limit=2.0):
 
 def direct():
     """Garbage and bursts straight into the sources that take the views' events."""
-    made = {"garden": NightGarden, "cardtable": CardTable, "deepsea": sources.DeepSea, "pool": sources.Pool}
+    made = {"garden": NightGarden, "cardtable": CardTable, "deepsea": sources.DeepSea, "pool": sources.Pool,
+            "rain": sources.Rain}
     for label, cls in made.items():
         src, rng = cls(np.random.default_rng(1)), np.random.default_rng(5)
         for i in range(3000):
@@ -124,7 +126,7 @@ def broken():
     for amb in sources.AMBIENCE_MAP:
         mx = engine.Mixer(seed=3, levels={k: 0.5 for k in engine.LAYER_KEYS})
         mx.apply(("ambience", amb))
-        for name in ("wave", "bird", "card", "whale", "rush", "bead", "tap", "gust", "water"):
+        for name in ("wave", "bird", "card", "whale", "rush", "bead", "tap", "gust", "water", "drop"):
             mx.apply(("event", name, {"layer": "ambience", "amp": nan, "rise": nan, "fall": nan, "pan": nan,
                                       "vel": nan, "level": float("inf"), "dur": nan}))
         try:
