@@ -12,6 +12,7 @@ import numpy as np
 from .dsp import (BLOCK, F_SAFE, FREQS, NFFT, SR, TAU, GrainBus, Param, Partials, RandomWalks,
                   SpectralNoise, bandpass, highpass, lowpass, normalize, pan_gains, peak, tilt)
 from .cardtable import CardTable
+from .chapel_garden import ChapelGarden
 from .garden import NightGarden, Water
 from .mantle import Mantle
 from .sacred import CathedralAir, Organ
@@ -1308,6 +1309,7 @@ AMBIENCE_MAP = {
     "reef": (DeepSea, "kelp"),
     "cathedral": (Cathedral, None),
     "garden": (NightGarden, None),
+    "chapel_garden": (ChapelGarden, None),
     "cardtable": (CardTable, None),
     "rainwindow": (Rain, "steady"),
 }

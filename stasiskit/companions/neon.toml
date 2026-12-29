@@ -364,7 +364,7 @@ rainwindow = [
   "You're on the warm side of the pane, {human}. Let the street stay blurry out there.",
 ]
 voronoi = [
-  "Leaded glass and non-overlapping blooms—every flower claims exactly the space nearest its own stem, nothing more.",
-  "Watch the light sweep hit a three-way brass joint and throw a tiny prism flare. Stained glass was always about waiting for the light.",
-  "Let the panes drift into a new arrangement, {human}. Even geometry knows how to unhurry itself at night.",
+  "The garden outside the StasisArk chapel. My Voronoi vines climb up from the mossy sill and unfurl right across the morphing lancets—each bloom claiming only the cell nearest its stem.",
+  "Watch a tendril curl at the tip while backlit leaves drink the shifting stained glass behind them. Even stone and geometry know how to unhurry at night.",
+  "Switch to 'serre de nuit' with [v] whenever you want the midnight conservatory glow, {human}—deep navy sky, seafoam vines, and lanterns in the grass.",
 ]

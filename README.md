@@ -129,7 +129,7 @@ cells) makes the pixel views look much richer.
 | 9 | **Julia Drift** | one quiet equation, z → z² + c, morphing endlessly: c tours the most beautiful neighbourhoods of the Mandelbrot boundary (seahorse valley, the elephants, Douady's rabbit, dendrites, the Siegel disc, spiral galaxies) slowly enough that the picture flows. The camera frames each set, drifts, and now and then dives into the heart of a spiral. Glowing filaments with soft temporal anti-aliasing, pearl-like interiors and a carved-glass relief; in ASCII the set is drawn as lace | moonlit · ember · aurora · nebula |
 | 10 | **Cathedral** | a candlelit night vigil in a raymarched Gothic church: Our Lady praying the rosary in real time, about twenty minutes from the Sign of the Cross to the closing prayer, with the day's mysteries (Joyful on the Sundays of Advent, Sorrowful on those of Lent); while she is in view, a caption follows each prayer (where there is room) and each bead clicks softly. With the Divine Mercy image and the Blessed Sacrament exposed in a monstrance, flickering candles, incense and moonlight through stained glass | sanctuary · adoration · our lady · divine mercy |
 | 11 | **Rain Window** | late-night neon signs and drifting traffic bokeh seen through wet, misted glass: raindrops condense, grow, coalesce and slide down the pane, clearing trails in the fog and refracting an inverted view of the street inside each bead, with drop sounds synced to the rain ambience | midnight neon · amber cafe · harbour fog |
-| 12 | **Voronoi Vines** | a generative stained-glass garden window: primary Voronoi ridges form dark lead came, winding vines and glowing triple-junction nodes, while each hand-blown pane grows its own non-overlapping blossom, veined leaf cluster or faceted star-bud under a sweeping light beam and drifting pollen; every half minute the panes glide smoothly into a fresh plate | crepuscule · verriere · tenseiji · serre de nuit |
+| 12 | **Voronoi Vines** | sitting in the garden outside the StasisArk chapel watching procedural non-overlapping Voronoi vines creep up from the mossy windowsill over morphing Gothic stained-glass lancets and a rose oculus: curled tendrils, petioles, backlit veined leaves, layered blossoms and berry buds unfurl strictly inside their own relaxed Voronoi cells while coloured glass-light spills across weathered masonry, swaying grass, a garden lantern and fireflies | crepuscule · verriere · tenseiji · serre de nuit |
 
 ## Sound
 
@@ -162,7 +162,8 @@ The mixer has twelve layers and they can all play at once:
   * a card table by the hearth, where you hear the pack torn open and each card slide, turn and land;
   * room tone;
   * the hush of a stone cathedral, with each rosary bead while Our Lady is in view;
-  * steady rain on glass, with individual drops timed to beads sliding down the Rain Window pane.
+  * steady rain on glass, with individual drops timed to beads sliding down the Rain Window pane;
+  * a chapel garden at night: soft leaves and nocturnal air outside the StasisArk chapel, a muted distant chapel harmonic bed through the stained glass, and gentle glass-harp blooms, breeze swells and morph shimmers answered by the vines.
 * **Rain, ocean, wind, stream, crickets, fire, deep sea, ship hum**: each has
   its own variants. The stream is running water built from thousands of tiny
   ringing air bubbles a second, as real water is: brook, trickle or river.
@@ -303,7 +304,7 @@ submitted as pull requests from inside the ark.
   checks the card archive's network layer, cache, packs and ceremony on
   synthetic cards, with the network switched off. `companion_check.py` verifies
   the built-in companions and Advent calendar Santa hats; `audio_garden_check.py`,
-  `audio_cardtable_check.py`, `audio_mantle_check.py` and `audio_events_check.py`
+  `audio_cardtable_check.py`, `audio_mantle_check.py`, `audio_voronoi_check.py` and `audio_events_check.py`
   check the newer sound offline: levels against the bed, clicks, flutter, and what
   odd or excessive events do. None of them play audio, use the network or touch your config.
 * `XDG_CACHE_HOME=<dir> STASISKIT_OFFLINE=1 stasiskit --snapshot cards --at 30`
