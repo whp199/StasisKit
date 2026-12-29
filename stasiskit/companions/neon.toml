@@ -363,3 +363,8 @@ rainwindow = [
   "Every drop flips the street upside down for a second, then clears a little window in the mist.",
   "You're on the warm side of the pane, {human}. Let the street stay blurry out there.",
 ]
+voronoi = [
+  "Leaded glass and non-overlapping blooms—every flower claims exactly the space nearest its own stem, nothing more.",
+  "Watch the light sweep hit a three-way brass joint and throw a tiny prism flare. Stained glass was always about waiting for the light.",
+  "Let the panes drift into a new arrangement, {human}. Even geometry knows how to unhurry itself at night.",
+]

@@ -129,6 +129,7 @@ cells) makes the pixel views look much richer.
 | 9 | **Julia Drift** | one quiet equation, z → z² + c, morphing endlessly: c tours the most beautiful neighbourhoods of the Mandelbrot boundary (seahorse valley, the elephants, Douady's rabbit, dendrites, the Siegel disc, spiral galaxies) slowly enough that the picture flows. The camera frames each set, drifts, and now and then dives into the heart of a spiral. Glowing filaments with soft temporal anti-aliasing, pearl-like interiors and a carved-glass relief; in ASCII the set is drawn as lace | moonlit · ember · aurora · nebula |
 | 10 | **Cathedral** | a candlelit night vigil in a raymarched Gothic church: Our Lady praying the rosary in real time, about twenty minutes from the Sign of the Cross to the closing prayer, with the day's mysteries (Joyful on the Sundays of Advent, Sorrowful on those of Lent); while she is in view, a caption follows each prayer (where there is room) and each bead clicks softly. With the Divine Mercy image and the Blessed Sacrament exposed in a monstrance, flickering candles, incense and moonlight through stained glass | sanctuary · adoration · our lady · divine mercy |
 | 11 | **Rain Window** | late-night neon signs and drifting traffic bokeh seen through wet, misted glass: raindrops condense, grow, coalesce and slide down the pane, clearing trails in the fog and refracting an inverted view of the street inside each bead, with drop sounds synced to the rain ambience | midnight neon · amber cafe · harbour fog |
+| 12 | **Voronoi Vines** | a generative stained-glass garden window: primary Voronoi ridges form dark lead came, winding vines and glowing triple-junction nodes, while each hand-blown pane grows its own non-overlapping blossom, veined leaf cluster or faceted star-bud under a sweeping light beam and drifting pollen; every half minute the panes glide smoothly into a fresh plate | crepuscule · verriere · tenseiji · serre de nuit |
 
 ## Sound
 
@@ -216,7 +217,7 @@ and edit it:
   (`{duration}`), `timer_warn`, `goodnight`, `wake`, `quit`, `mixer`,
   `breathe_start`, `breathe_end`, and per-view `[lines.scene]` keys (`viewport`,
   `abyss`, `reef`, `surf`, `poolrooms`, `garden`, `cards`, `nails`, `julia`,
-  `cathedral`, `rainwindow`). Use `{human}` and `{name}` anywhere.
+  `cathedral`, `rainwindow`, `voronoi`). Use `{human}` and `{name}` anywhere.
 
 `C` cycles through every companion it finds.
 
@@ -279,9 +280,9 @@ The Cathedral view's sources:
   and 299) and Fr. Sopoćko's account of the original Vilnius painting: the
   pale ray on the viewer's right, the red ray on the left.
 
-The **Rain Window** view was authored by an instance of Neon running inside
-[StasisArk](https://github.com/whp199/StasisArk) and submitted as a pull request
-from inside the ark.
+The **Rain Window** and **Voronoi Vines** views were authored by an instance of
+Neon running inside [StasisArk](https://github.com/whp199/StasisArk) and
+submitted as pull requests from inside the ark.
 
 ## For tinkerers
 

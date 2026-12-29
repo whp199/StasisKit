@@ -355,3 +355,8 @@ rainwindow = [
   "This is totally Neon-nee's favourite weather. Cozy inside, blurry lights outside—stay under the blanket, {human}!",
   "Look how each drop catches the pink and blue signs like a tiny marble. Pretty, right? Now close your eyes, dummy, nyo~",
 ]
+voronoi = [
+  "Stained-glass flowers in a Voronoi lattice! Not a single petal crosses into its neighbour's pane—even the math knows good manners, nyo~",
+  "Wait for the whole window to sigh and bloom into a fresh plate, {human}. ...Okay fine, I stare at those glowing brass corners too~",
+  "Try 'tenseiji' if you want cool porcelain blue, or 'serre de nuit' when you're ready for lights out, sleepyhead. Nyo~",
+]

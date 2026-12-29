@@ -363,3 +363,8 @@ rainwindow = [
   "Watch the raindrops race down the pane and leave bright little ribbons through the mist.",
   "Try 'amber cafe' or 'harbour fog' with [v] whenever you want a softer colour for the night, {human}~",
 ]
+voronoi = [
+  "A stained-glass conservatory! Each pane holds its own little bloom without ever crowding the next—like voices sharing a chord~",
+  "Look how the pollen motes drift across the leaded glass while the light beam sweeps softly by.",
+  "Try 'tenseiji' or 'serre de nuit' with [v] whenever you want porcelain blue or midnight neon glass, {human}~",
+]

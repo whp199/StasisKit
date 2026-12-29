@@ -150,3 +150,8 @@ rainwindow = [
   "Surface tension holds each bead in place until it gathers just enough water to let go. Then it clears a path for the mist to return.",
   "Late-night rain seen from a warm room. Nothing out there needs your attention tonight.",
 ]
+voronoi = [
+  "A Voronoi partition: every point belongs to whichever seed is nearest, so each bloom stays neatly within its own pane.",
+  "The pale blue variant borrows from Seifu Yohei III's tenseiji porcelain—glaze pooling deeper in the valleys and thinning to white on the ridges.",
+  "Every half minute or so the blooms fold back, the glass glides into a new pattern, and another garden opens. Nothing to keep track of.",
+]
